@@ -43,7 +43,8 @@
   document.querySelectorAll('.copiar').forEach(function(b){
     b.addEventListener('click', function(){
       var t = b.closest('.prompt').querySelector('pre').dataset.texto;
-      var ok = function(){ b.textContent = 'Copiado ✓'; setTimeout(function(){ b.textContent = 'Copiar prompt'; }, 1800); };
+      var antes = b.dataset.texto || (b.dataset.texto = b.textContent);
+      var ok = function(){ b.textContent = 'Copiado ✓'; setTimeout(function(){ b.textContent = antes; }, 1800); };
       if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(function(){});
       try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'copiar_prompt', recurso:location.pathname}); }catch(e){}
     });

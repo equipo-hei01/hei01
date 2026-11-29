@@ -169,6 +169,7 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .copiar{border:0;background:#fff;color:var(--tinta);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:100px;cursor:pointer;transition:transform .2s}
 .copiar:hover{transform:translateY(-1px)}
 .prompt pre{white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;padding:20px 22px;color:#F4F4F6;min-height:3em}
+.prompt-largo pre{max-height:520px;overflow:auto}
 .prompt pre .cursor{display:inline-block;width:.55em;background:var(--rosa);animation:parpadeo 1s steps(1) infinite}
 @keyframes parpadeo{50%{opacity:0}}
 .conv{display:grid;gap:14px}

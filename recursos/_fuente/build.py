@@ -20,7 +20,7 @@ AGENDA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1PQZ
 
 PARA = {'directorio': 'Directorio y gerencia general', 'transformacion': 'Transformación e innovación', 'personas': 'Personas y RR. HH.'}
 NECESIDAD = {'gobernar': 'Gobernar', 'decidir': 'Decidir', 'priorizar': 'Priorizar', 'comunicar': 'Comunicar el cambio', 'formar': 'Formar a mi equipo'}
-TIPO = {'checklist': 'Checklist', 'prompt': 'Prompt', 'plantilla': 'Plantilla', 'ejercicio': 'Ejercicio', 'guia': 'Guía', 'test': 'Test'}
+TIPO = {'checklist': 'Checklist', 'prompt': 'Prompt', 'plantilla': 'Plantilla', 'ejercicio': 'Ejercicio', 'guia': 'Guía', 'test': 'Test', 'skill': 'Skill de IA'}
 
 # Íconos de línea, en rosa como los de los módulos de la portada.
 ICONO = {
@@ -30,6 +30,7 @@ ICONO = {
     'ejercicio': '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
     'guia': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/>',
     'test': '<path d="M3 12a9 9 0 1 0 9-9"/><path d="M12 3v9l6 3"/>',
+    'skill': '<path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/><path d="M19 3v4M17 5h4"/>',
 }
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -277,6 +278,7 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .copiar{border:0;background:#fff;color:var(--tinta);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:100px;cursor:pointer;transition:transform .2s}
 .copiar:hover{transform:translateY(-1px)}
 .prompt pre{white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;padding:20px 22px;color:#F4F4F6;min-height:3em}
+.prompt-largo pre{max-height:520px;overflow:auto}
 .prompt pre .cursor{display:inline-block;width:.55em;background:var(--rosa);animation:parpadeo 1s steps(1) infinite}
 @keyframes parpadeo{50%{opacity:0}}
 .conv{display:grid;gap:14px}
@@ -364,7 +366,8 @@ JS = r'''// Biblioteca de recursos HEI01 · generado por recursos/_fuente/build.
   document.querySelectorAll('.copiar').forEach(function(b){
     b.addEventListener('click', function(){
       var t = b.closest('.prompt').querySelector('pre').dataset.texto;
-      var ok = function(){ b.textContent = 'Copiado ✓'; setTimeout(function(){ b.textContent = 'Copiar prompt'; }, 1800); };
+      var antes = b.dataset.texto || (b.dataset.texto = b.textContent);
+      var ok = function(){ b.textContent = 'Copiado ✓'; setTimeout(function(){ b.textContent = antes; }, 1800); };
       if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(function(){});
       try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'copiar_prompt', recurso:location.pathname}); }catch(e){}
     });
@@ -482,9 +485,10 @@ def bloque(b):
     if t == 'dato':
         return f'<div class="dato revela"><strong>{e(b["cifra"])}</strong><div>{e(b["texto"])}<small>Fuente: {e(b["fuente"])}</small></div></div>'
     if t == 'prompt':
-        return ('<div class="seccion revela"><h3>El prompt</h3><div class="prompt"><div class="prompt-barra">'
-                '<span class="puntos"><i></i><i></i><i></i></span><span>Cambia lo que está entre [corchetes]</span>'
-                '<button class="copiar" type="button">Copiar prompt</button></div>'
+        largo = ' prompt-largo' if len(b['texto']) > 4000 else ''
+        return (f'<div class="seccion revela"><h3>{e(b.get("titulo", "El prompt"))}</h3><div class="prompt{largo}"><div class="prompt-barra">'
+                f'<span class="puntos"><i></i><i></i><i></i></span><span>{e(b.get("nota", "Cambia lo que está entre [corchetes]"))}</span>'
+                f'<button class="copiar" type="button">{e(b.get("boton", "Copiar prompt"))}</button></div>'
                 f'<pre>{e(b["texto"])}</pre></div></div>')
     if t == 'ejemplo':
         return f'<div class="caja revela">{tit}<p class="suave">{e(b["texto"])}</p></div>'
