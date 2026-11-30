@@ -603,9 +603,14 @@ def pagina_indice(todos):
 def sitemap(todos):
     p = os.path.join(RAIZ, 'sitemap.xml')
     s = leer(p)
+    # La fecha de cada recurso no se reescribe en cada generación: sale de su campo "fecha" y, si no lo tiene,
+    # se conserva la que ya estaba en el mapa. Solo un recurso nuevo toma la fecha de hoy.
+    previas = dict(re.findall(r'<loc>(https://hei01\.com/recursos/[^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>', s))
     s = re.sub(r'\s*<url>\s*<loc>https://hei01\.com/recursos/[^<]*</loc>.*?</url>', '', s, flags=re.S)
-    urls = [f'{DOMINIO}/recursos/'] + [f'{DOMINIO}/recursos/{r["slug"]}.html' for r in todos]
-    add = ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{HOY}</lastmod>\n    <priority>{"0.8" if u.endswith("/") else "0.6"}</priority>\n  </url>' for u in urls)
+    fechas = {f'{DOMINIO}/recursos/{r["slug"]}.html': r.get('fecha') or previas.get(f'{DOMINIO}/recursos/{r["slug"]}.html') or HOY for r in todos}
+    urls = [f'{DOMINIO}/recursos/'] + list(fechas)
+    fechas[f'{DOMINIO}/recursos/'] = max(fechas.values())
+    add = ''.join(f'\n  <url>\n    <loc>{u}</loc>\n    <lastmod>{fechas[u]}</lastmod>\n    <priority>{"0.8" if u.endswith("/") else "0.6"}</priority>\n  </url>' for u in urls)
     s = s.replace('</urlset>', add.lstrip('\n') + '\n</urlset>')
     escribir(p, s)
 

@@ -2,27 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hei01.com/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hei01.com/conferencias.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hei01.com/contact/</loc>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hei01.com/formaciones.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hei01.com/google-workspace-ai.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hei01.com/privacidad/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
@@ -37,62 +42,62 @@
   </url>
   <url>
     <loc>https://hei01.com/recursos/10-preguntas-ia-directorio.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/prompt-informe-ia-directorio.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/politica-uso-ia-una-pagina.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/quien-responde-si-la-ia-sale-mal.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/test-scala-priorizar-ia.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/prompt-matriz-priorizacion-ia.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/plan-90-dias-piloto-ia.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/prompt-proceso-a-caso-de-uso.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/ia-como-aliada-5-conversaciones.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/prompt-preparar-conversacion-ia-equipo.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/mapa-tareas-rol-ia.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/checklist-plan-upskilling-ia.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
