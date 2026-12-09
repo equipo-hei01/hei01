@@ -689,7 +689,7 @@ def grupo(clave, titulo, dic):
 def pagina_indice(todos):
     url = f'{DOMINIO}/recursos/'
     titulo = 'Biblioteca de recursos de IA para líderes · HEI01'
-    desc = 'Prompts, plantillas, checklists y ejercicios de IA para directorios, líderes de transformación y de personas. Gratis, sin registro, listos para usar.'
+    desc = 'Prompts, plantillas, checklists y ejercicios de IA para directorios, líderes de transformación y de personas. Gratis y listos para usar; el test SCALA solo pide tu correo para enviarte el perfil.'
     tipos = {k: v for k, v in TIPO.items() if any(r['tipo'] == k for r in todos)}
     s = cabeza(titulo, desc, url)
     s += f'''<main class="contenedor">
@@ -697,7 +697,7 @@ def pagina_indice(todos):
     <span class="pildora"><span class="punto"></span>Biblioteca de recursos</span>
     <h1>{palabras('Recursos de IA con')} <span class="rosa">{palabras('criterio ejecutivo.', 280)}</span></h1>
     <p class="revela" data-retraso="500">Sin caos, sin hype, con orden y método. Prompts, plantillas y ejercicios para ordenar, orientar y movilizar la IA antes de acelerar.</p>
-    <p class="hero-nota revela" data-retraso="650">Gratis, sin registro y listos para usar de inmediato.</p>
+    <p class="hero-nota revela" data-retraso="650">Gratis y listos para usar. Solo el test SCALA pide tu correo, para enviarte el perfil.</p>
     {vitrina()}
   </section>
   <div class="herramientas revela" id="buscar">
