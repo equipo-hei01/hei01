@@ -461,20 +461,22 @@
  },
  {
   "slug": "test-scala-priorizar-ia",
-  "titulo": "Test SCALA: qué iniciativa de IA va primero",
+  "titulo": "Test SCALA: ¿cómo estás liderando la adopción de IA?",
   "para": [
+   "directorio",
    "transformacion"
   ],
   "necesidad": [
+   "decidir",
    "priorizar"
   ],
   "tipo": "test",
   "herramienta": "Formulario en línea",
-  "minutos": 20,
+  "minutos": 4,
   "palabra": "PRIORIZAR",
-  "resumen": "En unos 20 minutos, claridad sobre qué va primero y por qué.",
-  "para_que": "Dejar de defender 20 iniciativas a la vez y llegar con un orden que puedas explicar.",
-  "necesitas": "La lista de iniciativas de IA que tienes sobre la mesa.",
+  "resumen": "15 preguntas y 4 minutos. Recibes en tu correo tu perfil SCALA, con tu puntaje en cada dimensión.",
+  "para_que": "Ver dónde está más débil la adopción de IA en tu organización: sentido, compromiso, aprendizaje, logro o adopción sostenida.",
+  "necesitas": "4 minutos y tu correo, para enviarte el perfil. Responde por lo que ocurre hoy, no por lo que está planificado.",
   "bloques": [
    {
     "tipo": "boton",
@@ -484,11 +486,11 @@
    {
     "tipo": "texto",
     "titulo": "Qué vas a obtener",
-    "texto": "Un orden de tus iniciativas según su valor para el negocio y lo preparada que está tu organización para sostenerlas. No es una respuesta definitiva: es un punto de partida para la conversación con tu jefatura."
+    "texto": "Un correo con tu perfil SCALA: tu puntaje en las cinco dimensiones (Sentido estratégico, Compromiso directivo, Aprendizaje práctico, Logro en acción y Adopción sostenida) y la dimensión más baja, que es por donde conviene partir. Es tu percepción como líder, no una medición de la organización: para eso está el Índice de Madurez de IA."
    }
   ],
-  "criterio": "La iniciativa que queda primero no siempre es la más atractiva. A veces es la más chica, la que tu jefatura puede aprobar y ver funcionar antes de invertir más.",
-  "pregunta": "¿Qué iniciativa te quedó primero, y quién la va a defender?",
+  "criterio": "Antes de mirar el resultado, anota cuál crees que es tu dimensión más débil. Si no coincide con la que te sale, esa diferencia es el primer tema para tu equipo directivo.",
+  "pregunta": "¿Qué dimensión te salió más baja, y coincide con la que esperabas?",
   "siguiente": {
    "texto": "Si quieres revisar el resultado conmigo, agenda 30 minutos.",
    "cta": "Agendar 30 minutos",
