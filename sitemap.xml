@@ -32,8 +32,13 @@
   </url>
   <url>
     <loc>https://hei01.com/recursos/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hei01.com/recursos/diagnostico-ruta-01.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/skill-presentaciones-que-persuaden.html</loc>

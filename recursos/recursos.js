@@ -49,6 +49,67 @@
       try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'copiar_prompt', recurso:location.pathname}); }catch(e){}
     });
   });
+  // diagnóstico con puntaje: todo se calcula en el navegador, nada se envía
+  document.querySelectorAll('.dx').forEach(function(dx){
+    var pasos = [].slice.call(dx.querySelectorAll('.dx-paso')), pregs = [].slice.call(dx.querySelectorAll('.dx-preg')),
+        res = dx.querySelector('.dx-resultado'), aviso = dx.querySelector('.dx-aviso'), prog = dx.querySelector('.dx-progreso'), resumen = '';
+    dx.addEventListener('change', function(){
+      var n = dx.querySelectorAll('input:checked').length;
+      prog.textContent = n + ' de ' + pregs.length + ' respondidas';
+      if(n === pregs.length) aviso.hidden = true;
+    });
+    dx.querySelector('.dx-ver').addEventListener('click', function(){
+      var falta = pregs.filter(function(p){ return !p.querySelector('input:checked'); })[0];
+      if(falta){
+        aviso.hidden = false;
+        falta.closest('.dx-paso').classList.add('visto');
+        falta.scrollIntoView({block:'center', behavior: quieto ? 'auto' : 'smooth'});
+        falta.querySelector('input').focus({preventScroll:true});
+        return;
+      }
+      var suma = 0, max = 0, partida = null, mejorAntes = -1, desorden = false, partes = [];
+      pasos.forEach(function(p){
+        var marcados = [].slice.call(p.querySelectorAll('input:checked')), m = marcados.length * 2,
+            v = marcados.reduce(function(a, i){ return a + (+i.value); }, 0), clave = p.dataset.paso,
+            barra = res.querySelector('.dx-barra[data-paso="' + clave + '"]'), firme = v >= m - 1;
+        suma += v; max += m;
+        if(!firme && !partida) partida = clave;
+        if(mejorAntes > -1 && v / m > mejorAntes) desorden = true;
+        if(!firme) mejorAntes = mejorAntes < 0 ? v / m : Math.min(mejorAntes, v / m);
+        barra.classList.remove('partida');
+        barra.querySelector('.dx-b-valor').textContent = v + ' de ' + m + ' · ' + (firme ? 'Firme' : v > m / 3 ? 'A medias' : 'Pendiente');
+        barra.dataset.w = Math.round(v / m * 100);
+        partes.push(barra.dataset.verbo + ' ' + v + '/' + m);
+      });
+      var nota = Math.round(suma / max * 100), clave = partida || 'todo', titular = '';
+      [].slice.call(res.querySelectorAll('.dx-res')).forEach(function(r){
+        r.hidden = r.dataset.paso !== clave; if(!r.hidden) titular = r.dataset.titular;
+      });
+      if(partida) res.querySelector('.dx-barra[data-paso="' + partida + '"]').classList.add('partida');
+      res.querySelector('.dx-total').textContent = nota;
+      res.querySelector('.dx-titular').textContent = 'de 100. ' + titular;
+      res.querySelector('.dx-orden').hidden = !(desorden && partida);
+      resumen = 'Diagnóstico Ruta 01: ' + nota + ' de 100. ' + partes.join(' · ') + '. ' + titular;
+      res.querySelector('.dx-resumen').textContent = resumen;
+      res.hidden = false;
+      res.scrollIntoView({block:'start', behavior: quieto ? 'auto' : 'smooth'});
+      res.focus({preventScroll:true});
+      setTimeout(function(){ [].slice.call(res.querySelectorAll('.dx-barra')).forEach(function(b){ b.querySelector('i').style.width = b.dataset.w + '%'; }); }, 60);
+      try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'diagnostico_resultado', recurso:location.pathname, partida:clave}); }catch(e){}
+    });
+    var copiar = dx.querySelector('.dx-copiar');
+    copiar.addEventListener('click', function(){
+      var antes = copiar.dataset.texto || (copiar.dataset.texto = copiar.textContent), caja = res.querySelector('.dx-resumen');
+      function dice(t){ copiar.textContent = t; setTimeout(function(){ copiar.textContent = antes; }, 2400); }
+      function aMano(){
+        var ok = false;
+        try{ var r = document.createRange(); r.selectNodeContents(caja); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); ok = document.execCommand('copy'); }catch(e){}
+        dice(ok ? 'Copiado ✓' : 'Texto seleccionado: cópialo');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resumen).then(function(){ dice('Copiado ✓'); }).catch(aMano);
+      else aMano();
+    });
+  });
   // buscador y filtros (solo en la portada de la biblioteca)
   var q = document.getElementById('q'); if(!q) return;
   var tarjetas = [].slice.call(document.querySelectorAll('.grilla .tarjeta')),

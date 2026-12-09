@@ -34,6 +34,7 @@ ICONO = {
 }
 
 e = lambda s: html.escape(str(s), quote=True)
+TITULOS = {}  # slug -> título; lo llena main()
 import hashlib
 VERSION = datetime.datetime.now().strftime('%Y%m%d%H%M')
 
@@ -209,6 +210,39 @@ a{color:inherit}
 .leyenda button{border:0;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--suave);padding:6px 12px;border-radius:100px;cursor:pointer;transition:all .3s}
 .leyenda button[aria-pressed="true"]{background:var(--tinta);color:#fff}
 @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* diagnóstico con puntaje */
+.dx button{border:0;font:inherit;font-weight:500;cursor:pointer}
+.dx-paso h3{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:12px 0 2px}
+.dx-preg{padding:16px 0 4px;border-top:1px solid var(--borde);margin-top:14px}
+.dx-paso h3+.dx-preg{border-top:0;margin-top:0}
+.dx-preg p{color:var(--tinta);margin-bottom:12px}
+.dx-ops{display:flex;gap:8px;flex-wrap:wrap}
+.dx-ops label{position:relative;cursor:pointer}
+.dx-ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.dx-ops span{display:inline-block;min-width:96px;text-align:center;padding:9px 16px;border-radius:100px;background:#fff;box-shadow:var(--sombra);font-size:15px;font-weight:500;transition:background .2s,color .2s,transform .2s var(--ease)}
+.dx-ops label:hover span{transform:translateY(-1px)}
+.dx-ops input:checked+span{background:var(--tinta);color:#fff}
+.dx-ops input:focus-visible+span{outline:2px solid var(--rosa);outline-offset:2px}
+.dx-accion{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 8px}
+.dx-ver{font-size:16px;padding:13px 26px}
+.dx-progreso{font-size:14px}
+.dx-aviso{border-left:3px solid var(--rosa);padding:8px 14px;margin:10px 0;font-weight:500}
+.dx-resultado{margin-top:26px;outline:0;scroll-margin-top:110px}
+.dx-resultado .dato div{font-size:21px;line-height:1.3;letter-spacing:-.02em}
+.dx-barra{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;font-size:15px}
+.dx-b-pista{height:10px;border-radius:100px;background:var(--lavanda);overflow:hidden}
+.dx-b-pista i{display:block;height:100%;width:0;border-radius:100px;background:var(--tinta);transition:width .9s var(--ease)}
+.dx-barra.partida .dx-b-pista i{background:var(--rosa)}
+.dx-barra.partida .dx-b-nombre{font-weight:600}
+.dx-b-valor{font-size:13px;color:var(--suave);white-space:nowrap;min-width:112px;text-align:right}
+.dx-orden{border-left:3px solid var(--rosa);padding:10px 16px;margin:18px 0;color:var(--tinta);font-weight:500}
+.dx-resumen{background:#fff;box-shadow:var(--sombra);border-radius:12px;padding:12px 16px;margin:22px 0 12px;font-size:15px;color:var(--tinta);user-select:all;-webkit-user-select:all}
+.dx-primer{margin-top:12px;color:var(--tinta)!important}
+.dx-rec-t{margin-top:16px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)!important}
+.dx-rec{list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0}
+.dx-rec a{color:var(--tinta);font-weight:500;text-decoration:underline;text-decoration-color:var(--rosa);text-underline-offset:4px}
+@media (max-width:720px){.dx-barra{grid-template-columns:1fr auto}.dx-b-pista{grid-column:1/-1;grid-row:2}.dx-ops span{min-width:0}}
+@media (prefers-reduced-motion:reduce){.dx-b-pista i,.dx-ops span{transition:none}}
 /* buscador y filtros */
 .herramientas{position:relative;margin:56px auto 28px;max-width:980px;background:#fff;border-radius:28px;padding:40px 44px 36px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 60px -20px rgba(13,13,18,.18);border:1px solid rgba(13,13,18,.08)}
 .panel-cabeza{text-align:center;margin-bottom:26px}
@@ -372,6 +406,67 @@ JS = r'''// Biblioteca de recursos HEI01 · generado por recursos/_fuente/build.
       try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'copiar_prompt', recurso:location.pathname}); }catch(e){}
     });
   });
+  // diagnóstico con puntaje: todo se calcula en el navegador, nada se envía
+  document.querySelectorAll('.dx').forEach(function(dx){
+    var pasos = [].slice.call(dx.querySelectorAll('.dx-paso')), pregs = [].slice.call(dx.querySelectorAll('.dx-preg')),
+        res = dx.querySelector('.dx-resultado'), aviso = dx.querySelector('.dx-aviso'), prog = dx.querySelector('.dx-progreso'), resumen = '';
+    dx.addEventListener('change', function(){
+      var n = dx.querySelectorAll('input:checked').length;
+      prog.textContent = n + ' de ' + pregs.length + ' respondidas';
+      if(n === pregs.length) aviso.hidden = true;
+    });
+    dx.querySelector('.dx-ver').addEventListener('click', function(){
+      var falta = pregs.filter(function(p){ return !p.querySelector('input:checked'); })[0];
+      if(falta){
+        aviso.hidden = false;
+        falta.closest('.dx-paso').classList.add('visto');
+        falta.scrollIntoView({block:'center', behavior: quieto ? 'auto' : 'smooth'});
+        falta.querySelector('input').focus({preventScroll:true});
+        return;
+      }
+      var suma = 0, max = 0, partida = null, mejorAntes = -1, desorden = false, partes = [];
+      pasos.forEach(function(p){
+        var marcados = [].slice.call(p.querySelectorAll('input:checked')), m = marcados.length * 2,
+            v = marcados.reduce(function(a, i){ return a + (+i.value); }, 0), clave = p.dataset.paso,
+            barra = res.querySelector('.dx-barra[data-paso="' + clave + '"]'), firme = v >= m - 1;
+        suma += v; max += m;
+        if(!firme && !partida) partida = clave;
+        if(mejorAntes > -1 && v / m > mejorAntes) desorden = true;
+        if(!firme) mejorAntes = mejorAntes < 0 ? v / m : Math.min(mejorAntes, v / m);
+        barra.classList.remove('partida');
+        barra.querySelector('.dx-b-valor').textContent = v + ' de ' + m + ' · ' + (firme ? 'Firme' : v > m / 3 ? 'A medias' : 'Pendiente');
+        barra.dataset.w = Math.round(v / m * 100);
+        partes.push(barra.dataset.verbo + ' ' + v + '/' + m);
+      });
+      var nota = Math.round(suma / max * 100), clave = partida || 'todo', titular = '';
+      [].slice.call(res.querySelectorAll('.dx-res')).forEach(function(r){
+        r.hidden = r.dataset.paso !== clave; if(!r.hidden) titular = r.dataset.titular;
+      });
+      if(partida) res.querySelector('.dx-barra[data-paso="' + partida + '"]').classList.add('partida');
+      res.querySelector('.dx-total').textContent = nota;
+      res.querySelector('.dx-titular').textContent = 'de 100. ' + titular;
+      res.querySelector('.dx-orden').hidden = !(desorden && partida);
+      resumen = 'Diagnóstico Ruta 01: ' + nota + ' de 100. ' + partes.join(' · ') + '. ' + titular;
+      res.querySelector('.dx-resumen').textContent = resumen;
+      res.hidden = false;
+      res.scrollIntoView({block:'start', behavior: quieto ? 'auto' : 'smooth'});
+      res.focus({preventScroll:true});
+      setTimeout(function(){ [].slice.call(res.querySelectorAll('.dx-barra')).forEach(function(b){ b.querySelector('i').style.width = b.dataset.w + '%'; }); }, 60);
+      try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'diagnostico_resultado', recurso:location.pathname, partida:clave}); }catch(e){}
+    });
+    var copiar = dx.querySelector('.dx-copiar');
+    copiar.addEventListener('click', function(){
+      var antes = copiar.dataset.texto || (copiar.dataset.texto = copiar.textContent), caja = res.querySelector('.dx-resumen');
+      function dice(t){ copiar.textContent = t; setTimeout(function(){ copiar.textContent = antes; }, 2400); }
+      function aMano(){
+        var ok = false;
+        try{ var r = document.createRange(); r.selectNodeContents(caja); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); ok = document.execCommand('copy'); }catch(e){}
+        dice(ok ? 'Copiado ✓' : 'Texto seleccionado: cópialo');
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resumen).then(function(){ dice('Copiado ✓'); }).catch(aMano);
+      else aMano();
+    });
+  });
   // buscador y filtros (solo en la portada de la biblioteca)
   var q = document.getElementById('q'); if(!q) return;
   var tarjetas = [].slice.call(document.querySelectorAll('.grilla .tarjeta')),
@@ -500,6 +595,42 @@ def bloque(b):
             out += (f'<div class="caja revela"><span class="tipo">Conversación {n}</span><h3>{e(c["titulo"])}</h3>'
                     f'<p class="no">✕ En vez de: {e(c["no"])}</p><p class="si">✓ Prueba con: {e(c["si"])}</p></div>')
         return out + '</div>'
+    if t == 'diagnostico':
+        ops = (('2', 'Sí'), ('1', 'A medias'), ('0', 'No'))
+        total = sum(len(p['preguntas']) for p in b['pasos'])
+        out, n = '<form class="dx" novalidate onsubmit="return false"><noscript><p class="dx-aviso">Para ver tu resultado necesitas activar JavaScript en tu navegador.</p></noscript>', 0
+        for i, p in enumerate(b['pasos'], 1):
+            out += (f'<div class="dx-paso caja revela" role="group" aria-labelledby="dx-p{i}" data-paso="{e(p["clave"])}">'
+                    f'<span class="tipo">Paso 0{i}</span><h3 id="dx-p{i}">{e(p["nombre"])}</h3>')
+            for q in p['preguntas']:
+                n += 1
+                radios = ''.join(f'<label><input type="radio" name="dx{n}" value="{v}"><span>{txt}</span></label>' for v, txt in ops)
+                out += f'<div class="dx-preg" role="radiogroup" aria-labelledby="dx-q{n}"><p id="dx-q{n}">{n}. {e(q)}</p><div class="dx-ops">{radios}</div></div>'
+            out += '</div>'
+        out += (f'<div class="dx-accion revela"><button type="button" class="btn-oscuro dx-ver">Ver mi resultado →</button>'
+                f'<span class="dx-progreso suave" aria-live="polite" data-total="{total}">0 de {total} respondidas</span></div>'
+                '<p class="dx-aviso" role="alert" hidden>Te faltan preguntas por responder. Te llevo a la primera.</p>'
+                '<section class="dx-resultado" tabindex="-1" aria-label="Tu resultado" hidden>'
+                '<div class="dato"><strong class="dx-total">0</strong><div><span class="dx-titular"></span>'
+                f'<small>{e(b["nota"])}</small></div></div><div class="dx-barras caja">')
+        for i, p in enumerate(b['pasos'], 1):
+            out += (f'<div class="dx-barra" data-paso="{e(p["clave"])}" data-verbo="{e(p["verbo"])}"><span class="dx-b-nombre">0{i} · {e(p["nombre"])}</span>'
+                    '<span class="dx-b-pista"><i></i></span><span class="dx-b-valor"></span></div>')
+        out += f'</div><p class="dx-orden" hidden>{e(b["aviso_orden"])}</p>'
+        for r in b['resultados']:
+            enl = ''
+            for x in r.get('recursos', []):
+                if isinstance(x, str):
+                    enl += f'<li><a href="{x}.html">{e(TITULOS[x])}</a></li>'
+                else:
+                    enl += f'<li><a href="{e(x["url"])}">{e(x["texto"])}</a></li>'
+            out += (f'<div class="dx-res seccion" data-paso="{e(r["paso"])}" data-titular="{e(r["titular"])}" hidden><h3>{e(r["titulo"])}</h3><p>{e(r["texto"])}</p>'
+                    f'<p class="dx-primer"><b>Primer paso:</b> {e(r["primer_paso"])}</p>'
+                    + (f'<p class="dx-rec-t">Para empezar hoy:</p><ul class="dx-rec">{enl}</ul>' if enl else '') + '</div>')
+        out += ('<p class="dx-resumen" aria-label="Tu resultado en una línea"></p>'
+                '<p><button type="button" class="btn-claro dx-copiar">Copiar mi resultado</button></p>'
+                '</section></form>')
+        return out
     raise ValueError('tipo de bloque desconocido: ' + t)
 
 
@@ -619,6 +750,7 @@ def main():
     todos = json.loads(leer(os.path.join(DIR, '_fuente', 'recursos.json')))
     slugs = [r['slug'] for r in todos]
     assert len(slugs) == len(set(slugs)), 'slugs repetidos'
+    TITULOS.update({r['slug']: r['titulo'] for r in todos})
     for r in todos:
         for v in r['para']:
             assert v in PARA, (r['slug'], v)

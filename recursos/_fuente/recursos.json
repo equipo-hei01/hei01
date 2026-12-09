@@ -1,5 +1,145 @@
 [
  {
+  "slug": "diagnostico-ruta-01",
+  "titulo": "Diagnóstico Ruta 01: ¿en qué paso está tu organización con la IA?",
+  "para": [
+   "directorio",
+   "transformacion",
+   "personas"
+  ],
+  "necesidad": [
+   "decidir",
+   "priorizar"
+  ],
+  "tipo": "test",
+  "herramienta": "Sin herramienta",
+  "minutos": 3,
+  "palabra": "RUTA",
+  "resumen": "12 preguntas y 3 minutos. Sales con tu puntaje en cada paso y con el paso por el que conviene partir.",
+  "para_que": "Saber en cuál de los cuatro pasos está hoy tu organización y cuál va primero, antes de sumar otra herramienta u otro piloto.",
+  "necesitas": "3 minutos. Responde sí solo cuando puedas mostrarlo: un documento, un nombre o un número. Si depende de a quién le preguntes, es a medias.",
+  "bloques": [
+   {
+    "tipo": "texto",
+    "titulo": "Qué es la Ruta 01",
+    "texto": "Es nuestro método para adoptar IA en una organización. Primero, ordenamos. Luego, orientamos. Después, movilizamos. Y recién ahí, aceleramos. El 01 viene del código binario, donde todo parte en 0: primero el orden, después el impulso."
+   },
+   {
+    "tipo": "diagnostico",
+    "nota": "Puntaje de 0 a 100. Se calcula en tu navegador: no pedimos tu nombre ni tu correo.",
+    "aviso_orden": "Mira el orden: un paso de más adelante te salió mejor que uno anterior. Es la señal de que tu organización está acelerando antes de ordenar.",
+    "pasos": [
+     {
+      "clave": "ordenar",
+      "verbo": "Ordenar",
+      "nombre": "Ordenamos y protegemos",
+      "preguntas": [
+       "¿Hay reglas escritas sobre qué datos se pueden usar con IA y cuáles no, y los equipos las conocen?",
+       "¿Hay una persona o un comité con nombre que decide sobre el uso de IA y responde si algo sale mal?",
+       "¿Saben qué herramientas de IA usan hoy los equipos, incluidas las cuentas personales o gratuitas?"
+      ]
+     },
+     {
+      "clave": "orientar",
+      "verbo": "Orientar",
+      "nombre": "Orientamos a los ejecutivos y directores",
+      "preguntas": [
+       "¿El equipo directivo acordó hasta dónde quiere llegar con la IA en los próximos 12 meses?",
+       "¿Hay una lista corta de iniciativas en orden de prioridad, y se sabe por qué esas van primero?",
+       "¿Cada prueba en curso tiene dueño, una medida de partida y una fecha para decidir si se escala, se ajusta o se detiene?"
+      ]
+     },
+     {
+      "clave": "movilizar",
+      "verbo": "Movilizar",
+      "nombre": "Movilizamos a la organización",
+      "preguntas": [
+       "¿Los equipos saben qué cambia en su trabajo con la IA y qué ganan con ese cambio?",
+       "¿Las jefaturas intermedias recibieron formación práctica, con casos de su propio trabajo?",
+       "¿Miden cuántas personas usan la IA en su trabajo cada semana, y no solo cuántas licencias se compraron?"
+      ]
+     },
+     {
+      "clave": "acelerar",
+      "verbo": "Acelerar",
+      "nombre": "Aceleramos la adopción",
+      "preguntas": [
+       "¿Hay al menos un caso de uso funcionando en más de un área, con un resultado medido?",
+       "¿Existe un espacio permanente (una comunidad, un laboratorio o un equipo) donde las áreas comparten lo que les funciona?",
+       "¿Lo que funciona en un área se lleva a otras con un proceso definido, sin partir de cero cada vez?"
+      ]
+     }
+    ],
+    "resultados": [
+     {
+      "paso": "ordenar",
+      "titular": "Tu punto de partida: ordenar.",
+      "titulo": "Primero, ordenar",
+      "texto": "La IA ya se usa en tu organización, con reglas o sin ellas. Antes de sumar otra prueba, falta dejar claro qué se protege, quién decide y con qué reglas se usa. Sin eso, lo que avances en los pasos siguientes queda en riesgo.",
+      "primer_paso": "Escribe en una página qué datos se pueden usar con IA y cuáles no, y ponle nombre a quien decide.",
+      "recursos": [
+       "politica-uso-ia-una-pagina",
+       "quien-responde-si-la-ia-sale-mal"
+      ]
+     },
+     {
+      "paso": "orientar",
+      "titular": "Tu punto de partida: orientar.",
+      "titulo": "Ya hay orden. Ahora, orientar",
+      "texto": "Lo que falta es que el equipo directivo decida hasta dónde quiere llegar y qué va primero. Cuando todo es prioridad uno, el presupuesto se reparte entre muchas pruebas y ninguna termina.",
+      "primer_paso": "Elige tres iniciativas, ponlas en orden y dale a cada una un dueño y una fecha de decisión: escalar, ajustar o detener.",
+      "recursos": [
+       "test-scala-priorizar-ia",
+       "plan-90-dias-piloto-ia"
+      ]
+     },
+     {
+      "paso": "movilizar",
+      "titular": "Tu punto de partida: movilizar.",
+      "titulo": "Hay reglas y prioridades. Ahora, movilizar",
+      "texto": "Desde aquí el avance depende de las personas: que conozcan el cambio, quieran hacerlo, sepan cómo, lo implementen y lo sostengan.",
+      "primer_paso": "Parte por las jefaturas intermedias: formación práctica con casos de su propio trabajo, y una medida simple de cuántas personas usan la IA cada semana.",
+      "recursos": [
+       "ia-como-aliada-5-conversaciones",
+       "mapa-tareas-rol-ia",
+       "checklist-plan-upskilling-ia"
+      ]
+     },
+     {
+      "paso": "acelerar",
+      "titular": "Tu punto de partida: acelerar.",
+      "titulo": "Y recién ahí, acelerar",
+      "texto": "Tu organización tiene orden, prioridades y personas en movimiento. Es el momento de llevar lo que funciona a más áreas y darle un espacio permanente.",
+      "primer_paso": "Toma el caso que mejor funciona y llévalo a una segunda área con el mismo método.",
+      "recursos": [
+       {
+        "url": "../formaciones.html",
+        "texto": "Formaciones y test de nivel para tus equipos"
+       }
+      ]
+     },
+     {
+      "paso": "todo",
+      "titular": "Los cuatro pasos están firmes.",
+      "titulo": "Ordenaron antes de acelerar",
+      "texto": "Los cuatro pasos están firmes. Lo que sigue es sostenerlo: revisar las reglas cuando cambian las herramientas y mostrar el avance al directorio cada trimestre.",
+      "primer_paso": "Repite este diagnóstico con tu comité cada seis meses y compara los puntajes.",
+      "recursos": [
+       "prompt-informe-ia-directorio"
+      ]
+     }
+    ]
+   }
+  ],
+  "criterio": "El puntaje total importa menos que el orden. Si un paso de más adelante te salió mejor que uno anterior, tu organización está acelerando antes de ordenar: ahí aparecen los pilotos sin dueño y las licencias sin criterio.",
+  "pregunta": "¿En qué paso quedó tu punto de partida?",
+  "siguiente": {
+   "texto": "Si quieres revisar tu resultado conmigo y ver cuál sería el primer paso en tu organización, conversemos 30 minutos, sin presión.",
+   "cta": "Agendar 30 minutos",
+   "url": "../contact/"
+  }
+ },
+ {
   "slug": "skill-presentaciones-que-persuaden",
   "titulo": "Skill de IA: presentaciones que el comité entiende y aprueba",
   "para": [
