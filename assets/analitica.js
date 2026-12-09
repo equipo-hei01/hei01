@@ -11,6 +11,7 @@
    Eventos que se envían a la capa de datos (dataLayer) para usarlos como activadores en GTM:
      cta_agendar      clic en "Agendar sesión" / "Agendar sesión ejecutiva" (calendario o /contact)
      cta_inscribir    clic en "Inscribirme", "Asegurar mi cupo", "Reservar…" o formularios de Google
+     lista_espera     formulario de lista de espera enviado (assets/testimonios.js); cta_texto = origen, cta_destino = curso
      buscador_nivel   resultado del buscador "¿Qué nivel necesita mi equipo?" (formaciones.html)
    Cada evento lleva: cta_texto, cta_destino, pagina.
    ============================================================ */
@@ -92,7 +93,7 @@
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a, button');
-    if (!a) return;
+    if (!a || a.hasAttribute('data-sin-cta')) return;   // data-sin-cta: el botón solo abre o envía un formulario propio
     var t = texto(a).toLowerCase();
     var href = a.getAttribute('href') || '';
     if (/agendar|agenda y conversemos/.test(t) || /calendar\.(app\.)?google|(^|\/)contact\/?(\?|$)/.test(href)) {

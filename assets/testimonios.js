@@ -1,8 +1,9 @@
 /* Componente compartido de testimonios de hei01.com.
-   Uso: <section data-componente="testimonios"></section> y, al final de la página,
-        <script src="assets/testimonios.js" data-base="" defer></script>
+   Uso: <section data-componente="testimonios"></section>                      grupo por omisión: ejecutivos
+        <section data-componente="testimonios" data-grupo="claude"></section>   otro grupo
+        y, al final de la página, <script src="assets/testimonios.js" data-base="" defer></script>
         (data-base="../" en páginas dentro de una carpeta).
-   Para cambiar un testimonio en todo el sitio, edita solo la lista TESTIMONIOS de este archivo.
+   Para cambiar un testimonio en todo el sitio, edita solo la lista de su grupo en este archivo.
 
    Reglas de contenido: solo citas textuales y autorizadas por la persona (nombre y empresa).
    No resumir ni "mejorar" las citas. Fuente: banco de pruebas de HEI01. */
@@ -12,30 +13,85 @@
   var BASE = (script && script.getAttribute('data-base')) || '';
 
   // ---------- CONTENIDO (editar aquí) ----------
-  var ETIQUETA = 'Formación en IA para ejecutivos';
-  var TITULO = 'Lo que se llevan quienes ya trabajaron con nosotros.';
-  /* Cada testimonio: cita (textual), nombre, cargo y empresa. Opcional:
-       video:  'assets/testimonios/nombre.mp4'   video vertical 4:5, liviano (720x900)
-       poster: 'assets/testimonios/nombre.webp'  imagen que se ve antes de reproducir
-     Sin video, la tarjeta muestra solo la cita. */
-  var TESTIMONIOS = [
-    { cita: 'Me llevo la tranquilidad de poder incorporar la gobernanza de la IA al día a día de nuestra empresa.',
-      nombre: 'Lorena Ramis', cargo: 'Cofundadora y CCO', empresa: 'Fincloud',
-      video: 'assets/testimonios/lorena-ramis.mp4?v=2', poster: 'assets/testimonios/lorena-ramis.webp?v=2' },
-    { cita: 'Con herramientas prácticas logramos salir con resultados concretos, a pesar de que fueron 2 mañanas de trabajo.',
-      nombre: 'Javier Ramírez', cargo: 'CEO', empresa: 'WeDo Cowork',
-      video: 'assets/testimonios/javier-ramirez.mp4', poster: 'assets/testimonios/javier-ramirez.webp' },
-    { cita: 'Fue bien informativo, pero también bien práctico. No solamente estuvo en la teoría: entregó la información y empezamos a aplicar.',
-      nombre: 'Cristóbal Matamala', cargo: 'CEO y cofundador', empresa: 'CF Ingenieros',
-      video: 'assets/testimonios/cristobal-matamala.mp4', poster: 'assets/testimonios/cristobal-matamala.webp' },
-    { cita: 'Este programa genera una ruta clara, considerando todas las variables, tanto lo técnico como lo humano.',
-      nombre: 'Marcelo Alvarez', cargo: 'Fundador', empresa: 'alvarezcastelli',
-      video: 'assets/testimonios/marcelo-alvarez.mp4', poster: 'assets/testimonios/marcelo-alvarez.webp' }
-  ];
+  /* Cada testimonio: cita (textual), nombre y cargo; empresa y palabra son opcionales.
+       palabra: la palabra con que la persona resume la experiencia (se muestra en coral)
+       video:   'assets/testimonios/nombre.mp4'   video vertical 4:5, liviano (720x900)
+       poster:  'assets/testimonios/nombre.webp'  imagen que se ve antes de reproducir
+     Sin video, la tarjeta muestra solo la cita.
+     Un grupo puede llevar un botón (cta) que cambia solo después de una fecha:
+       cta: { hasta: 'AAAA-MM-DD' (último día en que se muestra «antes»), antes: {texto, url}, despues: {texto, url} }
+     Con cta.espera el grupo lleva una lista de espera: un formulario corto (nombre y correo) que se abre en la misma
+     página y guarda en la planilla de HEI01. Antes de la fecha se ofrece como enlace secundario; después, es el botón.
+       espera: { enlace (texto del enlace secundario), titulo, origen (cómo queda marcado en la planilla), curso } */
+  var GRUPOS = {
+    ejecutivos: {
+      etiqueta: 'Formación en IA para ejecutivos',
+      titulo: 'Lo que se llevan quienes ya trabajaron con nosotros.',
+      testimonios: [
+        { cita: 'Me llevo la tranquilidad de poder incorporar la gobernanza de la IA al día a día de nuestra empresa.',
+          nombre: 'Lorena Ramis', cargo: 'Cofundadora y CCO', empresa: 'Fincloud',
+          video: 'assets/testimonios/lorena-ramis.mp4?v=2', poster: 'assets/testimonios/lorena-ramis.webp?v=2' },
+        { cita: 'Con herramientas prácticas logramos salir con resultados concretos, a pesar de que fueron 2 mañanas de trabajo.',
+          nombre: 'Javier Ramírez', cargo: 'CEO', empresa: 'WeDo Cowork',
+          video: 'assets/testimonios/javier-ramirez.mp4', poster: 'assets/testimonios/javier-ramirez.webp' },
+        { cita: 'Fue bien informativo, pero también bien práctico. No solamente estuvo en la teoría: entregó la información y empezamos a aplicar.',
+          nombre: 'Cristóbal Matamala', cargo: 'CEO y cofundador', empresa: 'CF Ingenieros',
+          video: 'assets/testimonios/cristobal-matamala.mp4', poster: 'assets/testimonios/cristobal-matamala.webp' },
+        { cita: 'Este programa genera una ruta clara, considerando todas las variables, tanto lo técnico como lo humano.',
+          nombre: 'Marcelo Alvarez', cargo: 'Fundador', empresa: 'alvarezcastelli',
+          video: 'assets/testimonios/marcelo-alvarez.mp4', poster: 'assets/testimonios/marcelo-alvarez.webp' }
+      ]
+    },
+    claude: {
+      etiqueta: 'Formación Claude para ejecutivos y profesionales',
+      titulo: 'Les pedimos resumir un día con Claude en UNA palabra',
+      testimonios: [
+        { palabra: 'Aprendizaje',
+          cita: 'Tomen esta formación, es lo que podría recomendar.',
+          nombre: 'Katherine Sogamoso', cargo: 'Data & Culture IA Specialist',
+          video: 'assets/testimonios/claude/katherine-sogamoso.mp4', poster: 'assets/testimonios/claude/katherine-sogamoso.webp' },
+        { palabra: 'Productivo',
+          cita: 'Me fui con una idea clara de los pasos a seguir para llegar a un resultado.',
+          nombre: 'Ana María Hernández', cargo: 'Growth B2B Director',
+          video: 'assets/testimonios/claude/ana-maria-hernandez.mp4', poster: 'assets/testimonios/claude/ana-maria-hernandez.webp' },
+        { palabra: 'Automatización',
+          cita: 'Realmente no hay excepciones: todo el que quiera entrar en el mundo de la inteligencia artificial.',
+          nombre: 'Nicol Tatiana Sanchez', cargo: 'Asistente de administración y jurídico',
+          video: 'assets/testimonios/claude/nicol-tatiana-sanchez.mp4', poster: 'assets/testimonios/claude/nicol-tatiana-sanchez.webp' }
+      ],
+      cta: {
+        hasta: '2026-12-18',
+        antes: { texto: 'Inscribirme en la 7.ª cohorte · 18 de diciembre', url: 'https://luma.com/y8bicmzv' },
+        despues: { texto: 'Inscríbete en la lista de espera', url: 'contact/?opcion=lista-espera-claude' },
+        espera: {
+          enlace: '¿No puedes el 18? Anótate para la próxima fecha',
+          titulo: 'Te avisamos cuando abramos la próxima fecha',
+          origen: 'Lista de espera · Formación Claude',
+          curso: 'Formación Claude para ejecutivos y profesionales'
+        }
+      }
+    }
+  };
+  // Mismo destino que el formulario de inscripción de Formaciones (Google Apps Script → planilla de HEI01).
+  var ESPERA_URL = 'https://script.google.com/macros/s/AKfycbxKpZi5hCgNXvbgiS_iIbmJpx5_v2i7NYtjLsXhv1LW9D6jnZD7WjtMN_tpLo_YnS2g/exec';
   // ---------------------------------------------
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function local(u) { return /^assets\/[\w\/.-]+(\?v=\d+)?$/.test(u) ? BASE + u : ''; }
+  function enlace(u) {
+    if (/^https:\/\/[\w.-]+\/[\w\/.?=&%-]*$/.test(u)) return u;                // externo (https)
+    if (/^[\w\/.-]+(\?[\w=&-]+)?(#[\w-]+)?$/.test(u)) return BASE + u;          // interno
+    return '';
+  }
+
+  // Hoy en Chile, como AAAA-MM-DD (para el botón que cambia después de una fecha).
+  function hoyChile() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(p)) return p;
+    } catch (e) {}
+    return new Date().toISOString().slice(0, 10);
+  }
 
   function tarjeta(t) {
     var video = t.video ? local(t.video) : '';
@@ -43,28 +99,130 @@
     var detalle = [t.cargo, t.empresa].filter(Boolean).map(esc).join(' · ');
     return '<li class="tst-tarjeta' + (video ? ' tst-con-video' : '') + '"><figure>' +
       (video ? '<video class="tst-video" controls playsinline preload="none"' + (poster ? ' poster="' + esc(poster) + '"' : '') +
-               ' aria-label="Testimonio en video de ' + esc(t.nombre) + '"><source src="' + esc(video) + '" type="video/mp4"></video>' : '') +
+               ' aria-label="Testimonio en video de ' + esc(t.nombre) + '" title="Testimonio en video de ' + esc(t.nombre) + '"><source src="' + esc(video) + '" type="video/mp4"></video>' : '') +
+      (t.palabra ? '<p class="tst-palabra"><span class="tst-palabra-pre">Su palabra</span><strong>' + esc(t.palabra) + '</strong></p>' : '') +
       '<blockquote><p>“' + esc(t.cita) + '”</p></blockquote>' +
       '<figcaption><strong>' + esc(t.nombre) + '</strong>' + (detalle ? '<span>' + detalle + '</span>' : '') + '</figcaption>' +
       '</figure></li>';
   }
 
+  function boton(cta, k) {
+    if (!cta) return '';
+    var pasado = !!(cta.hasta && hoyChile() > cta.hasta);
+    var op = pasado ? cta.despues : cta.antes;
+    var e = cta.espera;
+    var abre = e ? ' type="button" data-espera-abre aria-expanded="false" aria-controls="tst-espera-' + k + '" data-sin-cta' : '';
+    var principal = '';
+    if (pasado && e) {
+      principal = '<button class="tst-boton"' + abre + '>' + esc(op.texto) + ' <span aria-hidden="true">→</span></button>';
+    } else {
+      var url = op && enlace(op.url);
+      if (url) {
+        var externo = /^https:/.test(url);
+        principal = '<a class="tst-boton" href="' + esc(url) + '"' + (externo ? ' target="_blank" rel="noopener"' : '') + '>' + esc(op.texto) + ' <span aria-hidden="true">→</span></a>';
+      }
+    }
+    if (!principal && !e) return '';
+    return '<div class="tst-cta">' + principal +
+      (e && !pasado ? '<button class="tst-enlace"' + abre + '>' + esc(e.enlace) + '</button>' : '') +
+      '</div>' + (e ? formulario(e, k) : '');
+  }
+
+  function formulario(e, k) {
+    var id = 'tst-espera-' + k;
+    return '<form class="tst-espera" id="' + id + '" hidden novalidate aria-labelledby="' + id + '-t" data-origen="' + esc(e.origen) + '" data-curso="' + esc(e.curso) + '">' +
+      '<h3 class="tst-espera-titulo" id="' + id + '-t">' + esc(e.titulo) + '</h3>' +
+      '<div class="tst-campos">' +
+        '<label>Nombre<input type="text" name="nombre" autocomplete="name" maxlength="80" required></label>' +
+        '<label>Correo<input type="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required></label>' +
+      '</div>' +
+      '<fieldset class="tst-para"><legend>¿Para quién? <span>(opcional)</span></legend>' +
+        '<label><input type="radio" name="para" value="Para mí"> Para mí</label>' +
+        '<label><input type="radio" name="para" value="Para mi equipo"> Para mi equipo</label>' +
+      '</fieldset>' +
+      '<p class="tst-trampa" aria-hidden="true"><label>No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></p>' +
+      '<button type="submit" class="tst-boton" data-sin-cta>Anotarme <span aria-hidden="true">→</span></button>' +
+      '<p class="tst-error" role="alert" hidden></p>' +
+      '<p class="tst-legal">Usaremos tu correo solo para avisarte de la próxima fecha de esta formación. Puedes pedir que te saquemos cuando quieras. <a href="' + BASE + 'privacidad/">Política de privacidad</a>.</p>' +
+    '</form>' +
+    '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo. Te avisaremos apenas abramos la próxima fecha.</p>';
+  }
+
+  function activarEspera(n) {
+    var f = n.querySelector('.tst-espera');
+    if (!f) return;
+    var abridores = n.querySelectorAll('[data-espera-abre]');
+    [].forEach.call(abridores, function (b) {
+      b.addEventListener('click', function () {
+        var abrir = f.hidden;
+        f.hidden = !abrir;
+        [].forEach.call(abridores, function (o) { o.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
+        if (abrir) f.elements.nombre.focus();
+      });
+    });
+    var err = f.querySelector('.tst-error');
+    var enviando = false;
+    function fallo(msg, campo) { err.textContent = msg; err.hidden = false; if (campo) campo.focus(); }
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (enviando) return;
+      var nombre = f.elements.nombre.value.trim();
+      var email = f.elements.email.value.trim();
+      if (!nombre) return fallo('Escribe tu nombre.', f.elements.nombre);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallo('Revisa tu correo: parece incompleto.', f.elements.email);
+      err.hidden = true;
+      var para = f.querySelector('input[name="para"]:checked');
+      var listo = function () {
+        f.hidden = true;
+        [].forEach.call(abridores, function (o) { o.hidden = true; });
+        var ok = document.getElementById(f.id + '-ok');
+        ok.hidden = false; ok.focus();
+      };
+      if (f.elements.sitio.value) return listo();   // campo trampa: lo llenan los robots, no las personas
+      var btn = f.querySelector('button[type="submit"]');
+      enviando = true; btn.disabled = true;
+      var origen = f.getAttribute('data-origen'), curso = f.getAttribute('data-curso');
+      fetch(ESPERA_URL, {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: nombre, email: email, cargo: '', empresa: '', pais: '',
+          origen: origen, cursos_seleccionados: [origen], curso: curso, para: para ? para.value : '',
+          pagina: location.pathname, fecha: new Date().toISOString() })
+      }).then(function () {
+        (window.dataLayer = window.dataLayer || []).push({ event: 'lista_espera', cta_texto: origen, cta_destino: curso, pagina: location.pathname });
+        listo();
+      }).catch(function () {
+        enviando = false; btn.disabled = false;
+        fallo('No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo, o escríbenos a equipo@hei01.com.');
+      });
+    });
+  }
+
   function montar() {
     var nodos = document.querySelectorAll('[data-componente="testimonios"]');
     [].forEach.call(nodos, function (n, i) {
-      if (!TESTIMONIOS.length) { n.hidden = true; return; }
+      var g = GRUPOS[n.getAttribute('data-grupo') || 'ejecutivos'];
+      if (!g || !g.testimonios.length) { n.hidden = true; return; }
       var id = 'tst-titulo-' + i;
       n.classList.add('tst');
       n.setAttribute('aria-labelledby', id);
       n.innerHTML = '<div class="tst-in">' +
-        '<p class="tst-etiqueta">' + esc(ETIQUETA) + '</p>' +
-        '<h2 class="tst-titulo" id="' + id + '">' + esc(TITULO) + '</h2>' +
-        '<ul class="tst-lista">' + TESTIMONIOS.map(tarjeta).join('') + '</ul>' +
+        '<p class="tst-etiqueta">' + esc(g.etiqueta) + '</p>' +
+        '<h2 class="tst-titulo" id="' + id + '">' + esc(g.titulo) + '</h2>' +
+        '<ul class="tst-lista tst-de-' + g.testimonios.length + '">' + g.testimonios.map(tarjeta).join('') + '</ul>' +
+        boton(g.cta, i) +
       '</div>';
-      var vids = n.querySelectorAll('video');
-      [].forEach.call(vids, function (v) {
-        v.addEventListener('play', function () { [].forEach.call(vids, function (o) { if (o !== v) o.pause(); }); });
-      });
+      activarEspera(n);
+    });
+    // Si la portada de un video no existe (archivo aún no subido), la tarjeta queda solo con la cita.
+    [].forEach.call(document.querySelectorAll('.tst-video[poster]'), function (v) {
+      var im = new Image();
+      im.onerror = function () { var li = v.closest('.tst-tarjeta'); if (li) li.classList.remove('tst-con-video'); v.remove(); };
+      im.src = v.getAttribute('poster');
+    });
+    // Un solo video suena a la vez, en toda la página.
+    var vids = document.querySelectorAll('.tst-video');
+    [].forEach.call(vids, function (v) {
+      v.addEventListener('play', function () { [].forEach.call(vids, function (o) { if (o !== v) o.pause(); }); });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();

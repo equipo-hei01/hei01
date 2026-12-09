@@ -1,3 +1,5 @@
+# Decisión del 30 de noviembre de 2026: se permite a todos los rastreadores,
+# incluidos los de buscadores y asistentes de IA (búsqueda y entrenamiento).
 User-agent: *
 Allow: /
 
