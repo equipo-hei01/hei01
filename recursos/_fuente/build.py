@@ -19,7 +19,7 @@ HOY = datetime.date.today().isoformat()
 AGENDA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1PQZrGvaF53wBSMlrRLVGigUUl3GasROhOxy6AEsgrtlvdHRfxye6OBRsKI6WdBp5pTV-G0AL4'
 
 PARA = {'directorio': 'Directorio y gerencia general', 'transformacion': 'Transformación e innovación', 'personas': 'Personas y RR. HH.'}
-NECESIDAD = {'gobernar': 'Gobernar', 'decidir': 'Decidir', 'priorizar': 'Priorizar', 'comunicar': 'Comunicar el cambio', 'formar': 'Formar a mi equipo'}
+NECESIDAD = {'ordenar': 'Ordenar', 'decidir': 'Decidir', 'priorizar': 'Priorizar', 'comunicar': 'Comunicar el cambio', 'formar': 'Formar a mi equipo'}
 TIPO = {'checklist': 'Checklist', 'prompt': 'Prompt', 'plantilla': 'Plantilla', 'ejercicio': 'Ejercicio', 'guia': 'Guía', 'test': 'Test', 'skill': 'Skill de IA'}
 
 # Íconos de línea, en rosa como los de los módulos de la portada.
@@ -522,7 +522,7 @@ def vitrina():
     return f"""<div class="vitrina" id="vitrina" role="region" aria-label="Así son los recursos: prompts, checklists, plantillas y ejercicios">
       <div class="mini m1" data-i="0"><div class="mini-top"><span class="tipo">Prompt</span>{t('prompt')}</div>
         <h2>Tu informe de IA para el directorio</h2>
-        <div class="term"><span class="lin l1"><span class="gris">&gt;</span> Actúa como asesor del CEO.</span><span class="lin l2"><span class="gris">&gt;</span> Arma 1 página: gobernanza,</span><span class="lin l3"><span class="rosa">estrategia, personas.</span></span><span class="copiado">Copiado ✓</span></div>
+        <div class="term"><span class="lin l1"><span class="gris">&gt;</span> Actúa como asesor del CEO.</span><span class="lin l2"><span class="gris">&gt;</span> Arma 1 página: ordenar,</span><span class="lin l3"><span class="rosa">orientar, movilizar.</span></span><span class="copiado">Copiado ✓</span></div>
         <span class="mini-pie">Listo para copiar · 20 min</span></div>
       <div class="mini m2" data-i="1"><div class="mini-top"><span class="tipo">Checklist</span>{t('checklist')}</div>
         <h2>10 preguntas para tu directorio</h2>
@@ -696,7 +696,7 @@ def pagina_indice(todos):
   <section class="hero">
     <span class="pildora"><span class="punto"></span>Biblioteca de recursos</span>
     <h1>{palabras('Recursos de IA con')} <span class="rosa">{palabras('criterio ejecutivo.', 280)}</span></h1>
-    <p class="revela" data-retraso="500">Sin caos, sin hype, con orden y método. Prompts, plantillas y ejercicios para gobernar, priorizar y llevar la IA a las personas.</p>
+    <p class="revela" data-retraso="500">Sin caos, sin hype, con orden y método. Prompts, plantillas y ejercicios para ordenar, orientar y movilizar la IA antes de acelerar.</p>
     <p class="hero-nota revela" data-retraso="650">Gratis, sin registro y listos para usar de inmediato.</p>
     {vitrina()}
   </section>
@@ -721,7 +721,7 @@ def pagina_indice(todos):
   <div class="vacio" id="vacio"><p>No encontré recursos con esos filtros.</p><p class="suave">Prueba con menos filtros o <a href="../contact/">cuéntame qué necesitas</a>.</p></div>
   <section class="cierre revela">
     <h2>¿Quieres que tu equipo lo haga con método?</h2>
-    <p>Formaciones diseñadas con los procesos reales de tu organización, y acompañamiento para gobernar, priorizar y llevar la IA a las personas.</p>
+    <p>Formaciones diseñadas con los procesos reales de tu organización, y acompañamiento para ordenar, orientar y movilizar la IA antes de acelerar.</p>
     <div class="botones"><a class="btn-claro" href="../formaciones.html">Ver formaciones</a><a class="btn-claro" href="{AGENDA}" target="_blank" rel="noopener">Agendar sesión ejecutiva →</a></div>
   </section>
 </main>

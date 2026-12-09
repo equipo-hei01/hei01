@@ -215,7 +215,7 @@
    "directorio"
   ],
   "necesidad": [
-   "gobernar",
+   "ordenar",
    "decidir"
   ],
   "tipo": "checklist",
@@ -223,12 +223,12 @@
   "minutos": 15,
   "palabra": "DIRECTORIO",
   "resumen": "Responde cada pregunta con sí, a medias o no. Las que quedan en no son tu punto de partida.",
-  "para_que": "Saber, con evidencia y no con promesas, dónde está tu organización en gobernanza, estrategia y gestión del cambio de IA.",
+  "para_que": "Saber, con evidencia y no con promesas, dónde está tu organización en los primeros pasos con la IA: ordenar, orientar y movilizar.",
   "necesitas": "15 minutos y, si puedes, a alguien de tu comité para contestarlas juntos.",
   "bloques": [
    {
     "tipo": "lista_numerada",
-    "titulo": "1 · Primero, gobernanza",
+    "titulo": "1 · Primero, ordenamos",
     "items": [
      "¿Quién responde si una iniciativa de IA sale mal?",
      "¿Qué datos se pueden usar con IA y cuáles no?",
@@ -237,12 +237,12 @@
    },
    {
     "tipo": "cita",
-    "texto": "Gobernar no es frenar. Es poder avanzar protegiendo a la organización."
+    "texto": "Ordenar no es frenar. Es poder avanzar protegiendo a la organización."
    },
    {
     "tipo": "lista_numerada",
     "inicio": 4,
-    "titulo": "2 · Luego, estrategia",
+    "titulo": "2 · Luego, orientamos",
     "items": [
      "¿Qué tres iniciativas van primero, y por qué esas?",
      "¿Qué métrica del negocio mueve cada una?",
@@ -253,7 +253,7 @@
    {
     "tipo": "lista_numerada",
     "inicio": 8,
-    "titulo": "3 · Y siempre, personas",
+    "titulo": "3 · Después, movilizamos",
     "items": [
      "¿Los equipos saben qué cambia en su trabajo y qué ganan?",
      "¿Quién acompaña a los mandos medios, que son los que adoptan o frenan?",
@@ -274,7 +274,7 @@
      ],
      [
       "0 a 3",
-      "Parte por gobernanza, antes de otro piloto."
+      "Parte por ordenar, antes de otro piloto."
      ]
     ]
    },
@@ -285,7 +285,7 @@
     "fuente": "Deloitte, Encuesta Pulso IA"
    }
   ],
-  "criterio": "No necesitas todas las respuestas: necesitas criterio para decidir qué va primero. El orden importa: si saltas a la estrategia sin gobernanza, el primer error frena todo lo demás.",
+  "criterio": "No necesitas todas las respuestas: necesitas criterio para decidir qué va primero. El orden importa: si orientas sin antes ordenar, el primer error frena todo lo demás. Y recién con esos pasos firmes, aceleramos.",
   "pregunta": "¿Cuántas pudiste responder con evidencia?",
   "siguiente": {
    "texto": "Si quieres revisar tus respuestas con alguien que lo ha visto en otros comités, conversemos 30 minutos, sin presión.",
@@ -301,7 +301,7 @@
   ],
   "necesidad": [
    "decidir",
-   "gobernar"
+   "ordenar"
   ],
   "tipo": "prompt",
   "herramienta": "Cualquier IA",
@@ -312,7 +312,7 @@
   "bloques": [
    {
     "tipo": "prompt",
-    "texto": "Actúa como asesor de un gerente general que debe informar a su directorio sobre inteligencia artificial.\n\nContexto: mi empresa es [rubro y tamaño]. Estas son mis notas sobre las iniciativas de IA en curso:\n[pega tus notas]\n\nArma un informe de UNA página con estas 4 secciones, en este orden:\n1) Gobernanza: quién responde, qué reglas de uso hay y qué falta definir.\n2) Estrategia: las iniciativas en curso, la métrica del negocio que mueve cada una y en qué estado está (piloto, escalando, detenida).\n3) Personas: cómo lo están viviendo los equipos y quién los acompaña.\n4) Decisiones que necesito del directorio: máximo 3, cada una con opciones y mi recomendación.\n\nReglas: usa solo lo que está en mis notas. Si falta un dato, escribe [FALTA: …] en vez de inventarlo. Frases cortas, sin jerga técnica. Al final, dime las 3 preguntas más probables del directorio y qué evidencia tengo (o no) para responderlas."
+    "texto": "Actúa como asesor de un gerente general que debe informar a su directorio sobre inteligencia artificial.\n\nContexto: mi empresa es [rubro y tamaño]. Estas son mis notas sobre las iniciativas de IA en curso:\n[pega tus notas]\n\nArma un informe de UNA página con estas 4 secciones, en este orden:\n1) Orden: quién responde, qué reglas de uso hay y qué falta definir.\n2) Orientación: las iniciativas en curso, la métrica del negocio que mueve cada una y en qué estado está (piloto, escalando, detenida).\n3) Movilización: cómo lo están viviendo los equipos y quién los acompaña.\n4) Decisiones que necesito del directorio: máximo 3, cada una con opciones y mi recomendación.\n\nReglas: usa solo lo que está en mis notas. Si falta un dato, escribe [FALTA: …] en vez de inventarlo. Frases cortas, sin jerga técnica. Al final, dime las 3 preguntas más probables del directorio y qué evidencia tengo (o no) para responderlas."
    },
    {
     "tipo": "ejemplo",
@@ -336,7 +336,7 @@
    "personas"
   ],
   "necesidad": [
-   "gobernar"
+   "ordenar"
   ],
   "tipo": "plantilla",
   "herramienta": "Sin herramienta",
@@ -392,7 +392,7 @@
   "criterio": "Una página, no un manual. Si una regla necesita un párrafo para explicarse, todavía no está clara. Y revísala cada trimestre: las herramientas cambian rápido.",
   "pregunta": "¿Qué regla te costaría más acordar en tu organización?",
   "siguiente": {
-   "texto": "Si quieres armar la gobernanza de IA de tu organización con método, conversemos.",
+   "texto": "Si quieres ordenar la IA de tu organización con método, conversemos.",
    "cta": "Agendar 30 minutos",
    "url": "../contact/"
   }
@@ -405,7 +405,7 @@
    "transformacion"
   ],
   "necesidad": [
-   "gobernar"
+   "ordenar"
   ],
   "tipo": "ejercicio",
   "herramienta": "Sin herramienta",
@@ -451,7 +451,7 @@
     ]
    }
   ],
-  "criterio": "Las celdas rojas son el valor del ejercicio. Si nadie sabe quién responde, no es un problema de tecnología: es de gobernanza, y se resuelve antes del próximo piloto.",
+  "criterio": "Las celdas rojas son el valor del ejercicio. Si nadie sabe quién responde, no es un problema de tecnología: es de orden, y se resuelve antes del próximo piloto.",
   "pregunta": "¿Cuántas celdas te quedaron en rojo?",
   "siguiente": {
    "texto": "Si quieres ordenarlo con tu comité, conversemos 30 minutos.",
