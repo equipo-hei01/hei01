@@ -72,8 +72,8 @@
       }
     }
   };
-  // Mismo destino que el formulario de inscripción de Formaciones (Google Apps Script → planilla de HEI01).
-  var ESPERA_URL = 'https://script.google.com/macros/s/AKfycbxKpZi5hCgNXvbgiS_iIbmJpx5_v2i7NYtjLsXhv1LW9D6jnZD7WjtMN_tpLo_YnS2g/exec';
+  // Destino: Apps Script «HEI01 · Lista de espera (formulario web)» → planilla «HEI01 · Lista de espera» (cuenta equipo@).
+  var ESPERA_URL = 'https://script.google.com/macros/s/AKfycbwB7EPLxcryIJZINE3pDG8ma_ei1ZFSp8kzUzm9-gN9gKL6ng51WRjon5LXnyLfmW8fNw/exec';
   // ---------------------------------------------
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
