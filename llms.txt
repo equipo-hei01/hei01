@@ -1,0 +1,27 @@
+# HEI01
+
+> HEI01 es una consultoría de adopción de inteligencia artificial para organizaciones de Chile y Latinoamérica. Primero ordenamos y protegemos el uso de la IA; después orientamos a ejecutivos y directores, movilizamos a la organización y aceleramos la adopción. Heileen Goodson, CAIO de HEI01, lidera el trabajo.
+
+Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias también en España.
+
+## Servicios
+
+- [Adopción de IA para organizaciones](https://hei01.com/): la ruta completa (ordenamos, orientamos, movilizamos, aceleramos) y las tres opciones de trabajo: formación ejecutiva IA para Líderes, workshops ejecutivos y consultoría.
+- [Consultoría de adopción de IA para empresas](https://hei01.com/consultoria.html): acompañamiento de 6 meses por los cuatro pasos de la ruta.
+- [Formaciones](https://hei01.com/formaciones.html): formación en IA para ejecutivos y equipos.
+- [Conferencias y stand-up corporativo](https://hei01.com/conferencias.html): Heileen Goodson, con storytelling, neurociencia aplicada y humor.
+- [Taller de agentes de IA con Google Workspace Studio](https://hei01.com/google-workspace-ai.html)
+
+## Recursos gratuitos
+
+- [Biblioteca de recursos](https://hei01.com/recursos/): prompts, plantillas, checklists y ejercicios de IA para directorios y líderes.
+- [Plantilla: política de uso de IA en una página](https://hei01.com/recursos/politica-uso-ia-una-pagina.html)
+- [Plantilla: plan de 90 días para un piloto de IA que escale](https://hei01.com/recursos/plan-90-dias-piloto-ia.html)
+- [Prompt: matriz de priorización de iniciativas de IA](https://hei01.com/recursos/prompt-matriz-priorizacion-ia.html)
+- [10 preguntas de IA que tu directorio debería poder responder](https://hei01.com/recursos/10-preguntas-ia-directorio.html)
+- [Diagnóstico Ruta 01](https://hei01.com/recursos/diagnostico-ruta-01.html)
+- [Test SCALA](https://hei01.com/recursos/test-scala-priorizar-ia.html)
+
+## Contacto
+
+- [Agendar sesión](https://hei01.com/contact/)
