@@ -49,9 +49,9 @@
         }
     </script>
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
     <!-- Vue 3 vía CDN -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue@3.5.47/dist/vue.global.js"></script>
     <style>
         [v-cloak] { display: none; }
 
@@ -188,6 +188,54 @@
         }
         .demo-check { animation: demo-check 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://hei01.com/#organizacion",
+   "name": "HEI01",
+   "url": "https://hei01.com/"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://hei01.com/google-workspace-ai.html#servicio",
+   "name": "Taller de agentes de IA con Google Workspace Studio",
+   "serviceType": "Taller práctico de inteligencia artificial",
+   "provider": {
+    "@id": "https://hei01.com/#organizacion"
+   },
+   "url": "https://hei01.com/google-workspace-ai.html",
+   "inLanguage": "es-CL",
+   "description": "Taller práctico de 4 horas intensivas para crear agentes de IA y automatizaciones con Google Workspace Studio."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://hei01.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Formaciones",
+     "item": "https://hei01.com/formaciones.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Taller de agentes de IA con Google Workspace Studio",
+     "item": "https://hei01.com/google-workspace-ai.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body class="bg-white font-sans antialiased selection:bg-brand-purple selection:text-black" id="app" v-cloak>
     <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="recursos/fondo.webp"><source src="recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
