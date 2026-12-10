@@ -92,6 +92,22 @@ section{overflow:clip}
   .js .rev{transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:calc(var(--r,0)*90ms)}
 }
 
+/* === QUÉ ES HEI01 === */
+.que-es{padding:88px 0;border-top:1px solid var(--g2)}
+.que-es-in{max-width:820px}
+.que-es .etiqueta{font-size:12px;line-height:1.6}
+.que-es-texto{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;letter-spacing:-.02em;color:var(--g5)}
+@media (max-width:640px){.que-es{padding:64px 0}}
+
+/* === PREGUNTAS FRECUENTES === */
+.faq{padding:112px 0;border-top:1px solid var(--g2)}
+.faq-in{max-width:860px}
+.faq h2{margin-bottom:40px}
+.faq-item{padding:28px 0;border-top:1px solid var(--g2)}
+.faq-q{font-size:clamp(1.1rem,1.8vw,1.3rem);margin-bottom:10px}
+.faq-a{color:var(--g5);font-size:17px;line-height:1.6;max-width:72ch}
+@media (max-width:640px){.faq{padding:80px 0}.faq-item{padding:22px 0}}
+
 /* === PROBLEMA === */
 .problema-intro{padding:120px 0 40px}
 .problema-intro h2{max-width:820px}

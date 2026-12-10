@@ -171,6 +171,7 @@ a{color:inherit}
 .migas{margin:42px 0 14px;font-size:14px}.migas a{text-decoration:none;color:var(--suave)}.migas a:hover{color:var(--tinta)}
 .articulo h1{font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.035em;margin:16px 0 14px}
 .bajada{font-size:18px;color:var(--suave);font-weight:500}
+.actualizado{margin-top:10px;font-size:14px;color:var(--suave)}
 .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0 34px}
 .ficha div{background:var(--vidrio);box-shadow:var(--sombra);border-radius:16px;padding:14px 18px;font-weight:500}
 .ficha span{display:block;font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px}

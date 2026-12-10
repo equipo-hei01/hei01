@@ -56,7 +56,7 @@ def icono(tipo, tam=22):
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONO[tipo]}</svg>')
 
 
-def cabeza(titulo, descripcion, url):
+def cabeza(titulo, descripcion, url, datos=''):
     return f'''<!DOCTYPE html>
 <html lang="es-CL">
 <head>
@@ -84,7 +84,7 @@ def cabeza(titulo, descripcion, url):
 <link rel="stylesheet" href="../assets/pie.css?v=5">
 <script src="../assets/fondo-portada.js?v=3" defer></script>
 <script src="../assets/menu-movil.js?v=2" defer></script>
-</head>
+{datos}</head>
 <body>
 <div class="fondo" aria-hidden="true"></div>
 <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="fondo.webp"><source src="fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
@@ -281,6 +281,7 @@ a{color:inherit}
 .migas{margin:42px 0 14px;font-size:14px}.migas a{text-decoration:none;color:var(--suave)}.migas a:hover{color:var(--tinta)}
 .articulo h1{font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.035em;margin:16px 0 14px}
 .bajada{font-size:18px;color:var(--suave);font-weight:500}
+.actualizado{margin-top:10px;font-size:14px;color:var(--suave)}
 .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0 34px}
 .ficha div{background:var(--vidrio);box-shadow:var(--sombra);border-radius:16px;padding:14px 18px;font-weight:500}
 .ficha span{display:block;font-size:12px;color:var(--suave);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px}
@@ -644,18 +645,52 @@ def tarjeta(r, revela=True):
             f'<span class="para">{e(etiquetas(r))}</span></a>')
 
 
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+ORG = f'{DOMINIO}/#organizacion'
+AUTORA = f'{DOMINIO}/#heileen-goodson'
+
+
+def fecha_larga(iso):
+    a, m, d = (int(x) for x in iso.split('-'))
+    return f'{d} de {MESES[m - 1]} de {a}'
+
+
+def jsonld(grafo):
+    # Datos estructurados: solo lo que la página muestra (título, bajada, firma y fecha).
+    return ('<script type="application/ld+json">\n'
+            + json.dumps({'@context': 'https://schema.org', '@graph': grafo}, ensure_ascii=False, indent=1)
+            + '\n</script>\n')
+
+
+def migas_ld(*pares):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(pares)]}
+
+
+def datos_recurso(r, url):
+    art = {'@type': 'Article', '@id': url + '#articulo', 'headline': r['titulo'], 'description': r['resumen'],
+           'inLanguage': 'es-CL', 'url': url, 'mainEntityOfPage': url, 'isAccessibleForFree': True,
+           'author': {'@type': 'Person', '@id': AUTORA, 'name': 'Heileen Goodson'},
+           'publisher': {'@type': 'Organization', '@id': ORG, 'name': 'HEI01', 'url': DOMINIO + '/'}}
+    if r.get('fecha'):
+        art['dateModified'] = r['fecha']
+    return jsonld([art, migas_ld(('Inicio', DOMINIO + '/'), ('Biblioteca de recursos', DOMINIO + '/recursos/'), (r['titulo'], url))])
+
+
 def pagina_recurso(r, todos):
     url = f'{DOMINIO}/recursos/{r["slug"]}.html'
     rel = [x for x in todos if x['slug'] != r['slug'] and set(x['para']) & set(r['para'])][:3]
     sig = r['siguiente']
     sig_url = AGENDA if sig['url'] == '../contact/' else sig['url']
     externo = ' target="_blank" rel="noopener"' if sig_url.startswith('http') else ''
-    s = cabeza(f'{r["titulo"]} · Recursos HEI01', r['resumen'], url)
+    s = cabeza(r.get('seo_titulo') or f'{r["titulo"]} · Recursos HEI01', r.get('seo_descripcion') or r['resumen'], url, datos_recurso(r, url))
+    actualizado = f'<p class="actualizado revela">Actualizado el {fecha_larga(r["fecha"])} · Heileen Goodson, HEI01</p>' if r.get('fecha') else ''
     s += f'''<main class="contenedor angosto articulo">
   <div class="migas"><a href="./">← Biblioteca de recursos</a></div>
   <span class="pildora"><span class="punto"></span>{e(TIPO[r["tipo"]])} · gratis</span>
   <h1>{palabras(e(r["titulo"]))}</h1>
   <p class="bajada revela">{e(r["resumen"])}</p>
+  {actualizado}
   <div class="ficha revela">
     <div><span>Para</span>{e(etiquetas(r))}</div>
     <div><span>Tiempo</span>{r["minutos"]} minutos</div>
@@ -688,10 +723,15 @@ def grupo(clave, titulo, dic):
 
 def pagina_indice(todos):
     url = f'{DOMINIO}/recursos/'
-    titulo = 'Biblioteca de recursos de IA para líderes · HEI01'
-    desc = 'Prompts, plantillas, checklists y ejercicios de IA para directorios, líderes de transformación y de personas. Gratis y listos para usar; el test SCALA solo pide tu correo para enviarte el perfil.'
+    titulo = 'Biblioteca gratuita de recursos de IA para líderes | HEI01'
+    desc = 'Prompts, plantillas, checklists y ejercicios de IA para directorios y líderes de transformación y de personas. Gratis y listos para usar hoy.'
     tipos = {k: v for k, v in TIPO.items() if any(r['tipo'] == k for r in todos)}
-    s = cabeza(titulo, desc, url)
+    s = cabeza(titulo, desc, url, jsonld([
+        {'@type': 'CollectionPage', '@id': url + '#coleccion', 'name': 'Biblioteca de recursos', 'url': url, 'inLanguage': 'es-CL',
+         'isPartOf': {'@id': DOMINIO + '/#sitio'}, 'publisher': {'@type': 'Organization', '@id': ORG, 'name': 'HEI01', 'url': DOMINIO + '/'},
+         'hasPart': [{'@type': 'Article', '@id': f'{DOMINIO}/recursos/{r["slug"]}.html#articulo', 'headline': r['titulo'],
+                      'url': f'{DOMINIO}/recursos/{r["slug"]}.html'} for r in todos]},
+        migas_ld(('Inicio', DOMINIO + '/'), ('Biblioteca de recursos', url))]))
     s += f'''<main class="contenedor">
   <section class="hero">
     <span class="pildora"><span class="punto"></span>Biblioteca de recursos</span>

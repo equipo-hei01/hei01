@@ -2,6 +2,9 @@
  {
   "slug": "diagnostico-ruta-01",
   "titulo": "Diagnóstico Ruta 01: ¿en qué paso está tu organización con la IA?",
+  "seo_titulo": "Diagnóstico Ruta 01: tu organización frente a la IA | HEI01",
+  "seo_descripcion": "Responde 12 preguntas en 3 minutos y descubre en cuál de los cuatro pasos está tu organización con la IA y por cuál conviene partir. Diagnóstico gratis.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio",
    "transformacion",
@@ -142,6 +145,9 @@
  {
   "slug": "skill-presentaciones-que-persuaden",
   "titulo": "Skill de IA: presentaciones que el comité entiende y aprueba",
+  "seo_titulo": "Skill de IA: presentaciones que el comité aprueba | HEI01",
+  "seo_descripcion": "Instala esta Skill en Claude o ChatGPT y prepara tu próxima presentación con método: a quién le hablas, qué necesitas que decida y cómo ordenarla.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio",
    "transformacion"
@@ -211,6 +217,9 @@
  {
   "slug": "10-preguntas-ia-directorio",
   "titulo": "10 preguntas de IA que tu directorio debería poder responder",
+  "seo_titulo": "10 preguntas de IA que tu directorio debe responder | HEI01",
+  "seo_descripcion": "Checklist gratis de 10 preguntas sobre IA para tu directorio: responde sí, a medias o no y descubre, con evidencia, cuál es tu punto de partida.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio"
   ],
@@ -296,6 +305,9 @@
  {
   "slug": "prompt-informe-ia-directorio",
   "titulo": "Prompt: tu informe de IA para el directorio en una página",
+  "seo_titulo": "Prompt: informe de IA para el directorio en 1 página | HEI01",
+  "seo_descripcion": "Prompt gratis para ordenar lo que ya tienes en una página que el directorio lee en 3 minutos: qué avanzó, qué riesgo hay y qué decisión necesitas.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio"
   ],
@@ -331,6 +343,9 @@
  {
   "slug": "politica-uso-ia-una-pagina",
   "titulo": "Plantilla: política de uso de IA en una página",
+  "seo_titulo": "Plantilla de política de uso de IA en una página | HEI01",
+  "seo_descripcion": "Plantilla gratis de política de uso de IA en una página: qué sí, qué no, con qué datos y a quién preguntar. Reglas simples que todos entienden.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio",
    "personas"
@@ -400,6 +415,9 @@
  {
   "slug": "quien-responde-si-la-ia-sale-mal",
   "titulo": "Ejercicio: ¿quién responde si la IA sale mal?",
+  "seo_titulo": "Ejercicio: ¿quién responde si la IA sale mal? | HEI01",
+  "seo_descripcion": "Ejercicio gratis para armar un mapa de responsables de cada iniciativa de IA: quién es el dueño, quién revisa y a quién avisar, antes de que pase algo.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio",
    "transformacion"
@@ -462,6 +480,9 @@
  {
   "slug": "test-scala-priorizar-ia",
   "titulo": "Test SCALA: ¿cómo estás liderando la adopción de IA?",
+  "seo_titulo": "Test SCALA: ¿cómo lideras la adopción de IA? | HEI01",
+  "seo_descripcion": "Responde 15 preguntas en 4 minutos y recibe en tu correo tu perfil SCALA: cómo ves, como líder, cada dimensión de la adopción de IA.",
+  "fecha": "2026-12-09",
   "para": [
    "directorio",
    "transformacion"
@@ -500,6 +521,9 @@
  {
   "slug": "prompt-matriz-priorizacion-ia",
   "titulo": "Prompt: matriz de priorización de iniciativas de IA",
+  "seo_titulo": "Prompt: matriz para priorizar iniciativas de IA | HEI01",
+  "seo_descripcion": "Prompt gratis para ordenar tus iniciativas de IA por valor, factibilidad, riesgo y adopción, con la razón de cada puntaje. Argumentos para priorizar.",
+  "fecha": "2026-12-09",
   "para": [
    "transformacion",
    "directorio"
@@ -536,6 +560,9 @@
  {
   "slug": "plan-90-dias-piloto-ia",
   "titulo": "Plantilla: plan de 90 días para un piloto de IA que escale",
+  "seo_titulo": "Plantilla: plan de 90 días para un piloto de IA | HEI01",
+  "seo_descripcion": "Plantilla gratis para definir un piloto de IA con fecha de término y criterio de escalar o cerrar. Evita el piloto eterno: cada prueba termina en decisión.",
+  "fecha": "2026-12-09",
   "para": [
    "transformacion"
   ],
@@ -626,6 +653,9 @@
  {
   "slug": "prompt-proceso-a-caso-de-uso",
   "titulo": "Prompt: de un proceso de tu área a un caso de uso de IA",
+  "seo_titulo": "Prompt: de un proceso a un caso de uso de IA | HEI01",
+  "seo_descripcion": "Prompt gratis: describe un proceso tal como lo hacen hoy y obtén dónde ayuda la IA, dónde no y cómo probarlo. Un caso concreto para la próxima semana.",
+  "fecha": "2026-12-09",
   "para": [
    "transformacion",
    "personas"
@@ -662,6 +692,9 @@
  {
   "slug": "ia-como-aliada-5-conversaciones",
   "titulo": "IA como aliada: 5 conversaciones con tus equipos",
+  "seo_titulo": "IA como aliada: 5 conversaciones con tus equipos | HEI01",
+  "seo_descripcion": "Guía gratis con 5 conversaciones para cuidar y avanzar a la vez: qué decir y qué no cuando tu equipo pregunta por la IA. Narrativa clara y honesta.",
+  "fecha": "2026-12-09",
   "para": [
    "personas"
   ],
@@ -724,6 +757,9 @@
  {
   "slug": "prompt-preparar-conversacion-ia-equipo",
   "titulo": "Prompt: prepara la conversación sobre IA con tu equipo",
+  "seo_titulo": "Prompt: prepara la conversación de IA con tu equipo | HEI01",
+  "seo_descripcion": "Prompt gratis para anticipar las preguntas y los miedos de tu equipo sobre la IA y llegar con respuestas honestas a una conversación, no a un anuncio.",
+  "fecha": "2026-12-09",
   "para": [
    "personas",
    "transformacion"
@@ -759,6 +795,9 @@
  {
   "slug": "mapa-tareas-rol-ia",
   "titulo": "Ejercicio: el mapa de tareas de un rol frente a la IA",
+  "seo_titulo": "Ejercicio: mapa de tareas de un rol frente a la IA | HEI01",
+  "seo_descripcion": "Ejercicio gratis para ver qué tareas de un rol puede apoyar la IA, cuáles acompaña y cuáles siguen siendo 100 % humanas. Responde qué cambia en el trabajo.",
+  "fecha": "2026-12-09",
   "para": [
    "personas",
    "transformacion"
@@ -799,6 +838,9 @@
  {
   "slug": "checklist-plan-upskilling-ia",
   "titulo": "Checklist: tu plan de upskilling con IA antes de contratar un curso",
+  "seo_titulo": "Checklist de upskilling en IA antes de contratar | HEI01",
+  "seo_descripcion": "Checklist gratis de 8 preguntas para revisar antes de contratar un curso de IA, y que la formación cambie la forma de trabajar y no quede en el cajón.",
+  "fecha": "2026-12-09",
   "para": [
    "personas"
   ],

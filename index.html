@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/portada.css?v=32">
+<link rel="stylesheet" href="assets/portada.css?v=34">
 <link rel="stylesheet" href="assets/menu-movil.css?v=2">
 <script src="assets/fondo-portada.js?v=3" defer></script>
 <script src="assets/menu-movil.js?v=2" defer></script>
@@ -117,6 +117,64 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "@id": "https://hei01.com/#faq",
+ "inLanguage": "es-CL",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Qué hace HEI01?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "HEI01 ayuda a las organizaciones a adoptar inteligencia artificial con orden. Primero ordenamos y protegemos: qué proteger, quién decide y bajo qué reglas. Después orientamos a ejecutivos y directores, movilizamos a la organización y aceleramos la adopción."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quiero usar inteligencia artificial en mi empresa y no sé por dónde partir. ¿Qué hago primero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ordenar antes de acelerar. Antes de sumar herramientas o pilotos, conviene definir qué proteger, quién decide y bajo qué reglas se usa la IA. Para una primera foto puedes hacer el test SCALA: es gratis, online y toma 4 minutos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "En mi empresa cada área usa la IA por su cuenta. ¿Cómo se ordena?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Con tres definiciones compartidas: una matriz de responsabilidades con dueños definidos, un criterio común para el portafolio de herramientas y una política de uso de IA lista para socializar. Son los entregables del primer paso de la ruta: ordenamos y protegemos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo decidimos qué proyecto de IA va primero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Con un criterio compartido, en vez de la urgencia de cada área. Usamos un radar de 4 zonas (Demanda, Entrega, Soporte y Exposición) según necesidad y nivel de riesgo. El resultado es tu radar de oportunidad, con las primeras iniciativas priorizadas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué pasa si datos de clientes o colaboradores terminan en una IA sin control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tiene un costo: en Chile, la Ley 21.719 contempla multas de hasta 20.000 UTM por infracción. Se evita con reglas simples que las personas conozcan: criterios de licenciamiento, reglas de acceso y excepciones, revisadas con Legal, TI y Seguridad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo se trabaja con HEI01?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hay tres opciones sobre la misma ruta: la formación ejecutiva IA para Líderes (1 mes, 12 horas), los workshops ejecutivos (3 meses, un módulo por mes) y la consultoría (6 meses). Heileen Goodson también da conferencias de IA y stand-up corporativo en Chile, Latinoamérica y España."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="recursos/fondo.webp"><source src="recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
@@ -151,6 +209,14 @@
         <div class="cubo" style="--x:271px;--y:400px;--d:-4.8s"><span class="c-base"></span><span class="c-cuerpo"></span><span class="c-tapa"><svg viewBox="0 0 24 24"><path d="M6 10V5h8l4 4v1M14 5v4h4"/><text x="12" y="19" text-anchor="middle">DOC</text></svg></span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 1b. QUÉ ES HEI01 (definición breve, pensada para que se pueda citar) -->
+<section id="que-es" class="que-es" aria-labelledby="que-es-titulo">
+  <div class="contenedor que-es-in">
+    <h2 id="que-es-titulo" class="etiqueta">Qué es HEI01</h2>
+    <p class="que-es-texto">HEI01 es una consultoría de adopción de inteligencia artificial para organizaciones de Chile y Latinoamérica. Primero ordenamos y protegemos el uso de la IA; después orientamos a ejecutivos y directores, movilizamos a la organización y aceleramos la adopción. Heileen Goodson, CAIO de HEI01, lidera el trabajo.</p>
   </div>
 </section>
 
@@ -576,6 +642,38 @@
       </li>
     </ul>
     <p class="opciones-nota">Cada peldaño se sube después, sin repetir lo avanzado.</p>
+  </div>
+</section>
+
+<!-- 7b. PREGUNTAS FRECUENTES (visibles; el bloque FAQPage del head se genera desde aquí) -->
+<section id="preguntas" class="faq" aria-labelledby="faq-titulo">
+  <div class="contenedor faq-in">
+    <p class="etiqueta">Preguntas frecuentes</p>
+    <h2 id="faq-titulo" class="headline">Lo que más nos preguntan sobre adoptar IA en una organización.</h2>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Qué hace HEI01?</h3>
+      <p class="faq-a">HEI01 ayuda a las organizaciones a adoptar inteligencia artificial con orden. Primero ordenamos y protegemos: qué proteger, quién decide y bajo qué reglas. Después orientamos a ejecutivos y directores, movilizamos a la organización y aceleramos la adopción.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Quiero usar inteligencia artificial en mi empresa y no sé por dónde partir. ¿Qué hago primero?</h3>
+      <p class="faq-a">Ordenar antes de acelerar. Antes de sumar herramientas o pilotos, conviene definir qué proteger, quién decide y bajo qué reglas se usa la IA. Para una primera foto puedes hacer el test SCALA: es gratis, online y toma 4 minutos.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">En mi empresa cada área usa la IA por su cuenta. ¿Cómo se ordena?</h3>
+      <p class="faq-a">Con tres definiciones compartidas: una matriz de responsabilidades con dueños definidos, un criterio común para el portafolio de herramientas y una política de uso de IA lista para socializar. Son los entregables del primer paso de la ruta: ordenamos y protegemos.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Cómo decidimos qué proyecto de IA va primero?</h3>
+      <p class="faq-a">Con un criterio compartido, en vez de la urgencia de cada área. Usamos un radar de 4 zonas (Demanda, Entrega, Soporte y Exposición) según necesidad y nivel de riesgo. El resultado es tu radar de oportunidad, con las primeras iniciativas priorizadas.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Qué pasa si datos de clientes o colaboradores terminan en una IA sin control?</h3>
+      <p class="faq-a">Tiene un costo: en Chile, la Ley 21.719 contempla multas de hasta 20.000 UTM por infracción. Se evita con reglas simples que las personas conozcan: criterios de licenciamiento, reglas de acceso y excepciones, revisadas con Legal, TI y Seguridad.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Cómo se trabaja con HEI01?</h3>
+      <p class="faq-a">Hay tres opciones sobre la misma ruta: la formación ejecutiva IA para Líderes (1 mes, 12 horas), los workshops ejecutivos (3 meses, un módulo por mes) y la consultoría (6 meses). Heileen Goodson también da conferencias de IA y stand-up corporativo en Chile, Latinoamérica y España.</p>
+    </div>
   </div>
 </section>
 
