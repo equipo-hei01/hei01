@@ -706,7 +706,7 @@
   "minutos": 10,
   "palabra": "PERSONAS",
   "resumen": "Para cuidar y avanzar a la vez: qué decir (y qué no) cuando el equipo pregunta por la IA.",
-  "para_que": "Gestionar el miedo que nadie gestiona. No falta otra capacitación: falta una narrativa clara y conversaciones honestas.",
+  "para_que": "Gestionar el miedo que nadie gestiona. No falta otra formación: falta una narrativa clara y conversaciones honestas.",
   "necesitas": "Saber qué está decidido y qué no en tu organización sobre IA.",
   "bloques": [
    {
@@ -734,7 +734,7 @@
      },
      {
       "titulo": "¿Cómo sabemos que funciona?",
-      "no": "Medir solo horas de capacitación.",
+      "no": "Medir solo horas de formación.",
       "si": "Medir uso real, confianza y clima, y contarlo de vuelta al equipo."
      }
     ]

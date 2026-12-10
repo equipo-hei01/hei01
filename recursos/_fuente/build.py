@@ -91,13 +91,13 @@ def cabeza(titulo, descripcion, url, datos=''):
 <header class="barra">
   <nav class="nav-pill" aria-label="Principal">
     <a href="../" class="nav-logo"><img src="../assets/marca/hei01-compacto.svg" alt="HEI01" width="75" height="34"></a>
-    <a href="../" class="nav-link">Orquestación</a>
+    <a href="../" class="nav-link">Inicio</a><a href="../consultoria.html" class="nav-link">Consultoría</a>
     <a href="../formaciones.html" class="nav-link">Formaciones</a>
     <a href="../conferencias.html" class="nav-link">Conferencias</a>
     <a href="./" class="nav-link activo" aria-current="page">Recursos</a>
     <a href="../contact/" class="btn-oscuro">Agendar sesión →</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-drop" aria-label="Menú"><svg class="ico-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="ico-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg></button>
-    <nav class="nav-drop" id="nav-drop" aria-label="Menú móvil" hidden><a href="../">Orquestación</a><a href="../formaciones.html">Formaciones</a><a href="../conferencias.html">Conferencias</a><a href="./" aria-current="page">Recursos</a><a href="../contact/" class="nav-drop-cta">Agendar sesión →</a></nav>
+    <nav class="nav-drop" id="nav-drop" aria-label="Menú móvil" hidden><a href="../">Inicio</a><a href="../consultoria.html">Consultoría</a><a href="../formaciones.html">Formaciones</a><a href="../conferencias.html">Conferencias</a><a href="./" aria-current="page">Recursos</a><a href="../contact/" class="nav-drop-cta">Agendar sesión →</a></nav>
   </nav>
 </header>
 '''
