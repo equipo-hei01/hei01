@@ -210,6 +210,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 /* === TARJETAS DE CURSO (acordeon) === */
 .courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .courses-grid>.ccard{min-width:0}
+.ccard{scroll-margin-top:110px}
 .ccard-detail .tabla-comp{grid-template-columns:110px minmax(0,1fr);min-width:0}
 @media (max-width:640px){.ccard-detail .tabla-comp{grid-template-columns:88px minmax(0,1fr)}}
 .ccard-detail .tabla-comp [role=cell]{overflow-wrap:anywhere}
@@ -898,21 +899,26 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               </div>
             </div>
           </div>
-          <div class="ccard" onclick="openCard(this)">
+          <div class="ccard" id="claude-profesionales" onclick="openCard(this)">
             <div class="ccard-num fila">Curso 3 de 5 <span class="tag tag-rosa">Nuevo</span></div>
             <div class="ccard-top">
-              <div class="ccard-title">Claude para líderes</div>
+              <div class="ccard-title">Claude para profesionales</div>
               <span class="ccard-hours">4h</span>
             </div>
-            <p class="ccard-desc">Para jefaturas y líderes de equipo: cada uno convierte una tarea de gestión que repite, como el seguimiento semanal o la preparación de sus reuniones 1 a 1, en un sistema que trabaja solo.</p>
-            <div class="ccard-lbd">Taller · cada líder construye con una tarea real de su equipo</div>
+            <p class="ccard-desc">Del prompt al sistema. Para quienes ya usan Claude a diario: esa tarea que repites cada semana, hazla por última vez. Claude aprende tu tarea y la hace como tú.</p>
+            <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
             <div class="ccard-detail">
+              <div class="outcomes">
+                <div class="outcomes-label">Dos modalidades, el mismo programa</div>
+                <div class="outcome-item"><span><strong>Formación abierta:</strong> presencial, máximo 10 personas con 2 facilitadores, $350.000 CLP por persona</span></div>
+                <div class="outcome-item"><span><strong>Para tu equipo (in company):</strong> para jefaturas y líderes, con una tarea de gestión de su equipo; el valor se entrega en la sesión ejecutiva</span></div>
+              </div>
               <div class="tabla-wrap">
                 <div class="tabla-comp" role="table" aria-label="Agenda de 4 horas">
-                  <div role="row"><div class="h" role="cell">0:00–0:20</div><div role="cell"><span class="m">ENCUADRE</span> — Cada líder define la tarea de su equipo que va a resolver</div></div>
-                  <div role="row"><div class="h" role="cell">0:20–0:55</div><div role="cell"><span class="m">01 · PROYECTOS</span> — Crea su proyecto con contexto y archivos que no se repiten</div></div>
-                  <div role="row"><div class="h" role="cell">0:55–1:40</div><div role="cell"><span class="m">02 · SKILLS</span> — Convierte su método en pasos, reglas y formato, y lo prueba</div></div>
+                  <div role="row"><div class="h" role="cell">0:00–0:20</div><div role="cell"><span class="m">ENCUADRE</span> — Cada persona define la tarea que va a dejar de hacer a mano</div></div>
+                  <div role="row"><div class="h" role="cell">0:20–0:55</div><div role="cell"><span class="m">01 · PROYECTOS</span> — Crea su proyecto con el contexto y los archivos que hoy pega cada vez</div></div>
+                  <div role="row"><div class="h" role="cell">0:55–1:40</div><div role="cell"><span class="m">02 · SKILLS</span> — Convierte su know-how en pasos, criterios y formato, y lo prueba</div></div>
                   <div role="row"><div class="h" role="cell">1:40–1:55</div><div role="cell"><span class="m">PAUSA</span></div></div>
                   <div role="row"><div class="h" role="cell">1:55–2:35</div><div role="cell"><span class="m">03 · MCP Y CONECTORES</span> — Conecta Claude a su correo, Drive o planillas</div></div>
                   <div role="row"><div class="h" role="cell">2:35–3:10</div><div role="cell"><span class="m">04 · ARTEFACTOS</span> — Lleva el resultado a un documento, tablero o página</div></div>
@@ -921,7 +927,14 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
                 </div>
               </div>
               <div class="outcomes">
-                <div class="outcomes-label">Ejercicios con casos de líderes</div>
+                <div class="outcomes-label">Qué podrías construir</div>
+                <div class="outcome-item">Reporte semanal</div>
+                <div class="outcome-item">Comparación de propuestas</div>
+                <div class="outcome-item">Resumen de seguimiento</div>
+                <div class="outcome-item">Preparación de reuniones</div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Para tu equipo: ejercicios con casos de líderes</div>
                 <div class="outcome-item"><span><strong>Seguimiento semanal del equipo:</strong> avances, bloqueos y compromisos en un solo resumen</span></div>
                 <div class="outcome-item"><span><strong>Reuniones 1 a 1:</strong> preparación con los acuerdos anteriores y los temas pendientes de cada persona</span></div>
                 <div class="outcome-item"><span><strong>Minutas y acuerdos:</strong> de la reunión a las tareas con responsable y fecha</span></div>
@@ -930,21 +943,33 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
                 <div class="outcome-item"><span><strong>Inducción de nuevos integrantes:</strong> plan de las primeras semanas con los materiales del área</span></div>
               </div>
               <div class="outcomes">
-                <div class="outcomes-label">Cada líder se lleva su tarea resuelta</div>
-                <div class="outcome-item">Proyecto configurado con el contexto y los archivos de su equipo</div>
-                <div class="outcome-item">Skill reutilizable con su forma de hacer la tarea</div>
-                <div class="outcome-item">Conectores activos a su correo, Drive o planillas</div>
-                <div class="outcome-item">Artefacto de salida listo para compartir con su equipo o su gerencia</div>
-                <div class="outcome-item">Rutina programada, si el plan y los permisos de su cuenta lo permiten</div>
+                <div class="outcomes-label">No te llevas apuntes: te llevas tu tarea resuelta</div>
+                <div class="outcome-item">Proyecto configurado con el contexto y los archivos de tu caso</div>
+                <div class="outcome-item">Skill reutilizable con pasos, reglas y criterios claros</div>
+                <div class="outcome-item">Conectores activos a tus herramientas y datos</div>
+                <div class="outcome-item">Artefacto de salida con un resultado que puedes revisar y usar</div>
+                <div class="outcome-item">Rutina programada, si tu acceso lo permite</div>
+                <div class="outcome-item">Bono: guía para replicarlo con tu siguiente tarea</div>
               </div>
               <div class="outcomes">
-                <div class="outcomes-label">Qué se necesita</div>
-                <div class="outcome-item">Cuenta de Claude con plan pagado y su computador</div>
-                <div class="outcome-item">Una tarea de gestión que repite, que sabe hacer y que tiene datos</div>
-                <div class="outcome-item">Validación previa de TI para conectar correo, Drive o planillas</div>
+                <div class="outcomes-label">Es para ti si traes una tarea que…</div>
+                <div class="outcome-item">Repites cada semana, cada mes o con cada caso</div>
+                <div class="outcome-item">Sabes hacer y sabes cuándo queda bien</div>
+                <div class="outcome-item">Tiene datos: archivos, planillas o apps que conectaremos</div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">No es para ti si…</div>
+                <div class="outcome-item">Estás dando tus primeros pasos con IA</div>
+                <div class="outcome-item">Buscas inspiración, sin manos a la obra</div>
+                <div class="outcome-item">No tienes una tarea concreta que traer</div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Qué necesitas</div>
+                <div class="outcome-item">Tu cuenta de Claude, tu computador y una tarea que quieras dejar de hacer a mano</div>
+                <div class="outcome-item">Para tu equipo: cuentas con plan pagado y validación previa de TI para conectar correo, Drive o planillas</div>
               </div>
               <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Claude para líderes · 4h')">Inscribir este curso</button>
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Claude para profesionales · 4h')">Inscribir este curso</button>
               </div>
             </div>
           </div>
@@ -1448,6 +1473,22 @@ function setLevel(n) {
   document.getElementById('global-reg-form').style.display = 'none';
 }
 
+/* ===== ENLACE DIRECTO A UN CURSO (formaciones.html#id-del-curso) ===== */
+function abrirCursoDesdeEnlace() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const card = document.getElementById(id);
+  if (!card || !card.classList.contains('ccard')) return;
+  const panel = card.closest('.level-panel');
+  if (!panel) return;
+  if (typeof setPath === 'function') setPath('paquetes');
+  setLevel(Number(panel.id.replace('panel-', '')));
+  if (!card.classList.contains('open')) openCard(card);
+  setTimeout(() => card.scrollIntoView({behavior: SCROLL_BEHAVIOR, block: 'start'}), 50);
+}
+window.addEventListener('hashchange', abrirCursoDesdeEnlace);
+document.addEventListener('DOMContentLoaded', abrirCursoDesdeEnlace);
+
 /* ===== ACCORDION CARDS (one at a time) ===== */
 function openCard(card) {
   if (card.classList.contains('open')) {
@@ -1588,7 +1629,7 @@ const BUILDER_DATA = [
   { level:3, name:'Practicante', courses:[
     { id:'ao', name:'Avanzada Operativa', hours:4, desc:'IA aplicada a procesos propios del área' },
     { id:'li', name:'IA para Líderes', hours:12, desc:'Movilizar a las personas, victorias rápidas y liderazgo de adopción' },
-    { id:'cl', name:'Claude para líderes', hours:4, desc:'Una tarea de gestión del equipo convertida en un sistema en Claude' },
+    { id:'cp', name:'Claude para profesionales', hours:4, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
     { id:'ve', name:'IA para Ventas', hours:8, desc:'Ciclo comercial completo con IA, de la atracción al cierre' },
     { id:'la', name:'Laboratorio de Innovación', hours:8, desc:'De la idea al prototipo de IA en un día' }
   ]},

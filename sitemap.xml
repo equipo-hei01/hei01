@@ -37,8 +37,13 @@
   </url>
   <url>
     <loc>https://hei01.com/recursos/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hei01.com/recursos/mapa-del-pulpo.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hei01.com/recursos/diagnostico-ruta-01.html</loc>

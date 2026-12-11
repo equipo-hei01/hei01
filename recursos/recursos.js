@@ -157,3 +157,29 @@
   if(p.get('q')) q.value = p.get('q');
   aplicar();
 })();
+
+// Medición de descargas y UTM (utm_source, utm_medium, utm_campaign, utm_content).
+// Las UTM de la visita se guardan en la sesión, viajan en el evento de descarga y se agregan a los enlaces externos marcados con data-utm.
+(function(){
+  var u = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ var v = q.get(k); if(v) u[k] = v.slice(0, 60); });
+    if (Object.keys(u).length) sessionStorage.setItem('hei01_utm', JSON.stringify(u));
+    else u = JSON.parse(sessionStorage.getItem('hei01_utm') || '{}');
+  } catch (e) {}
+  if (Object.keys(u).length) {
+    document.querySelectorAll('a[data-utm]').forEach(function(a){
+      if (a.host === location.host) return;
+      try { var url = new URL(a.href); Object.keys(u).forEach(function(k){ url.searchParams.set(k, u[k]); }); a.href = url.toString(); } catch (e) {}
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-descarga]');
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    var ev = { event: 'descarga_recurso', recurso: a.getAttribute('data-descarga'), archivo: a.getAttribute('href'), pagina: location.pathname };
+    Object.keys(u).forEach(function(k){ ev[k] = u[k]; });
+    window.dataLayer.push(ev);
+  });
+})();

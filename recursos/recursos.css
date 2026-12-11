@@ -220,6 +220,25 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .siguiente{text-align:center;padding:30px 24px 34px;margin:24px 0 56px;border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,#F4F4F6,#fff 70%);box-shadow:var(--sombra)}
 .siguiente p{color:var(--suave);font-weight:500;max-width:540px;margin:0 auto 18px}
 .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* recurso descargable: vista previa, botón grande, hojas y puente */
+.descarga{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:center;margin:30px 0 6px;padding:22px;border-radius:24px;background:var(--vidrio);box-shadow:var(--sombra)}
+.descarga-vista{display:block;border-radius:14px;overflow:hidden;box-shadow:var(--sombra-alta);aspect-ratio:3/4;background:var(--tinta)}
+.descarga-vista img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.descarga-que{font-size:17px;font-weight:500;color:var(--tinta);margin-bottom:18px}
+.btn-grande{font-size:17px;padding:15px 26px;min-height:52px}
+.descarga-nota{margin-top:12px;font-size:14px;color:var(--suave)}
+.hojas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hoja{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 20px}
+.hoja img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:var(--sombra)}
+.hoja .tipo{margin-top:4px}
+.hoja h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.hoja p{font-size:15px}
+.nota{margin-top:10px;font-size:13px;color:var(--suave)!important}
+.puente{margin:36px 0;padding:28px;border-radius:20px;background:var(--tinta);color:#fff;box-shadow:var(--sombra-alta)}
+.puente p{font-size:19px;line-height:1.5;letter-spacing:-.015em;margin-bottom:18px}
+.puente .btn-oscuro{background:#fff;color:var(--tinta)}
+.img-pregunta{display:block;width:min(100%,420px);height:auto;margin:48px auto -18px}
+@media (max-width:720px){.descarga{grid-template-columns:1fr;padding:16px;gap:18px;margin-top:22px}.descarga-texto{order:-1}.descarga-que{font-size:16px;margin-bottom:14px}.descarga-vista{aspect-ratio:16/10;max-width:none}.btn-grande{width:100%;justify-content:center}.hojas{grid-template-columns:1fr}.puente{padding:22px 20px}.puente .btn-oscuro{width:100%;justify-content:center;white-space:normal;text-align:center}}
 .relacionados h2{font-size:28px;font-weight:400;letter-spacing:-.03em;margin-bottom:18px}
 .cierre{text-align:center;margin:30px auto 70px;max-width:760px;padding:40px 24px;border-radius:24px;background:var(--tinta);color:#fff;box-shadow:var(--sombra-alta)}
 .cierre h2{font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.1}

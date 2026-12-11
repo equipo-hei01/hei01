@@ -21,6 +21,7 @@ Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias tamb
 - [10 preguntas de IA que tu directorio debería poder responder](https://hei01.com/recursos/10-preguntas-ia-directorio.html)
 - [Diagnóstico Ruta 01](https://hei01.com/recursos/diagnostico-ruta-01.html)
 - [Test SCALA](https://hei01.com/recursos/test-scala-priorizar-ia.html)
+- [El mapa del pulpo](https://hei01.com/recursos/mapa-del-pulpo.html): PDF gratis con los 2 orquestadores, 57 subagentes y 5 hooks con que Heileen Goodson delegó su contenido en agentes de Claude.
 
 ## Contacto
 

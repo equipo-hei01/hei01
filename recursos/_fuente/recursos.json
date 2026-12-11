@@ -1,5 +1,114 @@
 [
  {
+  "slug": "mapa-del-pulpo",
+  "titulo": "El mapa del pulpo: mi contenido delegado en agentes de Claude",
+  "h1": "Dejé de ser pulpopreneur.",
+  "seo_titulo": "El mapa del pulpo: delega tu contenido en agentes | HEI01",
+  "seo_descripcion": "Descarga gratis el mapa de 2 orquestadores, 57 subagentes y 5 hooks con que delegué mi contenido en Claude, por USD 125 al mes. PDF de 3 hojas.",
+  "og_imagen": "pulpo/mapa-del-pulpo-og.png",
+  "og_alt": "El mapa del pulpo: Dejé de ser pulpopreneur. 2 orquestadores, 57 subagentes, 5 hooks, USD 125 al mes.",
+  "fecha": "2026-12-11",
+  "para": [
+   "emprendedores"
+  ],
+  "necesidad": [
+   "delegar"
+  ],
+  "tipo": "mapa",
+  "herramienta": "PDF de 3 hojas",
+  "minutos": 5,
+  "palabra": "PULPO",
+  "resumen": "Cómo repartí mi contenido entre agentes con Claude: 2 orquestadores, 57 subagentes y 5 hooks, por USD 125 al mes.",
+  "descarga": {
+   "archivo": "pulpo/mapa-del-pulpo-HEI01.pdf",
+   "nombre": "mapa-del-pulpo-HEI01.pdf",
+   "vista": "pulpo/hoja-1.webp",
+   "alto_vista": 1551,
+   "que": "El mapa completo en 3 hojas: la cabeza y sus brazos, el orquestador de contenido y el orquestador de video.",
+   "boton": "Descargar el mapa del pulpo",
+   "nota": "PDF · 2,2 MB · descarga directa, sin dejar tu correo."
+  },
+  "para_que": "Ver qué hace cada brazo cuando el contenido se reparte entre agentes: quién decide la idea, quién escribe en cada red, quién revisa que suene a ti y quién deja todo listo para publicar.",
+  "necesitas": "Nada para leerlo. Para armar el tuyo necesitas Claude y tener claro qué brazo soltar primero.",
+  "bloques": [
+   {
+    "tipo": "hojas",
+    "titulo": "Qué trae el mapa",
+    "items": [
+     {
+      "etiqueta": "Hoja 1",
+      "titulo": "La cabeza y sus brazos",
+      "imagen": "pulpo/hoja-1-mini.webp",
+      "alt": "Hoja 1 del mapa: la cabeza y sus brazos",
+      "texto": "La foto completa: los 2 orquestadores, los 57 subagentes y los 5 hooks que cuidan la marca, y quién decide en cada paso."
+     },
+     {
+      "etiqueta": "Hoja 2 · 34 brazos",
+      "titulo": "El orquestador de contenido",
+      "imagen": "pulpo/hoja-2-mini.webp",
+      "alt": "Hoja 2 del mapa: el orquestador de contenido",
+      "texto": "De una sola idea saca tres piezas, para Instagram, LinkedIn personal y LinkedIn de empresa, cada una con su formato y su voz."
+     },
+     {
+      "etiqueta": "Hoja 3 · 23 brazos",
+      "titulo": "El orquestador de video",
+      "imagen": "pulpo/hoja-3-mini.webp",
+      "alt": "Hoja 3 del mapa: el orquestador de video",
+      "texto": "Decide si una idea va grabada o animada y reparte gancho, formato, edición y revisión hasta dejar el video listo."
+     }
+    ]
+   },
+   {
+    "tipo": "tabla",
+    "titulo": "Qué cambió",
+    "encabezado": [
+     "Indicador",
+     "Antes",
+     "Hoy"
+    ],
+    "filas": [
+     [
+      "Impresiones en 7 días",
+      "1.993",
+      "4.374"
+     ],
+     [
+      "Conversaciones por semana",
+      "13",
+      "20"
+     ],
+     [
+      "Reuniones por semana",
+      "0",
+      "2"
+     ]
+    ],
+    "nota": "LinkedIn de Heileen y de HEI01. Antes: 8 nov 2026. Hoy: 27 nov a 8 dic 2026."
+   },
+   {
+    "tipo": "puente",
+    "texto": "El mapa muestra qué hace cada brazo. Construirlo para tu negocio, con tus propias voces, es lo que hacemos en Claude para profesionales.",
+    "cta": "Ver Claude para profesionales",
+    "url": "../formaciones.html#claude-profesionales"
+   }
+  ],
+  "criterio": "Emprender es tener ocho brazos. Yo me quedé con la cabeza: decido la idea y apruebo. Los agentes hacen el resto y los hooks cuidan que todo suene a mí.",
+  "pregunta": "¿Cuál de tus brazos soltarías primero?",
+  "imagen_pregunta": {
+   "src": "pulpo/pulpita-orquestadora.webp",
+   "alt": "La pulpita orquestadora: una pulpita con corona que reparte tareas entre sus brazos",
+   "ancho": 720,
+   "alto": 459
+  },
+  "siguiente": {
+   "texto": "Respóndeme con ese brazo y te digo por dónde partiría.",
+   "cta": "Agenda una conversación",
+   "url": "../contact/",
+   "cta2": "Respóndeme en LinkedIn",
+   "url2": "https://linkedin.com/in/heileengoodson"
+  }
+ },
+ {
   "slug": "diagnostico-ruta-01",
   "titulo": "Diagnóstico Ruta 01: ¿en qué paso está tu organización con la IA?",
   "seo_titulo": "Diagnóstico Ruta 01: tu organización frente a la IA | HEI01",

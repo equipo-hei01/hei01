@@ -18,9 +18,9 @@ DOMINIO = 'https://hei01.com'
 HOY = datetime.date.today().isoformat()
 AGENDA = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1PQZrGvaF53wBSMlrRLVGigUUl3GasROhOxy6AEsgrtlvdHRfxye6OBRsKI6WdBp5pTV-G0AL4'
 
-PARA = {'directorio': 'Directorio y gerencia general', 'transformacion': 'Transformación e innovación', 'personas': 'Personas y RR. HH.'}
-NECESIDAD = {'ordenar': 'Ordenar', 'decidir': 'Decidir', 'priorizar': 'Priorizar', 'comunicar': 'Comunicar el cambio', 'formar': 'Formar a mi equipo'}
-TIPO = {'checklist': 'Checklist', 'prompt': 'Prompt', 'plantilla': 'Plantilla', 'ejercicio': 'Ejercicio', 'guia': 'Guía', 'test': 'Test', 'skill': 'Skill de IA'}
+PARA = {'directorio': 'Directorio y gerencia general', 'transformacion': 'Transformación e innovación', 'personas': 'Personas y RR. HH.', 'emprendedores': 'Emprendedores y profesionales'}
+NECESIDAD = {'ordenar': 'Ordenar', 'decidir': 'Decidir', 'priorizar': 'Priorizar', 'comunicar': 'Comunicar el cambio', 'formar': 'Formar a mi equipo', 'delegar': 'Delegar en agentes'}
+TIPO = {'checklist': 'Checklist', 'prompt': 'Prompt', 'plantilla': 'Plantilla', 'ejercicio': 'Ejercicio', 'guia': 'Guía', 'test': 'Test', 'skill': 'Skill de IA', 'mapa': 'Mapa en PDF'}
 
 # Íconos de línea, en rosa como los de los módulos de la portada.
 ICONO = {
@@ -30,6 +30,7 @@ ICONO = {
     'ejercicio': '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
     'guia': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 7h6"/>',
     'test': '<path d="M3 12a9 9 0 1 0 9-9"/><path d="M12 3v9l6 3"/>',
+    'mapa': '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
     'skill': '<path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/><path d="M19 3v4M17 5h4"/>',
 }
 
@@ -56,7 +57,8 @@ def icono(tipo, tam=22):
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONO[tipo]}</svg>')
 
 
-def cabeza(titulo, descripcion, url, datos=''):
+def cabeza(titulo, descripcion, url, datos='', imagen=None):
+    img = imagen or {'url': f'{DOMINIO}/og-image.png', 'ancho': 1200, 'alto': 630, 'alt': 'HEI01'}
     return f'''<!DOCTYPE html>
 <html lang="es-CL">
 <head>
@@ -72,8 +74,12 @@ def cabeza(titulo, descripcion, url, datos=''):
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(descripcion)}">
 <meta property="og:locale" content="es_CL">
-<meta property="og:image" content="{DOMINIO}/og-image.png">
+<meta property="og:image" content="{img['url']}">
+<meta property="og:image:width" content="{img['ancho']}">
+<meta property="og:image:height" content="{img['alto']}">
+<meta property="og:image:alt" content="{e(img['alt'])}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{img['url']}">
 {GTM}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,6 +336,25 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .siguiente{text-align:center;padding:30px 24px 34px;margin:24px 0 56px;border-radius:24px;background:radial-gradient(80% 120% at 50% 0%,#F4F4F6,#fff 70%);box-shadow:var(--sombra)}
 .siguiente p{color:var(--suave);font-weight:500;max-width:540px;margin:0 auto 18px}
 .botones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* recurso descargable: vista previa, botón grande, hojas y puente */
+.descarga{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:center;margin:30px 0 6px;padding:22px;border-radius:24px;background:var(--vidrio);box-shadow:var(--sombra)}
+.descarga-vista{display:block;border-radius:14px;overflow:hidden;box-shadow:var(--sombra-alta);aspect-ratio:3/4;background:var(--tinta)}
+.descarga-vista img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.descarga-que{font-size:17px;font-weight:500;color:var(--tinta);margin-bottom:18px}
+.btn-grande{font-size:17px;padding:15px 26px;min-height:52px}
+.descarga-nota{margin-top:12px;font-size:14px;color:var(--suave)}
+.hojas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hoja{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 20px}
+.hoja img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:var(--sombra)}
+.hoja .tipo{margin-top:4px}
+.hoja h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.hoja p{font-size:15px}
+.nota{margin-top:10px;font-size:13px;color:var(--suave)!important}
+.puente{margin:36px 0;padding:28px;border-radius:20px;background:var(--tinta);color:#fff;box-shadow:var(--sombra-alta)}
+.puente p{font-size:19px;line-height:1.5;letter-spacing:-.015em;margin-bottom:18px}
+.puente .btn-oscuro{background:#fff;color:var(--tinta)}
+.img-pregunta{display:block;width:min(100%,420px);height:auto;margin:48px auto -18px}
+@media (max-width:720px){.descarga{grid-template-columns:1fr;padding:16px;gap:18px;margin-top:22px}.descarga-texto{order:-1}.descarga-que{font-size:16px;margin-bottom:14px}.descarga-vista{aspect-ratio:16/10;max-width:none}.btn-grande{width:100%;justify-content:center}.hojas{grid-template-columns:1fr}.puente{padding:22px 20px}.puente .btn-oscuro{width:100%;justify-content:center;white-space:normal;text-align:center}}
 .relacionados h2{font-size:28px;font-weight:400;letter-spacing:-.03em;margin-bottom:18px}
 .cierre{text-align:center;margin:30px auto 70px;max-width:760px;padding:40px 24px;border-radius:24px;background:var(--tinta);color:#fff;box-shadow:var(--sombra-alta)}
 .cierre h2{font-weight:400;font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;line-height:1.1}
@@ -515,6 +540,32 @@ JS = r'''// Biblioteca de recursos HEI01 · generado por recursos/_fuente/build.
   if(p.get('q')) q.value = p.get('q');
   aplicar();
 })();
+
+// Medición de descargas y UTM (utm_source, utm_medium, utm_campaign, utm_content).
+// Las UTM de la visita se guardan en la sesión, viajan en el evento de descarga y se agregan a los enlaces externos marcados con data-utm.
+(function(){
+  var u = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ var v = q.get(k); if(v) u[k] = v.slice(0, 60); });
+    if (Object.keys(u).length) sessionStorage.setItem('hei01_utm', JSON.stringify(u));
+    else u = JSON.parse(sessionStorage.getItem('hei01_utm') || '{}');
+  } catch (e) {}
+  if (Object.keys(u).length) {
+    document.querySelectorAll('a[data-utm]').forEach(function(a){
+      if (a.host === location.host) return;
+      try { var url = new URL(a.href); Object.keys(u).forEach(function(k){ url.searchParams.set(k, u[k]); }); a.href = url.toString(); } catch (e) {}
+    });
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-descarga]');
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    var ev = { event: 'descarga_recurso', recurso: a.getAttribute('data-descarga'), archivo: a.getAttribute('href'), pagina: location.pathname };
+    Object.keys(u).forEach(function(k){ ev[k] = u[k]; });
+    window.dataLayer.push(ev);
+  });
+})();
 '''
 
 
@@ -574,10 +625,11 @@ def bloque(b):
     if t == 'texto':
         return f'<div class="seccion revela">{tit}<p>{e(b["texto"])}</p></div>'
     if t == 'tabla':
-        enc = ''.join(f'<th>{e(c)}</th>' for c in b['encabezado']) if b.get('encabezado') else ''
+        enc = ''.join(f'<th scope="col">{e(c)}</th>' for c in b['encabezado']) if b.get('encabezado') else ''
         enc = f'<thead><tr>{enc}</tr></thead>' if enc else ''
         filas = ''.join('<tr>' + ''.join(f'<td>{e(c)}</td>' for c in f) + '</tr>' for f in b['filas'])
-        return f'<div class="seccion revela">{tit}<div class="tabla-caja"><table class="tabla">{enc}<tbody>{filas}</tbody></table></div></div>'
+        nota = f'<p class="nota">{e(b["nota"])}</p>' if b.get('nota') else ''
+        return f'<div class="seccion revela">{tit}<div class="tabla-caja"><table class="tabla">{enc}<tbody>{filas}</tbody></table></div>{nota}</div>'
     if t == 'dato':
         return f'<div class="dato revela"><strong>{e(b["cifra"])}</strong><div>{e(b["texto"])}<small>Fuente: {e(b["fuente"])}</small></div></div>'
     if t == 'prompt':
@@ -590,6 +642,15 @@ def bloque(b):
         return f'<div class="caja revela">{tit}<p class="suave">{e(b["texto"])}</p></div>'
     if t == 'boton':
         return f'<p class="revela"><a class="btn-oscuro" href="{e(b["url"])}" target="_blank" rel="noopener">{e(b["texto"])} ↗</a></p>'
+    if t == 'hojas':
+        out = f'<div class="seccion"><h2 class="revela">{e(b["titulo"])}</h2><div class="hojas">'
+        for h in b['items']:
+            out += (f'<article class="hoja caja revela"><img src="{e(h["imagen"])}" alt="{e(h["alt"])}" width="600" height="450" loading="lazy" decoding="async">'
+                    f'<span class="tipo">{e(h["etiqueta"])}</span><h3>{e(h["titulo"])}</h3><p class="suave">{e(h["texto"])}</p></article>')
+        return out + '</div></div>'
+    if t == 'puente':
+        return (f'<div class="puente revela"><p>{e(b["texto"])}</p>'
+                f'<a class="btn-oscuro" href="{e(b["url"])}">{e(b["cta"])} →</a></div>')
     if t == 'conversaciones':
         out = '<div class="seccion conv">'
         for n, c in enumerate(b['items'], 1):
@@ -680,17 +741,38 @@ def datos_recurso(r, url):
 def pagina_recurso(r, todos):
     url = f'{DOMINIO}/recursos/{r["slug"]}.html'
     rel = [x for x in todos if x['slug'] != r['slug'] and set(x['para']) & set(r['para'])][:3]
+    if not rel:  # público sin otros recursos: muestra los primeros de la biblioteca
+        rel = [x for x in todos if x['slug'] != r['slug']][:3]
+    og = None
+    if r.get('og_imagen'):
+        og = {'url': f'{DOMINIO}/recursos/{r["og_imagen"]}', 'ancho': 1200, 'alto': 630, 'alt': r.get('og_alt', r['titulo'])}
+    d = r.get('descarga')
+    descarga = ''
+    if d:
+        descarga = (f'<div class="descarga revela"><a class="descarga-vista" href="{e(d["archivo"])}" download="{e(d["nombre"])}" data-descarga="{r["slug"]}" tabindex="-1" aria-hidden="true">'
+                    f'<img src="{e(d["vista"])}" alt="" width="900" height="{d["alto_vista"]}" fetchpriority="high"></a>'
+                    f'<div class="descarga-texto"><p class="descarga-que">{e(d["que"])}</p>'
+                    f'<a class="btn-oscuro btn-grande" href="{e(d["archivo"])}" download="{e(d["nombre"])}" data-descarga="{r["slug"]}">'
+                    f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>{e(d["boton"])}</a>'
+                    f'<p class="descarga-nota">{e(d["nota"])}</p></div></div>')
+    img_preg = ''
+    if r.get('imagen_pregunta'):
+        ip = r['imagen_pregunta']
+        img_preg = f'<img class="img-pregunta revela" src="{e(ip["src"])}" alt="{e(ip["alt"])}" width="{ip["ancho"]}" height="{ip["alto"]}" loading="lazy" decoding="async">'
     sig = r['siguiente']
+    cta2 = sig.get('cta2', 'Cuéntame qué te salió')
+    url2 = sig.get('url2', 'https://linkedin.com/in/heileengoodson')
     sig_url = AGENDA if sig['url'] == '../contact/' else sig['url']
     externo = ' target="_blank" rel="noopener"' if sig_url.startswith('http') else ''
-    s = cabeza(r.get('seo_titulo') or f'{r["titulo"]} · Recursos HEI01', r.get('seo_descripcion') or r['resumen'], url, datos_recurso(r, url))
+    s = cabeza(r.get('seo_titulo') or f'{r["titulo"]} · Recursos HEI01', r.get('seo_descripcion') or r['resumen'], url, datos_recurso(r, url), og)
     actualizado = f'<p class="actualizado revela">Actualizado el {fecha_larga(r["fecha"])} · Heileen Goodson, HEI01</p>' if r.get('fecha') else ''
     s += f'''<main class="contenedor angosto articulo">
   <div class="migas"><a href="./">← Biblioteca de recursos</a></div>
   <span class="pildora"><span class="punto"></span>{e(TIPO[r["tipo"]])} · gratis</span>
-  <h1>{palabras(e(r["titulo"]))}</h1>
+  <h1>{palabras(e(r.get("h1") or r["titulo"]))}</h1>
   <p class="bajada revela">{e(r["resumen"])}</p>
   {actualizado}
+  {descarga}
   <div class="ficha revela">
     <div><span>Para</span>{e(etiquetas(r))}</div>
     <div><span>Tiempo</span>{r["minutos"]} minutos</div>
@@ -701,10 +783,10 @@ def pagina_recurso(r, todos):
   {''.join(bloque(b) for b in r["bloques"])}
   <aside class="criterio revela"><h2>Mi criterio</h2><p>{e(r["criterio"])}</p>
     <div class="firma"><img src="../assets/portrait.png" alt="" width="40" height="40">Heileen Goodson · HEI01</div></aside>
-  <p class="pregunta revela">{e(r["pregunta"])}</p>
+  {img_preg}<p class="pregunta revela">{e(r["pregunta"])}</p>
   <div class="siguiente revela"><p>{e(sig["texto"])}</p>
-    <div class="botones"><a class="btn-oscuro" href="{e(sig_url)}"{externo}>{e(sig["cta"])} →</a>
-    <a class="btn-claro" href="https://linkedin.com/in/heileengoodson" target="_blank" rel="noopener">Cuéntame qué te salió</a></div>
+    <div class="botones"><a class="btn-oscuro" href="{e(sig_url)}"{externo} data-utm>{e(sig["cta"])} →</a>
+    <a class="btn-claro" href="{e(url2)}" target="_blank" rel="noopener">{e(cta2)}</a></div>
   </div>
   <section class="relacionados"><h2 class="revela">Más para ti</h2><div class="grilla">{''.join(tarjeta(x) for x in rel)}</div>
   <p class="revela" style="text-align:center;margin-bottom:40px"><a class="btn-claro" href="./">Ver toda la biblioteca</a></p></section>
