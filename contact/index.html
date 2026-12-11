@@ -33,6 +33,49 @@
 <link rel="stylesheet" href="../assets/menu-movil.css?v=2">
 <script src="../assets/fondo-portada.js?v=3" defer></script>
 <script src="../assets/menu-movil.js?v=2" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://hei01.com/#organizacion",
+   "name": "HEI01",
+   "url": "https://hei01.com/"
+  },
+  {
+   "@type": "ContactPage",
+   "@id": "https://hei01.com/contact/#pagina",
+   "url": "https://hei01.com/contact/",
+   "name": "Agendar sesión",
+   "inLanguage": "es-CL",
+   "about": {
+    "@id": "https://hei01.com/#organizacion"
+   },
+   "isPartOf": {
+    "@id": "https://hei01.com/#sitio"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://hei01.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Agendar sesión",
+     "item": "https://hei01.com/contact/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="../recursos/fondo.webp"><source src="../recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
