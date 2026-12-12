@@ -21,6 +21,14 @@
 <link rel="stylesheet" href="/assets/menu-movil.css?v=2">
 <script src="/assets/fondo-portada.js?v=3" defer></script>
 <script src="/assets/menu-movil.js?v=2" defer></script>
+<style>
+/* Pulpo detective de la 404: solo esta página */
+.pag-hero{padding-top:128px}
+.e404-in{display:block}
+.e404-fig{margin:0 0 8px -12px;width:100%;max-width:600px}
+.e404-fig img{display:block;width:100%;height:auto}
+@media (max-width:640px){.pag-hero{padding-top:104px}.e404-fig{margin-left:-8px}}
+</style>
 </head>
 <body>
 <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="/recursos/fondo.webp"><source src="/recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
@@ -41,11 +49,18 @@
 
 <main class="pag">
 <section class="pag-hero" aria-labelledby="pag-titulo">
-  <div class="contenedor pag-in">
+  <div class="contenedor pag-in e404-in">
+    <figure class="e404-fig">
+      <picture>
+        <img src="/assets/pulpo-404.webp" width="724" height="241" alt="Ilustración animada: un pulpo detective con anteojos busca con una lupa entre carpetas y no encuentra el archivo. Termina con cara triste." fetchpriority="high">
+      </picture>
+    </figure>
+    <div>
     <p class="etiqueta">Error 404</p>
     <h1 id="pag-titulo" class="headline">Esta página no existe o cambió de dirección.</h1>
     <p class="que-es-texto">Puedes volver al inicio o ir directo a lo que buscabas.</p>
     <p class="pag-cta"><a href="/" class="btn btn-pri">Ir al inicio →</a> <a class="enlace" href="/formaciones.html">Formaciones</a> <a class="enlace" href="/conferencias.html">Conferencias</a> <a class="enlace" href="/recursos/">Recursos</a> <a class="enlace" href="/contact/">Agendar sesión</a></p>
+    </div>
   </div>
 </section>
 </main>

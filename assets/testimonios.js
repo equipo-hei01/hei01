@@ -159,11 +159,11 @@
         var abrir = f.hidden;
         f.hidden = !abrir;
         [].forEach.call(abridores, function (o) { o.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
-        if (abrir) f.elements.nombre.focus();
+        if (abrir) { abierto = Date.now(); f.elements.nombre.focus(); }
       });
     });
     var err = f.querySelector('.tst-error');
-    var enviando = false;
+    var enviando = false, abierto = Date.now();
     function fallo(msg, campo) { err.textContent = msg; err.hidden = false; if (campo) campo.focus(); }
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -180,7 +180,10 @@
         var ok = document.getElementById(f.id + '-ok');
         ok.hidden = false; ok.focus();
       };
-      if (f.elements.sitio.value) return listo();   // campo trampa: lo llenan los robots, no las personas
+      // Campo trampa: si viene lleno (un robot, o un asistente de IA que llenó todo) igual se envía;
+      // el Apps Script lo guarda en la pestaña «Revisar» y no manda correo de confirmación.
+      var segundos = Math.round((Date.now() - abierto) / 1000);
+      if (segundos < 3) return fallo('Revisa tus datos y vuelve a presionar el botón.');   // nadie completa esto en menos de 3 segundos
       var btn = f.querySelector('button[type="submit"]');
       enviando = true; btn.disabled = true;
       var origen = f.getAttribute('data-origen'), curso = f.getAttribute('data-curso');
@@ -188,13 +191,13 @@
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre: nombre, email: email, cargo: '', empresa: '', pais: '',
           origen: origen, cursos_seleccionados: [origen], curso: curso, para: para ? para.value : '',
-          expectativa: f.elements.expectativa.value.trim(), pagina: location.pathname, fecha: new Date().toISOString() })
+          expectativa: f.elements.expectativa.value.trim(), segundos: segundos, sitio: f.elements.sitio.value.slice(0, 200), pagina: location.pathname, fecha: new Date().toISOString() })
       }).then(function () {
         (window.dataLayer = window.dataLayer || []).push({ event: 'lista_espera', cta_texto: origen, cta_destino: curso, pagina: location.pathname });
         listo();
       }).catch(function () {
         enviando = false; btn.disabled = false;
-        fallo('No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo, o escríbenos a equipo@hei01.com.');
+        fallo('No pudimos guardar tus datos. Revisa tu conexión e inténtalo de nuevo, o agenda una conversación en hei01.com/contact.');
       });
     });
   }

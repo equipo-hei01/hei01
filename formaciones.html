@@ -1257,11 +1257,12 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
         <div class="person-form-sub">Usaremos estos datos solo para responder tu solicitud.</div>
         <div class="pf-grid">
-          <div class="pf"><label for="gf-nombre">Nombre *</label><input type="text" data-field="nombre" id="gf-nombre" placeholder="Tu nombre" oninput="autoSavePerson()"></div>
-          <div class="pf"><label for="gf-cargo">Cargo *</label><input type="text" data-field="cargo" id="gf-cargo" placeholder="Tu cargo" oninput="autoSavePerson()"></div>
-          <div class="pf pf-full"><label for="gf-email">Correo *</label><input type="email" data-field="email" id="gf-email" placeholder="nombre@empresa.com" oninput="autoSavePerson()"></div>
-          <div class="pf"><label for="gf-empresa">Empresa</label><input type="text" data-field="empresa" id="gf-empresa" placeholder="Nombre de la empresa" oninput="autoSavePerson()"></div>
-          <div class="pf"><label for="gf-pais">País</label><input type="text" data-field="pais" id="gf-pais" placeholder="Chile / México..." oninput="autoSavePerson()"></div>
+          <div class="pf"><label for="gf-nombre">Nombre *</label><input type="text" data-field="nombre" id="gf-nombre" maxlength="80" autocomplete="name" placeholder="Tu nombre" oninput="autoSavePerson()"></div>
+          <div class="pf"><label for="gf-cargo">Cargo *</label><input type="text" data-field="cargo" id="gf-cargo" maxlength="80" autocomplete="organization-title" placeholder="Tu cargo" oninput="autoSavePerson()"></div>
+          <div class="pf pf-full"><label for="gf-email">Correo *</label><input type="email" data-field="email" id="gf-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" oninput="autoSavePerson()"></div>
+          <div class="pf"><label for="gf-empresa">Empresa</label><input type="text" data-field="empresa" id="gf-empresa" maxlength="100" autocomplete="organization" placeholder="Nombre de la empresa" oninput="autoSavePerson()"></div>
+          <div class="sr-only" aria-hidden="true"><label for="gf-sitio">No completar</label><input type="text" id="gf-sitio" name="sitio" tabindex="-1" autocomplete="off" maxlength="200"></div>
+          <div class="pf"><label for="gf-pais">País</label><input type="text" data-field="pais" id="gf-pais" maxlength="60" autocomplete="country-name" placeholder="Chile / México..." oninput="autoSavePerson()"></div>
         </div>
 
         <div id="claude-dates-section" style="display:none;margin-top:1rem">
@@ -1334,7 +1335,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
   <div class="container">
     <div class="section-label animate-on-scroll">Preguntas frecuentes</div>
     <h2 class="headline animate-on-scroll delay-1" id="faq-titulo" style="margin-bottom:.75rem">Lo que nos preguntan antes de decidir</h2>
-    <p class="muted animate-on-scroll delay-2" style="max-width:520px;margin-bottom:2rem">Si tienes una pregunta que no está aquí, escríbenos a <a href="mailto:equipo@hei01.com" class="tlink">equipo@hei01.com</a></p>
+    <p class="muted animate-on-scroll delay-2" style="max-width:520px;margin-bottom:2rem">Si tienes una pregunta que no está aquí, <a href="contact/" class="tlink">agenda una conversación de 30 minutos</a>.</p>
     <div id="faq-list" class="faq-list animate-on-scroll delay-2">
 
       <div class="faq-item">
@@ -1412,7 +1413,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 <!-- FOOTER -->
 <footer data-componente="pie"><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
 <script src="assets/pie.js?v=5" data-base="" defer></script>
-<script src="assets/testimonios.js?v=8" data-base="" defer></script>
+<script src="assets/testimonios.js?v=10" data-base="" defer></script>
 
 <script>
 /* ===== CONSTANTS ===== */
@@ -1537,6 +1538,7 @@ let isEspera = false;
 
 function openGlobalReg(courseName, claudeDates = false, builder = false, espera = false) {
   currentCourse = courseName || '';
+  gfAbierto = Date.now();   // freno contra robots: una persona tarda más de 3 segundos en completar
   isClaude = claudeDates;
   isBuilder = builder;
   isEspera = espera;
@@ -1571,8 +1573,18 @@ function closeGlobalReg() {
 }
 
 let gfSending = false;
+let gfAbierto = Date.now();
 async function submitGlobalForm() {
   if (gfSending) return;
+  // Freno contra robots: nadie completa el formulario en menos de 3 segundos.
+  // El campo trampa no bloquea: si viene lleno (un robot, o un asistente de IA que llenó todo), el envío se guarda
+  // en la pestaña «Revisar» de la planilla y no sale correo de confirmación (lo decide el Apps Script).
+  const segundos = Math.round((Date.now() - gfAbierto) / 1000);
+  if (segundos < 3) {
+    document.getElementById('gf-err-txt').textContent = 'Revisa tus datos y vuelve a presionar Confirmar.';
+    document.getElementById('gf-err').style.display = 'flex';
+    return;
+  }
   const nombre = document.getElementById('gf-nombre').value.trim();
   const email  = document.getElementById('gf-email').value.trim();
   const cargo  = document.getElementById('gf-cargo').value.trim();
@@ -1600,6 +1612,8 @@ async function submitGlobalForm() {
 
   let payload = {
     ...person,
+    segundos: segundos,   // el Apps Script descarta envíos de menos de 3 segundos
+    sitio: (document.getElementById('gf-sitio').value || '').slice(0, 200),   // campo trampa: si viene lleno, va a «Revisar»
     origen: isClaude ? 'Inscripción Claude para Gerentes' :
             isBuilder ? 'Constructor de curso personalizado' :
             'Inscripción curso formaciones'

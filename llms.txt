@@ -6,7 +6,7 @@ Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias tamb
 
 ## Servicios
 
-- [Adopción de IA para organizaciones](https://hei01.com/): la ruta completa (ordenamos, orientamos, movilizamos, aceleramos) y las tres opciones de trabajo: formación ejecutiva IA para Líderes, workshops ejecutivos y consultoría.
+- [Adopción de IA para organizaciones](https://hei01.com/): la ruta completa (ordenamos, orientamos, movilizamos, aceleramos) y las tres opciones de trabajo: formación IA para Ejecutivos (12 horas: ordenar, orientar y movilizar), workshops ejecutivos y consultoría.
 - [Consultoría de adopción de IA para empresas](https://hei01.com/consultoria.html): acompañamiento de 6 meses por los cuatro pasos de la ruta.
 - [Formaciones](https://hei01.com/formaciones.html): formación en IA para ejecutivos y equipos.
 - [Conferencias y stand-up corporativo](https://hei01.com/conferencias.html): Heileen Goodson, con storytelling, neurociencia aplicada y humor.
