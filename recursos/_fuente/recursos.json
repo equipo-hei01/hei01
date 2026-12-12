@@ -578,7 +578,7 @@
     ]
    }
   ],
-  "criterio": "Las celdas rojas son el valor del ejercicio. Si nadie sabe quién responde, no es un problema de tecnología: es de orden, y se resuelve antes del próximo piloto.",
+  "criterio": "Las celdas rojas son el valor del ejercicio. Si nadie sabe quién responde, es un problema de orden, y se resuelve antes del próximo piloto.",
   "pregunta": "¿Cuántas celdas te quedaron en rojo?",
   "siguiente": {
    "texto": "Si quieres ordenarlo con tu comité, conversemos 30 minutos.",
@@ -855,7 +855,7 @@
     "fuente": "LBS Intelligence, agosto 2026"
    }
   ],
-  "criterio": "El problema no son los equipos: es el miedo que nadie gestiona. No es personas o IA. Es personas con IA.",
+  "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. No es personas o IA. Es personas con IA.",
   "pregunta": "¿Cuál de las cinco te cuesta más hoy?",
   "siguiente": {
    "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 30 minutos conmigo.",
@@ -995,7 +995,7 @@
     ]
    }
   ],
-  "criterio": "El problema no es el contenido. Es que los ejercicios son de otro planeta, no del tuyo. Menos láminas, más tu negocio.",
+  "criterio": "El contenido suele estar bien. Los ejercicios, en cambio, son de otro planeta, no del tuyo. Menos láminas, más tu negocio.",
   "pregunta": "¿Cuál de las 8 te quedó en no?",
   "siguiente": {
    "texto": "Así diseñamos cada formación en HEI01: con los procesos y problemas reales de tu organización.",
