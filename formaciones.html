@@ -140,28 +140,28 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 /* === IMPACTO (trayectoria + cifras 2026) === */
 .impacto{padding:32px 0 56px}
 .impacto-titulo{text-align:center;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:0 auto 32px;max-width:1100px}
-.impacto-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;max-width:1200px;margin:0 auto}
+.impacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;margin:0 auto}
 .imp-card{position:relative;border-radius:28px;box-shadow:var(--sombra);padding:22px 28px 0;overflow:hidden;display:flex;flex-direction:column}
-.imp-tray{background:#fff}
+.imp-tray{background:#fff;padding-bottom:28px}
 .imp-imp{background:#EEEEF1;padding-bottom:28px}
 .imp-etq{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#F4F4F6;border-radius:100px;padding:9px 18px;font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--tinta);position:relative;z-index:2}
 .imp-imp .imp-etq{background:#fff}
 .imp-etq svg{color:var(--rosa)}
-.imp-tray-in{flex:1;display:grid;grid-template-columns:.9fr 1fr;align-items:end;gap:8px;margin:0 -28px 0 -28px}
-.imp-yo{position:relative;align-self:end}
-.imp-yo::before{content:"";position:absolute;left:-12%;bottom:-8%;width:110%;aspect-ratio:1;border-radius:50%;background:rgba(255,111,97,.16)}
-.imp-yo img{position:relative;display:block;width:100%;height:auto;max-height:380px;object-fit:contain;object-position:bottom left}
-.imp-hitos{position:relative;align-self:center;display:grid;gap:34px;padding:20px 20px 28px 34px}
-.imp-trazo{position:absolute;left:8px;top:38px;bottom:84px;width:3px;margin-left:-1px;background:var(--rosa);border-radius:2px;transform-origin:top}
+.imp-tray-in{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:24px 0 30px}
+.imp-yo{position:relative;justify-self:center;width:100%;max-width:260px;aspect-ratio:1}
+.imp-yo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:rgba(255,111,97,.16)}
+.imp-yo img{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 10px 30px rgba(13,13,18,.12)}
+.imp-hitos{position:relative;display:grid;gap:40px;padding:0 0 0 36px}
+.imp-trazo{position:absolute;left:8px;top:18px;bottom:84px;width:3px;margin-left:-1px;background:var(--rosa);border-radius:2px;transform-origin:top}
 .imp-hito{position:relative}
 .imp-punto{position:absolute;left:-34px;top:.55em;width:18px;height:18px;margin-left:-1px;border-radius:50%;background:var(--rosa);box-shadow:0 0 0 6px rgba(255,111,97,.18)}
 .imp-n{white-space:nowrap;font-size:clamp(2rem,3.2vw,3rem);font-weight:700;letter-spacing:-.045em;line-height:1.05;color:var(--tinta);font-variant-numeric:tabular-nums}
 .imp-t{font-size:17px;color:var(--suave);margin-top:6px;line-height:1.4}
 .imp-dos{flex:1;display:grid;grid-template-columns:1fr 1fr;margin-top:18px}
+.imp-fig+.imp-fig{padding-right:0}
 .imp-fig{display:flex;flex-direction:column;padding:0 20px}
 .imp-fig+.imp-fig{border-left:1px solid rgba(13,13,18,.12)}
 .imp-foto{display:block;width:100%;height:230px;object-fit:contain;object-position:bottom center}
-.imp-foto-form{object-fit:cover;border-radius:16px;mix-blend-mode:multiply}
 .imp-fig figcaption{padding-top:16px}
 .imp-fig .imp-n{color:var(--rosa)}
 /* Animación: estado final por defecto; con JS parte en cero y se dibuja al aparecer (también con «reducir movimiento», a pedido de Heileen) */
@@ -178,7 +178,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .imp-on .imp-hito:last-child .imp-n,.imp-on .imp-hito:last-child .imp-t{transition-delay:1.3s}
 .imp-on .imp-fig:nth-child(2) .imp-foto,.imp-on .imp-fig:nth-child(2) figcaption{transition-delay:.6s}
 @media (max-width:1000px){.impacto-grid{grid-template-columns:1fr}}
-@media (max-width:640px){.imp-card{padding:18px 18px 0}.imp-imp{padding-bottom:22px}.imp-etq{font-size:12px;padding:8px 14px}.imp-tray-in{grid-template-columns:1fr 1.1fr;margin:0 -18px}.imp-hitos{padding:16px 14px 22px 30px;gap:24px}.imp-punto{left:-30px;width:14px;height:14px}.imp-trazo{left:6px}.imp-t{font-size:14px}.imp-dos{grid-template-columns:1fr;gap:24px}.imp-fig{padding:0}.imp-fig+.imp-fig{border-left:0;border-top:1px solid rgba(13,13,18,.12);padding-top:24px}.imp-foto{height:200px}}
+@media (max-width:640px){.imp-card{padding:18px 18px 0}.imp-imp{padding-bottom:22px}.imp-etq{font-size:12px;padding:8px 14px}.imp-tray{padding-bottom:22px}.imp-tray-in{grid-template-columns:1fr;gap:34px;padding:28px 0 6px}.imp-yo{max-width:190px}.imp-hitos{padding:0 0 0 30px;gap:24px}.imp-punto{left:-30px;width:14px;height:14px}.imp-trazo{left:6px}.imp-t{font-size:14px}.imp-dos{grid-template-columns:1fr;gap:24px}.imp-fig{padding:0}.imp-fig+.imp-fig{border-left:0;border-top:1px solid rgba(13,13,18,.12);padding-top:24px}.imp-foto{height:200px}}
 /* === ETIQUETAS DE SECCION === */
 .section-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-bottom:.75rem}
 /* === BUSCADOR DE NIVEL === */
@@ -662,7 +662,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       <div class="imp-card imp-tray">
         <p class="imp-etq"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Nuestra trayectoria</p>
         <div class="imp-tray-in">
-          <div class="imp-yo"><img src="assets/impacto/heileen.webp" alt="Heileen Goodson, CAIO de HEI01" width="558" height="760" loading="lazy" decoding="async"></div>
+          <div class="imp-yo"><img src="assets/impacto/heileen.webp" alt="Heileen Goodson, CAIO de HEI01" width="480" height="480" loading="lazy" decoding="async"></div>
           <div class="imp-hitos">
             <b class="imp-trazo" aria-hidden="true"></b>
             <div class="imp-hito"><i class="imp-punto" aria-hidden="true"></i><p class="imp-n"><span data-cuenta="17">17</span> <span class="rosa">años</span></p><p class="imp-t">de trayectoria profesional</p></div>
@@ -678,7 +678,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <figcaption><p class="imp-n rosa">+<span data-cuenta="1200">1.200</span></p><p class="imp-t">personas inspiradas en conferencias sobre el buen uso de la IA</p></figcaption>
           </figure>
           <figure class="imp-fig">
-            <img class="imp-foto imp-foto-form" src="assets/impacto/formadas.webp" alt="Dos profesionales trabajando con IA en un computador" width="435" height="261" loading="lazy" decoding="async">
+            <img class="imp-foto" src="assets/impacto/formadas.webp" alt="Dos profesionales trabajando con IA en un computador" width="720" height="435" loading="lazy" decoding="async">
             <figcaption><p class="imp-n rosa">+<span data-cuenta="600">600</span></p><p class="imp-t">personas formadas en IA</p></figcaption>
           </figure>
         </div>
@@ -690,6 +690,10 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 /* Impacto: la línea de tiempo se dibuja y las cifras cuentan al aparecer en pantalla (una vez). */
 (function(){
   var g=document.querySelector('[data-impacto]'); if(!g) return;
+  function trazo(){var h=g.querySelector('.imp-hitos'),t=g.querySelector('.imp-trazo'),d=h&&h.querySelectorAll('.imp-punto');if(!t||!d||d.length<2)return;
+    var r=h.getBoundingClientRect(),a=d[0].getBoundingClientRect(),z=d[d.length-1].getBoundingClientRect();
+    t.style.top=(a.top+a.height/2-r.top)+'px';t.style.bottom='auto';t.style.height=(z.top-a.top)+'px';}
+  trazo(); addEventListener('resize',trazo); addEventListener('load',trazo);
   var fmt=function(n){return n.toLocaleString('es-CL');};
   function correr(){
     g.classList.add('imp-on');
