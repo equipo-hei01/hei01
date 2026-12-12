@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="recursos/fondo.webp">
 <link rel="stylesheet" href="assets/fondo-portada.css?v=2">
 <link rel="stylesheet" href="assets/pie.css?v=5">
-<link rel="stylesheet" href="assets/testimonios.css?v=3">
+<link rel="stylesheet" href="assets/testimonios.css?v=5">
 <script src="assets/fondo-portada.js?v=3" defer></script>
 <link rel="canonical" href="https://hei01.com/formaciones.html">
 <meta property="og:type" content="website">
@@ -229,6 +229,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .ccard-lbd{font-size:13px;margin-bottom:12px}
 .ccard-precio{font-size:13px;line-height:1.5;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(13,13,18,.045)}
 .ccard-precio span{display:block;color:var(--suave)}
+.ccard-espera{margin-bottom:12px}
 .ccard-nota{font-size:13px;line-height:1.5;color:var(--suave);margin-bottom:1.25rem}
 .ccard-lbd::before,.mod-lbd::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rosa);flex-shrink:0;transform:translateY(-1px)}
 .ccard-lbd.lbd-soon::before{display:none}
@@ -304,11 +305,12 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pf{display:flex;flex-direction:column;gap:6px}
 .pf label{font-size:13px;font-weight:500;color:var(--lavanda)}
-.pf input,.pf select{padding:12px 14px;border:1px solid rgba(13,13,18,.15);border-radius:12px;background:#fff;color:var(--tinta);font-family:inherit;font-size:16px;width:100%;transition:border-color .2s,box-shadow .2s}
-.pf input:focus,.pf select:focus{outline:2px solid #0D0D12;outline-offset:2px;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(255,111,97,.3)}
+.pf input,.pf select,.pf textarea{padding:12px 14px;border:1px solid rgba(13,13,18,.15);border-radius:12px;background:#fff;color:var(--tinta);font-family:inherit;font-size:16px;width:100%;transition:border-color .2s,box-shadow .2s}
+.pf input:focus,.pf select:focus,.pf textarea:focus{outline:2px solid #0D0D12;outline-offset:2px;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(255,111,97,.3)}
 .pf-legal{margin:.75rem 0 0;font-size:13px;line-height:1.5;color:var(--suave)}
 .pf-legal a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--rosa);text-underline-offset:3px}
-.pf input::placeholder{color:#6B6B75}
+.pf textarea{resize:vertical;min-height:88px;line-height:1.5}
+.pf input::placeholder,.pf textarea::placeholder{color:#6B6B75}
 .pf-full{grid-column:1/-1}
 .pf-sub{font-size:13px;color:var(--lavanda);margin-bottom:8px;font-weight:500}
 .pf-radios+.pf-sub{margin-top:12px}
@@ -792,6 +794,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">Tipos de IA, herramientas avanzadas y generación en múltiples formatos.</p>
             <div class="ccard-lbd">Exploración práctica de herramientas avanzadas</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Intermedia 1 · 4h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Tipos y criterios para elegir la IA correcta</div>
@@ -821,6 +824,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">Ética, futuro del trabajo y construcción de una ruta de carrera con IA.</p>
             <div class="ccard-lbd">Diseño de mi rol como promotor de IA</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Intermedia 2 · 4h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Ética y regulación de la IA</div>
@@ -862,6 +866,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus procesos reales.</p>
             <div class="ccard-lbd">Diseño de aplicaciones para el área propia</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Avanzada Operativa · 4h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Experimentación con IA en procesos propios</div>
@@ -914,6 +919,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">Del prompt al sistema. Para quienes ya usan Claude a diario: esa tarea que repites cada semana, hazla por última vez. Claude aprende tu tarea y la hace como tú.</p>
             <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
             <div class="ccard-detail">
               <div class="outcomes">
@@ -1077,6 +1083,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">Del prompt al sistema: cada gerente convierte una tarea que repite, como su planificación estratégica o el reporte al directorio, en un sistema que trabaja solo.</p>
             <div class="ccard-lbd">Formación abierta de hasta 10 gerentes o sesión individual · cada uno construye con su propia tarea</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para gerentes · 4h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
             <div class="ccard-detail">
               <div class="comparison" style="margin-bottom:1.25rem">
@@ -1174,6 +1181,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <p class="ccard-desc">3 módulos de 4 horas, con la misma ruta que trabajamos en HEI01: ordenar, orientar y movilizar.</p>
             <div class="ccard-lbd">Actividad práctica en cada módulo · Co-diseño con los casos de tu organización</div>
             <div class="ccard-precio"><strong>Formación abierta, 12 horas:</strong> $900.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('IA para Ejecutivos · 12h', false, false, true)">Anotarme en la lista de espera</button>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver módulos ↓</button>
             <div class="ccard-detail">
               <div class="modular-wrap" style="margin-top:0;margin-bottom:1.25rem">
@@ -1271,6 +1279,19 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           </div>
         </div>
 
+        <div id="espera-section" style="display:none;margin-top:1rem">
+          <div class="pf-sub">¿Cómo te gustaría tomarla?</div>
+          <div class="pf-radios">
+            <label class="pf-radio"><input type="radio" name="gf-espera" value="Formación abierta" checked> Formación abierta, en grupo</label>
+            <label class="pf-radio"><input type="radio" name="gf-espera" value="Formación individual"> Individual</label>
+          </div>
+          <div class="pf" style="margin-top:12px">
+            <label for="gf-expectativa">¿Qué quieres lograr o resolver con esta formación?</label>
+            <textarea id="gf-expectativa" rows="3" maxlength="600" placeholder="Por ejemplo: que mi equipo deje de hacer a mano el reporte mensual, o saber por dónde partir con la IA en mi área."></textarea>
+          </div>
+          <p class="pf-legal" style="margin-top:.75rem">Con tu respuesta ajustamos la formación a lo que necesitas. Te avisamos por correo cuando se abra una fecha. Anotarte no tiene costo ni te compromete.</p>
+        </div>
+
         <button type="button" class="btn btn-pri btn-block" id="gf-submit" onclick="submitGlobalForm()" style="margin-top:1.25rem">
           <span id="gf-lbl">Confirmar →</span>
         </button>
@@ -1282,8 +1303,8 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       </div>
       <div class="confirm-block" id="gf-confirm" role="status">
         <div class="confirm-icon" aria-hidden="true"><svg class="ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div class="confirm-title">¡Recibido!</div>
-        <div class="confirm-sub">Heileen Goodson o alguien de su equipo te contacta en las próximas 24 horas para confirmar los detalles y próximos pasos.</div>
+        <div class="confirm-title" id="gf-confirm-title">¡Recibido!</div>
+        <div class="confirm-sub" id="gf-confirm-sub">Heileen Goodson o alguien de su equipo te contacta en las próximas 24 horas para confirmar los detalles y próximos pasos.</div>
       </div>
     </div>
   </div>
@@ -1391,7 +1412,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 <!-- FOOTER -->
 <footer data-componente="pie"><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
 <script src="assets/pie.js?v=5" data-base="" defer></script>
-<script src="assets/testimonios.js?v=7" data-base="" defer></script>
+<script src="assets/testimonios.js?v=8" data-base="" defer></script>
 
 <script>
 /* ===== CONSTANTS ===== */
@@ -1512,11 +1533,13 @@ function closeCard(card) {
 let currentCourse = '';
 let isClaude = false;
 let isBuilder = false;
+let isEspera = false;
 
-function openGlobalReg(courseName, claudeDates = false, builder = false) {
+function openGlobalReg(courseName, claudeDates = false, builder = false, espera = false) {
   currentCourse = courseName || '';
   isClaude = claudeDates;
   isBuilder = builder;
+  isEspera = espera;
 
   const form = document.getElementById('global-reg-form');
   const label = document.getElementById('reg-course-label');
@@ -1525,12 +1548,18 @@ function openGlobalReg(courseName, claudeDates = false, builder = false) {
   const submitBtn = document.getElementById('gf-submit');
   const lbl = document.getElementById('gf-lbl');
 
-  label.textContent = currentCourse || 'Programa personalizado';
+  label.textContent = (currentCourse || 'Programa personalizado') + (espera ? ' · lista de espera' : '');
   label.style.display = currentCourse ? 'inline-block' : 'none';
   datesSection.style.display = claudeDates ? 'block' : 'none';
+  document.getElementById('espera-section').style.display = espera ? 'block' : 'none';
+  document.getElementById('gf-expectativa').value = '';
+  document.querySelector('input[name="gf-espera"][value="Formación abierta"]').checked = true;
+  document.getElementById('gf-confirm-title').textContent = espera ? '¡Quedaste en la lista de espera!' : '¡Recibido!';
+  document.getElementById('gf-confirm-sub').textContent = espera ? 'Te avisamos por correo cuando se abra una fecha de esta formación.' : 'Heileen Goodson o alguien de su equipo te contacta en las próximas 24 horas para confirmar los detalles y próximos pasos.';
+  submitBtn.style.display = '';
   confirm.classList.remove('show');
   submitBtn.disabled = false;
-  lbl.textContent = builder ? 'Solicitar presupuesto →' : claudeDates ? 'Confirmar inscripción →' : 'Solicitar información →';
+  lbl.textContent = espera ? 'Anotarme en la lista de espera →' : builder ? 'Solicitar presupuesto →' : claudeDates ? 'Confirmar inscripción →' : 'Solicitar información →';
 
   document.getElementById('gf-err').style.display = 'none';
   form.style.display = 'block';
@@ -1589,6 +1618,15 @@ async function submitGlobalForm() {
   } else {
     payload.cursos_seleccionados = [currentCourse];
   }
+  if (isEspera) {
+    payload.origen = 'Lista de espera · formación abierta';
+    payload.tipo_curso = document.querySelector('input[name="gf-espera"]:checked')?.value || 'Formación abierta';
+    // Mismos nombres que usa la lista de espera de assets/testimonios.js, para que caiga en las columnas de la planilla
+    payload.curso = currentCourse;
+    payload.expectativa = (document.getElementById('gf-expectativa').value || '').trim();
+    payload.para = payload.tipo_curso;
+    payload.pagina = location.pathname;
+  }
 
   try {
     await fetch(SCRIPT_URL, {
@@ -1607,6 +1645,10 @@ async function submitGlobalForm() {
   }
 
   gfSending = false;
+  if (isEspera) {
+    const busca = (payload.expectativa || '');
+    document.getElementById('gf-confirm-sub').textContent = 'Te inscribiste en la lista de espera de ' + currentCourse + '.' + (busca ? ' Anotamos lo que buscas: «' + busca + '».' : '') + ' Está atento a nuestro llamado: te avisamos por correo cuando se abra una fecha.';
+  }
   document.getElementById('gf-confirm').classList.add('show');
   submitBtn.style.display = 'none';
 }

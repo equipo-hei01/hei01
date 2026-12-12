@@ -140,12 +140,14 @@
         '<label><input type="radio" name="para" value="Para mí"> Para mí</label>' +
         '<label><input type="radio" name="para" value="Para mi equipo"> Para mi equipo</label>' +
       '</fieldset>' +
+      '<label class="tst-busca">¿Qué quieres lograr o resolver con esta formación? <span>(opcional)</span>' +
+        '<textarea name="expectativa" rows="3" maxlength="600" placeholder="Por ejemplo: saber por dónde partir con la IA en mi área."></textarea></label>' +
       '<p class="tst-trampa" aria-hidden="true"><label>No completar<input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></p>' +
       '<button type="submit" class="tst-boton" data-sin-cta>Anotarme <span aria-hidden="true">→</span></button>' +
       '<p class="tst-error" role="alert" hidden></p>' +
-      '<p class="tst-legal">Usaremos tu correo solo para avisarte de la próxima fecha de esta formación. Puedes pedir que te saquemos cuando quieras. <a href="' + BASE + 'privacidad/">Política de privacidad</a>.</p>' +
+      '<p class="tst-legal">Usaremos tu correo solo para confirmarte que quedaste en la lista y avisarte de la próxima fecha de esta formación. Puedes pedir que te saquemos cuando quieras. <a href="' + BASE + 'privacidad/">Política de privacidad</a>.</p>' +
     '</form>' +
-    '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo. Te avisaremos apenas abramos la próxima fecha.</p>';
+    '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo, quedaste en la lista de espera. Está atento a nuestro llamado: te avisamos por correo apenas abramos la próxima fecha.</p>';
   }
 
   function activarEspera(n) {
@@ -186,7 +188,7 @@
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre: nombre, email: email, cargo: '', empresa: '', pais: '',
           origen: origen, cursos_seleccionados: [origen], curso: curso, para: para ? para.value : '',
-          pagina: location.pathname, fecha: new Date().toISOString() })
+          expectativa: f.elements.expectativa.value.trim(), pagina: location.pathname, fecha: new Date().toISOString() })
       }).then(function () {
         (window.dataLayer = window.dataLayer || []).push({ event: 'lista_espera', cta_texto: origen, cta_destino: curso, pagina: location.pathname });
         listo();
