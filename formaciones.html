@@ -229,6 +229,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .ccard-lbd{font-size:13px;margin-bottom:12px}
 .ccard-precio{font-size:13px;line-height:1.5;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(13,13,18,.045)}
 .ccard-precio span{display:block;color:var(--suave)}
+.ccard-nota{font-size:13px;line-height:1.5;color:var(--suave);margin-bottom:1.25rem}
 .ccard-lbd::before,.mod-lbd::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rosa);flex-shrink:0;transform:translateY(-1px)}
 .ccard-lbd.lbd-soon::before{display:none}
 .ccard-lbd .ico{color:var(--rosa);align-self:center}
@@ -522,7 +523,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
      "name": "¿Cuáles son los precios de los programas?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona; para formaciones in company o grupos cerrados, se cotiza."
+      "text": "No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona y el programa IA para Ejecutivos, de 12 horas, de $900.000 CLP por persona en formación abierta; para formaciones in company o grupos cerrados, se cotiza."
      }
     },
     {
@@ -1167,39 +1168,27 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           <div class="ccard" onclick="openCard(this)">
             <div class="ccard-num">Curso 3 de 3</div>
             <div class="ccard-top">
-              <div class="ccard-title">IA para Ejecutivos — modular</div>
-              <div class="hours-wrap"><span class="ccard-hours">10h Core</span><span class="ccard-hours alt">16h Completo</span></div>
+              <div class="ccard-title">IA para Ejecutivos</div>
+              <span class="ccard-hours">12h</span>
             </div>
-            <p class="ccard-desc">8 módulos de 2h. Elige tu ruta según tu nivel de base.</p>
-            <div class="ccard-lbd">Actividad práctica en cada módulo · Co-diseño real en M8</div>
+            <p class="ccard-desc">3 módulos de 4 horas, con la misma ruta que trabajamos en HEI01: ordenar, orientar y movilizar.</p>
+            <div class="ccard-lbd">Actividad práctica en cada módulo · Co-diseño con los casos de tu organización</div>
+            <div class="ccard-precio"><strong>Formación abierta, 12 horas:</strong> $900.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver módulos ↓</button>
             <div class="ccard-detail">
               <div class="modular-wrap" style="margin-top:0;margin-bottom:1.25rem">
-                <div class="modular-group">
-                  <div class="mod-group-label">Fundamentos — omitir si ya tienes base en IA</div>
-                  <div class="mods-grid">
-                    <div class="mod-card optional"><div class="mod-n">M1</div><div class="mod-name">Fundamentos IA</div><div class="mod-h">2h</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card optional"><div class="mod-n">M2</div><div class="mod-name">Tecnologías IA</div><div class="mod-h">2h</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card optional"><div class="mod-n">M6</div><div class="mod-name">IA y futuro del trabajo</div><div class="mod-h">2h</div><div class="mod-lbd">Actividad práctica</div></div>
-                  </div>
-                </div>
                 <div class="modular-group" style="margin-bottom:0">
-                  <div class="mod-group-label core">Core ejecutivo — siempre incluidos</div>
+                  <div class="mod-group-label core">Tres módulos · 12 horas</div>
                   <div class="mods-grid">
-                    <div class="mod-card"><div class="mod-n">M3</div><div class="mod-name">Estrategia IA</div><div class="mod-h">2h · ROI y decisiones</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card"><div class="mod-n">M4</div><div class="mod-name">Ética y reglas de uso</div><div class="mod-h">2h · legal y privacidad</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card"><div class="mod-n">M5</div><div class="mod-name">Gestión de proyectos de IA</div><div class="mod-h">2h · liderazgo</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card"><div class="mod-n">M7</div><div class="mod-name">Aplicaciones por área</div><div class="mod-h">2h · finanzas, mkt, ventas</div><div class="mod-lbd">Actividad práctica</div></div>
-                    <div class="mod-card teal"><div class="mod-n">M8</div><div class="mod-name">Taller integrador</div><div class="mod-h">2h · co-diseño real</div><div class="mod-lbd">Co-diseño con casos propios</div></div>
+                    <div class="mod-card"><div class="mod-n">1</div><div class="mod-name">Ordenar</div><div class="mod-h">4h · qué proteger, quién decide y bajo qué reglas</div><div class="mod-lbd">Reglas de uso, responsabilidades y herramientas</div></div>
+                    <div class="mod-card"><div class="mod-n">2</div><div class="mod-name">Orientar</div><div class="mod-h">4h · dónde estamos, dónde genera valor y qué priorizamos</div><div class="mod-lbd">ROI, decisiones y aplicaciones por área</div></div>
+                    <div class="mod-card teal"><div class="mod-n">3</div><div class="mod-name">Movilizar</div><div class="mod-h">4h · personas, capacidades y adopción</div><div class="mod-lbd">Liderazgo de proyectos de IA y taller integrador de co-diseño</div></div>
                   </div>
                 </div>
               </div>
-              <div class="path-cards">
-                <div class="path-c core"><div class="path-c-title">Core ejecutivo</div><div class="path-c-h">10h</div><div class="path-c-mods">M3 · M4 · M5 · M7 · M8</div><div class="path-c-for">Para ejecutivos con base en IA</div></div>
-                <div class="path-c full"><div class="path-c-title">Programa completo</div><div class="path-c-h">16h</div><div class="path-c-mods">M1 al M8 — todos los módulos</div><div class="path-c-for">Para ejecutivos que parten de cero</div></div>
-              </div>
+              <p class="ccard-nota">Los fundamentos de IA no son parte de este programa. Si tu equipo necesita una base, se contrata aparte la Formación Básica (6 h) del nivel Inicial.</p>
               <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Ejecutivos Modular')">Cotizar para mi equipo</button>
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Ejecutivos · 12h')">Cotizar para mi equipo</button>
               </div>
             </div>
           </div>
@@ -1369,7 +1358,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this.parentNode)"><span>¿Cuáles son los precios de los programas?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
-        <div class="faq-a">No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona; para formaciones in company o grupos cerrados, se cotiza.</div>
+        <div class="faq-a">No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona y el programa IA para Ejecutivos, de 12 horas, de $900.000 CLP por persona en formación abierta; para formaciones in company o grupos cerrados, se cotiza.</div>
       </div>
 
       <div class="faq-item">
@@ -1643,8 +1632,7 @@ const BUILDER_DATA = [
   { level:4, name:'Ejecutivo', courses:[
     { id:'ae', name:'Avanzada para Ejecutivos', hours:6, desc:'AI Canvas, ROI, reglas de uso y hoja de ruta' },
     { id:'cg', name:'Claude para gerentes', hours:4, desc:'Del prompt al sistema: proyectos, skills, conectores y tareas programadas' },
-    { id:'m3', name:'IA Ejecutivos · Core (M3-M8)', hours:10, desc:'Prioridades, reglas de uso, proyectos y taller integrador' },
-    { id:'m8', name:'IA Ejecutivos · Completo (M1-M8)', hours:16, desc:'Todos los módulos desde fundamentos hasta co-diseño' }
+    { id:'m8', name:'IA para Ejecutivos', hours:12, desc:'Tres módulos de 4 horas: ordenar, orientar y movilizar' }
   ]}
 ];
 
