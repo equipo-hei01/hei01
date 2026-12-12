@@ -72,6 +72,16 @@
       }
     }
   };
+  // Lista de espera propia de una página, sin fecha: <section data-componente="testimonios" data-espera="ia-ejecutivos">.
+  // Muestra el botón que abre el formulario. origen y curso son los mismos que envía formaciones.html.
+  var ESPERAS = {
+    'ia-ejecutivos': {
+      boton: 'Anotarme en la lista de espera',
+      titulo: 'Te avisamos cuando abramos la próxima fecha de IA para Ejecutivos',
+      origen: 'Lista de espera · formación abierta',
+      curso: 'IA para Ejecutivos · 12h'
+    }
+  };
   // Destino: Apps Script «HEI01 · Lista de espera (formulario web)» → planilla «HEI01 · Lista de espera» (cuenta equipo@).
   var ESPERA_URL = 'https://script.google.com/macros/s/AKfycbwB7EPLxcryIJZINE3pDG8ma_ei1ZFSp8kzUzm9-gN9gKL6ng51WRjon5LXnyLfmW8fNw/exec';
   // ---------------------------------------------
@@ -202,6 +212,12 @@
     });
   }
 
+  function ctaDe(n, g) {
+    var e = ESPERAS[n.getAttribute('data-espera') || ''];
+    if (!e) return g.cta;
+    return { hasta: '2000-01-01', despues: { texto: e.boton }, espera: e };
+  }
+
   function montar() {
     var nodos = document.querySelectorAll('[data-componente="testimonios"]');
     [].forEach.call(nodos, function (n, i) {
@@ -214,7 +230,7 @@
         '<p class="tst-etiqueta">' + esc(g.etiqueta) + '</p>' +
         '<h2 class="tst-titulo" id="' + id + '">' + esc(g.titulo) + '</h2>' +
         '<ul class="tst-lista tst-de-' + g.testimonios.length + '">' + g.testimonios.map(tarjeta).join('') + '</ul>' +
-        boton(g.cta, i) +
+        boton(ctaDe(n, g), i) +
       '</div>';
       activarEspera(n);
     });
