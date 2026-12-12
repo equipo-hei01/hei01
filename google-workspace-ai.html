@@ -677,7 +677,7 @@
                                 <span class="text-brand-blue font-bold shrink-0">{{ roiMultiplicador }} veces</span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 text-left">Estimación: supone que los agentes ahorran el 70% de esas horas, 4 semanas al mes, y un cupo de $300.000 por persona.</p>
+                        <p class="text-[11px] text-slate-500 text-left">Estimación: supone que los agentes ahorran el 70% de esas horas, 4 semanas al mes, y un cupo de $350.000 por persona.</p>
                     </div>
                 </div>
             </div>
@@ -698,8 +698,9 @@
                 </div>
 
                 <div class="text-center space-y-4 mb-8">
-                    <p class="text-4xl sm:text-5xl font-medium text-slate-900 tracking-tighter">$300.000 <span class="text-lg text-slate-500 font-normal">CLP por persona</span></p>
+                    <p class="text-4xl sm:text-5xl font-medium text-slate-900 tracking-tighter">$350.000 <span class="text-lg text-slate-500 font-normal">CLP por persona</span></p>
                     <p class="text-sm text-slate-600 font-medium">Programa completo de 4 horas</p>
+                    <p class="text-xs text-slate-500">Formación abierta. In company o grupos cerrados: a cotizar.</p>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700 my-8 py-6 border-y border-slate-100">
@@ -875,8 +876,8 @@
                     return total.toLocaleString('es-CL');
                 });
 
-                // Precio publicado en la sección Inversión: $300.000 CLP por persona
-                const PRECIO_POR_PERSONA = 300000;
+                // Precio publicado en la sección Inversión: $350.000 CLP por persona
+                const PRECIO_POR_PERSONA = 350000;
                 const roiMultiplicador = computed(() => {
                     const ahorro = horasAhorradasMes.value * costoHora.value;
                     const inversion = PRECIO_POR_PERSONA * tamanoEquipo.value;
