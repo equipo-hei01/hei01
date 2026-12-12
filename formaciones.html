@@ -227,6 +227,8 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .ccard-desc{font-size:14px;color:var(--suave);line-height:1.55;margin-bottom:12px}
 .ccard-lbd,.mod-lbd{display:flex;align-items:baseline;gap:8px;color:var(--lavanda)}
 .ccard-lbd{font-size:13px;margin-bottom:12px}
+.ccard-precio{font-size:13px;line-height:1.5;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(13,13,18,.045)}
+.ccard-precio span{display:block;color:var(--suave)}
 .ccard-lbd::before,.mod-lbd::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rosa);flex-shrink:0;transform:translateY(-1px)}
 .ccard-lbd.lbd-soon::before{display:none}
 .ccard-lbd .ico{color:var(--rosa);align-self:center}
@@ -520,7 +522,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
      "name": "¿Cuáles son los precios de los programas?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso."
+      "text": "No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona; para formaciones in company o grupos cerrados, se cotiza."
      }
     },
     {
@@ -788,6 +790,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Tipos de IA, herramientas avanzadas y generación en múltiples formatos.</p>
             <div class="ccard-lbd">Exploración práctica de herramientas avanzadas</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Tipos y criterios para elegir la IA correcta</div>
@@ -816,6 +819,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Ética, futuro del trabajo y construcción de una ruta de carrera con IA.</p>
             <div class="ccard-lbd">Diseño de mi rol como promotor de IA</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Ética y regulación de la IA</div>
@@ -856,6 +860,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus procesos reales.</p>
             <div class="ccard-lbd">Diseño de aplicaciones para el área propia</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
             <div class="ccard-detail">
               <div class="module-item">Experimentación con IA en procesos propios</div>
@@ -907,6 +912,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Del prompt al sistema. Para quienes ya usan Claude a diario: esa tarea que repites cada semana, hazla por última vez. Claude aprende tu tarea y la hace como tú.</p>
             <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
             <div class="ccard-detail">
               <div class="outcomes">
@@ -1069,6 +1075,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Del prompt al sistema: cada gerente convierte una tarea que repite, como su planificación estratégica o el reporte al directorio, en un sistema que trabaja solo.</p>
             <div class="ccard-lbd">Taller grupal de 10 a 15 gerentes o sesión individual · cada uno construye con su propia tarea</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
             <div class="ccard-detail">
               <div class="comparison" style="margin-bottom:1.25rem">
@@ -1362,7 +1369,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this.parentNode)"><span>¿Cuáles son los precios de los programas?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
-        <div class="faq-a">No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso.</div>
+        <div class="faq-a">No publicamos precios en el sitio, salvo talleres abiertos con precio fijo, porque dependen del programa, la modalidad (abierta o in company), la cantidad de personas y el contexto de la organización. En la sesión ejecutiva de 30 minutos — sin costo — entregamos la propuesta con valores reales adaptados a tu caso. Los talleres abiertos de 4 horas tienen un valor de $350.000 CLP por persona; para formaciones in company o grupos cerrados, se cotiza.</div>
       </div>
 
       <div class="faq-item">
