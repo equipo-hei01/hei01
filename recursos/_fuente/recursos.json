@@ -83,7 +83,7 @@
       "2"
      ]
     ],
-    "nota": "LinkedIn de Heileen y de HEI01. Antes: 8 nov 2026. Hoy: 27 nov a 8 dic 2026."
+    "nota": "LinkedIn de Heileen Goodson y de HEI01. Antes: 8 nov 2026. Hoy: 27 nov a 8 dic 2026."
    },
    {
     "tipo": "puente",
@@ -399,7 +399,7 @@
    {
     "tipo": "dato",
     "cifra": "16 %",
-    "texto": "89 % de los CEOs de Latam mantendrá o acelerará su inversión en IA. Solo 16 % ha logrado escalarla.",
+    "texto": "89 % de los CEOs de Latinoamérica mantendrá o acelerará su inversión en IA. Solo 16 % ha logrado escalarla.",
     "fuente": "Deloitte, Encuesta Pulso IA"
    }
   ],
@@ -444,9 +444,9 @@
   "criterio": "Revisa cada [FALTA] antes de la sesión: es justo lo que el directorio va a preguntar. Y nunca pegues datos de clientes o contratos en una IA que tu empresa no haya aprobado.",
   "pregunta": "¿Qué decisión le estás pidiendo hoy a tu directorio sobre IA?",
   "siguiente": {
-   "texto": "Si quieres que tu equipo ejecutivo aprenda a usar la IA con este criterio, mira la formación para líderes.",
-   "cta": "Ver formaciones",
-   "url": "../formaciones.html"
+   "texto": "Si quieres que tu equipo ejecutivo aprenda a usar la IA con este criterio, mira IA para Ejecutivos.",
+   "cta": "Ver IA para Ejecutivos",
+   "url": "../formaciones.html#ia-para-ejecutivos"
   }
  },
  {
@@ -858,7 +858,7 @@
   "criterio": "El problema no son los equipos: es el miedo que nadie gestiona. No es personas o IA. Es personas con IA.",
   "pregunta": "¿Cuál de las cinco te cuesta más hoy?",
   "siguiente": {
-   "texto": "Si quieres diseñar el plan de upskilling con IA de tus equipos, agenda 30 minutos conmigo.",
+   "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 30 minutos conmigo.",
    "cta": "Agendar 30 minutos",
    "url": "../contact/"
   }
@@ -939,15 +939,15 @@
   "criterio": "Hazlo CON la persona, nunca sobre ella. El mismo ejercicio hecho a sus espaldas genera exactamente el miedo que quieres evitar.",
   "pregunta": "¿Qué tarea quedó en la columna humana y te sorprendió?",
   "siguiente": {
-   "texto": "Si quieres diseñar el upskilling de tus equipos rol por rol, conversemos 30 minutos.",
+   "texto": "Si quieres diseñar la formación de tus equipos rol por rol, conversemos 30 minutos.",
    "cta": "Agendar 30 minutos",
    "url": "../contact/"
   }
  },
  {
   "slug": "checklist-plan-upskilling-ia",
-  "titulo": "Checklist: tu plan de upskilling con IA antes de contratar un curso",
-  "seo_titulo": "Checklist de upskilling en IA antes de contratar | HEI01",
+  "titulo": "Checklist: tu plan de formación en IA antes de contratar un curso",
+  "seo_titulo": "Checklist de formación en IA antes de contratar | HEI01",
   "seo_descripcion": "Checklist gratis de 8 preguntas para revisar antes de contratar un curso de IA, y que la formación cambie la forma de trabajar y no quede en el cajón.",
   "fecha": "2026-12-09",
   "para": [
@@ -995,7 +995,7 @@
     ]
    }
   ],
-  "criterio": "El problema no es el contenido. Es que los ejercicios son de otro planeta, no del tuyo. Menos PPT, más tu negocio.",
+  "criterio": "El problema no es el contenido. Es que los ejercicios son de otro planeta, no del tuyo. Menos láminas, más tu negocio.",
   "pregunta": "¿Cuál de las 8 te quedó en no?",
   "siguiente": {
    "texto": "Así diseñamos cada formación en HEI01: con los procesos y problemas reales de tu organización.",
