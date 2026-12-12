@@ -4,6 +4,10 @@
 
 Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias y formaciones también en España.
 
+## Quiénes somos
+
+- [Quiénes somos](https://hei01.com/quienes-somos.html): propósito de HEI01 y trayectoria de Heileen Goodson, CAIO desde 2024: 17 años de trayectoria en transformación digital (banca, seguros, retail, aerolínea, tecnología, educación, fintech, consultoría) y 10 años como conferencista en 11 países de Iberoamérica.
+
 ## Servicios
 
 - [Adopción de IA para organizaciones](https://hei01.com/): la ruta completa (ordenamos, orientamos, movilizamos, aceleramos) y las tres opciones de trabajo: formación IA para Ejecutivos (12 horas: ordenar, orientar y movilizar), workshops ejecutivos y consultoría.
