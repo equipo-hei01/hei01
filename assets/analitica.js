@@ -12,6 +12,7 @@
      cta_agendar      clic en "Agendar sesión" / "Agendar sesión ejecutiva" (calendario o /contact)
      cta_inscribir    clic en "Inscribirme", "Asegurar mi cupo", "Reservar…" o formularios de Google
      lista_espera     formulario de lista de espera enviado (assets/testimonios.js); cta_texto = origen, cta_destino = curso
+     descarga_recurso clic en un enlace con data-descarga (Biblioteca: recursos.js; resto del sitio: este archivo)
      buscador_nivel   resultado del buscador "¿Qué nivel necesita mi equipo?" (formaciones.html)
    Cada evento lleva: cta_texto, cta_destino, pagina.
    ============================================================ */
@@ -103,6 +104,16 @@
     }
   }, true);
 
+  // Descargas fuera de la Biblioteca (por ejemplo el brochure de ia-para-ejecutivos.html): <a data-descarga="nombre">.
+  // En /recursos/ lo envía recursos.js (con las UTM), así que aquí no se repite.
+  if (!/\/recursos\//.test(location.pathname)) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-descarga]');
+      if (!a) return;
+      window.dataLayer.push({ event: 'descarga_recurso', recurso: a.getAttribute('data-descarga'), archivo: a.getAttribute('href'), pagina: location.pathname });
+    });
+  }
+
   // Buscador de nivel (formaciones.html): se envía cuando aparece el resultado.
   function vigilarBuscador() {
     var caja = document.getElementById('buscador-nivel');
@@ -112,7 +123,7 @@
       var r = caja.querySelector('[role="status"]');
       if (!r) return;
       var t = (r.innerText || '').trim();
-      var nivel = (t.match(/Nivel\s*\d[^\n]*/) || [''])[0];
+      var nivel = (t.match(/(Nivel\s*\d|Línea ejecutiva)[^\n]*/) || [''])[0];
       if (nivel && nivel !== ultimo) {
         ultimo = nivel;
         window.dataLayer.push({ event: 'buscador_nivel', nivel_recomendado: nivel, pagina: location.pathname });
