@@ -318,9 +318,9 @@
   "criterio": "La Skill ordena y revisa, pero la decisión que le pides al comité y la evidencia que la respalda siguen siendo tuyas. No pegues datos de clientes ni contratos en una IA que tu empresa no haya aprobado.",
   "pregunta": "¿Qué decisión necesitas que tu comité tome en la próxima presentación?",
   "siguiente": {
-   "texto": "Si quieres que tu equipo ejecutivo aprenda a trabajar con IA con este criterio, mira las formaciones para líderes.",
-   "cta": "Ver formaciones",
-   "url": "../formaciones.html"
+   "texto": "Si quieres que tu equipo ejecutivo aprenda a trabajar con IA con este criterio, mira IA para Ejecutivos.",
+   "cta": "Ver IA para Ejecutivos",
+   "url": "../ia-para-ejecutivos.html"
   }
  },
  {

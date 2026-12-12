@@ -25,7 +25,7 @@
        espera: { enlace (texto del enlace secundario), titulo, origen (cómo queda marcado en la planilla), curso } */
   var GRUPOS = {
     ejecutivos: {
-      etiqueta: 'Formación en IA para ejecutivos',
+      etiqueta: 'IA para Ejecutivos',
       titulo: 'Lo que se llevan quienes ya trabajaron con nosotros.',
       testimonios: [
         { cita: 'Me llevo la tranquilidad de poder incorporar la gobernanza de la IA al día a día de nuestra empresa.',

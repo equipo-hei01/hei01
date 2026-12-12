@@ -8,10 +8,10 @@ Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias y fo
 
 - [Adopción de IA para organizaciones](https://hei01.com/): la ruta completa (ordenamos, orientamos, movilizamos, aceleramos) y las tres opciones de trabajo: formación IA para Ejecutivos (12 horas: ordenar, orientar y movilizar), workshops ejecutivos y consultoría.
 - [Consultoría de adopción de IA para empresas](https://hei01.com/consultoria.html): acompañamiento de 6 meses por los cuatro pasos de la ruta.
-- [Formaciones](https://hei01.com/formaciones.html): dos líneas de formación en IA. Para ejecutivos y directores: IA para Ejecutivos y Claude para gerentes. Para la organización: cuatro niveles (Inicial, Explorador, Practicante y Especialista).
+- [Formaciones](https://hei01.com/formaciones.html): dos líneas de formación en IA. Para ejecutivos y directores: IA para Ejecutivos y Claude para gerentes. Para la organización: cuatro niveles (Inicial, Explorador, Practicante y Especialista). Talleres de 4 horas en formación abierta: $350.000 CLP por persona (Claude para profesionales, Claude para gerentes, Intermedia 1, Intermedia 2, Avanzada Operativa y agentes de IA con Google Workspace Studio). Toda formación es para grupos de 10 a 15 personas; in company y grupos cerrados, a cotizar.
 - [IA para Ejecutivos](https://hei01.com/ia-para-ejecutivos.html): formación de 3 módulos y 12 horas en total (ordenar, orientar y movilizar; también conocidos como gobernanza de IA, estrategia de IA y gestión del cambio), 30% teoría y 70% práctica sobre una organización real. Grupos de 10 a 15 personas. 900 USD por persona en formación abierta. [Brochure en PDF](https://hei01.com/assets/pdf/HEI01-brochure-IA-para-Ejecutivos.pdf).
-- [Conferencias y stand-up corporativo](https://hei01.com/conferencias.html): Heileen Goodson, con storytelling, neurociencia aplicada y humor.
-- [Taller de agentes de IA con Google Workspace Studio](https://hei01.com/google-workspace-ai.html)
+- [Conferencias y stand-up corporativo](https://hei01.com/conferencias.html): Heileen Goodson, con storytelling, neurociencia aplicada y humor. 17 años de trayectoria en transformación digital, 10 como conferencista y 11 países de Iberoamérica.
+- [Taller de agentes de IA con Google Workspace Studio](https://hei01.com/google-workspace-ai.html): 4 horas, en línea y en vivo.
 
 ## Recursos gratuitos
 
