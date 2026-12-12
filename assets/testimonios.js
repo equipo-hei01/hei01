@@ -43,7 +43,7 @@
       ]
     },
     claude: {
-      etiqueta: 'Formación Claude para ejecutivos y profesionales',
+      etiqueta: 'Claude para profesionales',
       titulo: 'Les pedimos resumir un día con Claude en UNA palabra',
       testimonios: [
         { palabra: 'Aprendizaje',
@@ -66,8 +66,8 @@
         espera: {
           enlace: '¿No puedes el 18? Anótate para la próxima fecha',
           titulo: 'Te avisamos cuando abramos la próxima fecha',
-          origen: 'Lista de espera · Formación Claude',
-          curso: 'Formación Claude para ejecutivos y profesionales'
+          origen: 'Lista de espera · Claude para profesionales',
+          curso: 'Claude para profesionales'
         }
       }
     }
@@ -147,7 +147,7 @@
       '<p class="tst-error" role="alert" hidden></p>' +
       '<p class="tst-legal">Usaremos tu correo solo para confirmarte que quedaste en la lista y avisarte de la próxima fecha de esta formación. Puedes pedir que te saquemos cuando quieras. <a href="' + BASE + 'privacidad/">Política de privacidad</a>.</p>' +
     '</form>' +
-    '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo, quedaste en la lista de espera. Está atento a nuestro llamado: te avisamos por correo apenas abramos la próxima fecha.</p>';
+    '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo, quedaste en la lista de espera. Te avisamos por correo apenas abramos la próxima fecha.</p>';
   }
 
   function activarEspera(n) {

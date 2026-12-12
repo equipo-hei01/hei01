@@ -818,7 +818,7 @@ def pagina_indice(todos):
   <section class="hero">
     <span class="pildora"><span class="punto"></span>Biblioteca de recursos</span>
     <h1>{palabras('Recursos de IA con')} <span class="rosa">{palabras('criterio ejecutivo.', 280)}</span></h1>
-    <p class="revela" data-retraso="500">Sin caos, sin hype, con orden y método. Prompts, plantillas y ejercicios para ordenar, orientar y movilizar la IA antes de acelerar.</p>
+    <p class="revela" data-retraso="500">Con orden y método. Prompts, plantillas y ejercicios para ordenar, orientar y movilizar la IA antes de acelerar.</p>
     <p class="hero-nota revela" data-retraso="650">Gratis y listos para usar. Solo el test SCALA pide tu correo, para enviarte el perfil.</p>
     {vitrina()}
   </section>
@@ -840,7 +840,7 @@ def pagina_indice(todos):
   </div>
   <div class="estado"><span id="cuenta" aria-live="polite"></span><button class="limpiar" id="limpiar" type="button" hidden>Limpiar filtros</button></div>
   <div class="grilla" id="grilla">{''.join(tarjeta(r) for r in todos)}</div>
-  <div class="vacio" id="vacio"><p>No encontré recursos con esos filtros.</p><p class="suave">Prueba con menos filtros o <a href="../contact/">cuéntame qué necesitas</a>.</p></div>
+  <div class="vacio" id="vacio"><p>No hay recursos con esos filtros.</p><p class="suave">Prueba con menos filtros o <a href="../contact/">cuéntanos qué necesitas</a>.</p></div>
   <section class="cierre revela">
     <h2>¿Quieres que tu equipo lo haga con método?</h2>
     <p>Formaciones diseñadas con los procesos reales de tu organización, y acompañamiento para ordenar, orientar y movilizar la IA antes de acelerar.</p>
