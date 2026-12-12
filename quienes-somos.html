@@ -56,10 +56,12 @@
 .qs-industrias span{display:block;font-size:14px;color:var(--g4);margin-top:2px}
 .c-sec h2.headline{margin-bottom:28px}
 .qs-paises{color:var(--g5);font-size:17px;line-height:1.6;max-width:820px;margin-bottom:40px}
+.qs-carrusel{padding:8px 0 64px}
 .qs-cierre{padding:104px 24px;text-align:center;border-top:1px solid var(--g2)}
 .qs-cierre .pag-cta{justify-content:center}
 @media (max-width:900px){.qs-tres,.qs-principios{grid-template-columns:1fr}.qs-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.qs-industrias{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qs-industrias li{padding:12px;font-size:14px}.qs-hero{padding:128px 20px 56px}.qs-cierre{padding:72px 20px}}
+@media (max-width:640px){.qs-industrias{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qs-industrias li{padding:12px;font-size:14px}.qs-hero{padding:128px 20px 56px}.qs-carrusel{padding:8px 0 64px}
+.qs-cierre{padding:72px 20px}}
 </style>
 <script type="application/ld+json">
 {
@@ -202,6 +204,54 @@
     <p class="etiqueta rev" style="--r:0">Trayectoria como conferencista</p>
     <h2 id="conferencista-titulo" class="headline rev" style="--r:1">Dónde ha dado conferencias.</h2>
     <p class="qs-paises rev" style="--r:2">Conferencista desde hace 10 años en 11 países de Iberoamérica, entre ellos Colombia, México, Guatemala, Costa Rica, Perú, Chile, Argentina, Panamá y España.</p>
+  </div>
+<div class="c-carrusel qs-carrusel" role="group" aria-labelledby="fotos-titulo">
+  <div class="contenedor c-carrusel-cab">
+    <h3 id="fotos-titulo" class="etiqueta">En el escenario y en la sala</h3>
+    <div class="c-carrusel-btns">
+      <button type="button" class="c-flecha" data-carrusel="-1" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="c-flecha" data-carrusel="1" aria-label="Fotos siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <ul class="c-fotos" id="c-fotos" tabindex="0" aria-label="Fotos de conferencias y talleres de Heileen Goodson">
+      <li class="c-foto"><figure><img src="assets/eventos/heileen-conferencista.webp" alt="Heileen Goodson hablando en una conferencia, con micrófono de diadema" width="1260" height="840" loading="lazy" decoding="async"><figcaption>Gobierno de Santiago · Universidad Alberto Hurtado</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/escenario-santiago.webp" alt="Heileen Goodson en el escenario, con su nombre en la pantalla" width="1260" height="840" loading="lazy" decoding="async"><figcaption>Conferencia en la Universidad Alberto Hurtado</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/aws-girls-1.webp" alt="Heileen Goodson sonriendo mientras presenta en AWS Girls Latam" width="1261" height="840" loading="lazy" decoding="async"><figcaption>AWS Girls Latam</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/scrum-day-guatemala.webp" alt="Heileen Goodson en el escenario de Scrum Day Guatemala" width="1260" height="840" loading="lazy" decoding="async"><figcaption>Scrum Day Guatemala</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/onu-mujeres.webp" alt="Heileen Goodson dando una conferencia en ONU Mujeres" width="1260" height="840" loading="lazy" decoding="async"><figcaption>ONU Mujeres</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/publico-celebrando.webp" alt="Heileen Goodson con el público celebrando al cierre de una conferencia" width="1173" height="840" loading="lazy" decoding="async"><figcaption>Cierre de conferencia con el público</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/agiles-latinoamerica.webp" alt="Heileen Goodson en el escenario de Ágiles Latinoamérica, en Brasil" width="630" height="840" loading="lazy" decoding="async"><figcaption>Ágiles Latinoamérica · Brasil</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/uso-responsable.webp" alt="Heileen Goodson frente a un auditorio, con una lámina sobre uso responsable de la IA" width="1260" height="840" loading="lazy" decoding="async"><figcaption>PMI Perú · Uso responsable de la IA</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/aws-girls-2.webp" alt="Heileen Goodson presentando ante una sala llena en AWS Girls Latam" width="1260" height="840" loading="lazy" decoding="async"><figcaption>AWS Girls Latam</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/conversatorio-iadevsi.webp" alt="Heileen Goodson en un conversatorio de la conferencia iADEVSI" width="1260" height="840" loading="lazy" decoding="async"><figcaption>Conversatorio iADEVSI</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/pm-ia.webp" alt="Heileen Goodson presentando en un evento de gestión de proyectos e IA" width="630" height="840" loading="lazy" decoding="async"><figcaption>Conferencia PM × IA</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/taller-practico.webp" alt="Heileen Goodson facilitando un taller con mesas de trabajo" width="1260" height="840" loading="lazy" decoding="async"><figcaption>Taller práctico</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/aws-girls-3.webp" alt="Vista de la sala durante la charla de Heileen Goodson en AWS Girls Latam" width="1261" height="840" loading="lazy" decoding="async"><figcaption>AWS Girls Latam</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/cierre-de-taller.webp" alt="Heileen Goodson junto a un grupo de participantes al cierre de un taller" width="1492" height="840" loading="lazy" decoding="async"><figcaption>Cierre de taller</figcaption></figure></li>
+      <li class="c-foto"><figure><img src="assets/eventos/sesion-ejecutiva.webp" alt="Heileen Goodson en una sesión con un equipo ejecutivo" width="1120" height="840" loading="lazy" decoding="async"><figcaption>Sesión con equipo ejecutivo</figcaption></figure></li>
+  </ul>
+</div>
+<script>
+(function () {
+  var pista = document.getElementById('c-fotos');
+  if (!pista) return;
+  var btns = document.querySelectorAll('[data-carrusel]');
+  function estado() {
+    var max = pista.scrollWidth - pista.clientWidth - 2;
+    btns[0].disabled = pista.scrollLeft <= 2;
+    btns[1].disabled = pista.scrollLeft >= max;
+  }
+  [].forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      pista.scrollBy({ left: +b.getAttribute('data-carrusel') * pista.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+  pista.addEventListener('scroll', estado, { passive: true });
+  addEventListener('resize', estado);
+  estado();
+})();
+</script>
+  <div class="contenedor">
     <div class="c-grupos">
       <div class="c-grupo rev" style="--r:2"><h3>Organizaciones</h3><p>Walmart, Vacasa, Itaú, Red de Recursos Humanos, Hatch, Duoc UC, Bayteq, Universidad Alberto Hurtado, Gobierno de Santiago, APL Logistics, ManpowerGroup, Carabineros de Chile, FESC y Universidad Diego Portales.</p><ul class="c-logos"><li><img src="assets/logos/walmart-chile.webp" alt="Walmart Chile" width="360" height="122" loading="lazy" decoding="async"></li><li><img src="assets/logos/vacasa.webp" alt="Vacasa" width="277" height="69" loading="lazy" decoding="async"></li><li><img src="assets/logos/itau.webp" alt="Itaú" width="160" height="160" loading="lazy" decoding="async"></li><li><img src="assets/logos/red-recursos-humanos.webp" alt="Red de Recursos Humanos" width="322" height="89" loading="lazy" decoding="async"></li><li><img src="assets/logos/hatch.webp" alt="Hatch" width="277" height="55" loading="lazy" decoding="async"></li><li><img src="assets/logos/duoc-uc.webp" alt="Duoc UC" width="181" height="46" loading="lazy" decoding="async"></li><li><img src="assets/logos/bayteq.webp" alt="Bayteq" width="183" height="37" loading="lazy" decoding="async"></li><li><img src="assets/logos/universidad-alberto-hurtado.webp" alt="Universidad Alberto Hurtado" width="348" height="69" loading="lazy" decoding="async"></li><li><img src="assets/logos/gobierno-de-santiago.webp" alt="Gobierno de Santiago" width="193" height="111" loading="lazy" decoding="async"></li><li><img src="assets/logos/apl-logistics.webp" alt="APL Logistics" width="277" height="126" loading="lazy" decoding="async"></li><li><img src="assets/logos/manpowergroup.webp" alt="ManpowerGroup" width="144" height="32" loading="lazy" decoding="async"></li><li><img src="assets/logos/carabineros-de-chile.webp" alt="Carabineros de Chile" width="142" height="160" loading="lazy" decoding="async"></li><li><img src="assets/logos/fesc.webp" alt="FESC" width="206" height="118" loading="lazy" decoding="async"></li><li><img src="assets/logos/udp.webp" alt="Universidad Diego Portales" width="242" height="53" loading="lazy" decoding="async"></li></ul></div>
       <div class="c-grupo rev" style="--r:3"><h3>Eventos internacionales</h3><p>Scrum Day Guatemala, AOS España, Girls in Tech España, Ágiles Latinoamérica, Agile Alliance, Talento Digital, PMI Lima y Universidad Nacional Mayor de San Marcos.</p><ul class="c-logos"><li><img src="assets/logos/scrum-day-guatemala.webp" alt="Scrum Day Guatemala" width="160" height="160" loading="lazy" decoding="async"></li><li><img src="assets/logos/aos.webp" alt="AOS España" width="124" height="44" loading="lazy" decoding="async"></li><li><img src="assets/logos/girls-in-tech.webp" alt="Girls in Tech" width="161" height="160" loading="lazy" decoding="async"></li><li><img src="assets/logos/agiles-latinoamerica.webp" alt="Ágiles Latinoamérica" width="306" height="129" loading="lazy" decoding="async"></li><li><img src="assets/logos/agile-alliance.webp" alt="Agile Alliance" width="147" height="95" loading="lazy" decoding="async"></li><li><img src="assets/logos/talento-digital.webp" alt="Talento Digital" width="150" height="106" loading="lazy" decoding="async"></li><li><img src="assets/logos/pmi-lima.webp" alt="Project Management Institute, Lima, Perú" width="355" height="132" loading="lazy" decoding="async"></li><li><img src="assets/logos/universidad-san-marcos.webp" alt="Universidad Nacional Mayor de San Marcos" width="346" height="98" loading="lazy" decoding="async"></li></ul></div>
