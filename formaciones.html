@@ -266,6 +266,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .iae-mods{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;counter-reset:m}
 .iae-mods li{border-top:2px solid var(--tinta);padding-top:10px;font-size:14px;color:var(--suave);line-height:1.45}
 .iae-mods li::before{counter-increment:m;content:"0" counter(m);display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--rosa)}
+.iae-alias{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
 .iae-mods strong{display:block;font-size:16px;font-weight:500;color:var(--tinta);margin:2px 0 2px}
 @media (max-width:640px){.iae-mods{grid-template-columns:1fr}}
 /* === TARJETA CLAUDE === */
@@ -649,9 +650,9 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           <h3 class="taller-titulo" id="iae-titulo">IA para Ejecutivos</h3>
           <p class="taller-ben">Una formación de 3 módulos y 12 horas en total. Ordenas, orientas y movilizas la adopción de IA sobre una organización real, con 30% teoría y 70% práctica.</p>
           <ol class="iae-mods">
-            <li><strong>Ordenar</strong><span>Qué proteger, quién decide y bajo qué reglas.</span></li>
-            <li><strong>Orientar</strong><span>Dónde genera valor la IA y qué priorizamos.</span></li>
-            <li><strong>Movilizar</strong><span>Capacidades, aceleradores y métricas de adopción.</span></li>
+            <li><strong>Ordenar</strong><em class="iae-alias">Gobernanza de IA</em><span>Qué proteger, quién decide y bajo qué reglas.</span></li>
+            <li><strong>Orientar</strong><em class="iae-alias">Estrategia de IA</em><span>Dónde genera valor la IA y qué priorizamos.</span></li>
+            <li><strong>Movilizar</strong><em class="iae-alias">Gestión del cambio</em><span>Capacidades, aceleradores y métricas de adopción.</span></li>
           </ol>
         </div>
         <div class="taller-ficha">
