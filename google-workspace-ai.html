@@ -93,7 +93,7 @@
         @keyframes pulso { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
 
         /* === NAV EN PILDORA === */
-        .nav-pill { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; width: min(780px, calc(100% - 24px)); border-radius: 100px; background: var(--vidrio); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--sombra); }
+        .nav-pill { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; width: min(1060px, calc(100% - 24px)); border-radius: 100px; background: var(--vidrio); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--sombra); }
         .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 12px 12px 30px; }
         .nav-logo { display: flex; flex-shrink: 0; text-decoration: none; }
         .nav-logo img { display: block; height: 34px; width: auto; }
@@ -109,12 +109,12 @@
         .nav-drop a:hover { background: var(--lila); }
         .nav-drop a.nav-drop-cta { background: var(--tinta); color: #fff; text-align: center; border-radius: 100px; margin-top: 4px; }
         .nav-drop a.nav-drop-cta:hover { background: var(--rosa); color: var(--tinta); }
-        @media (min-width: 821px) {
+        @media (min-width: 1081px) {
             .nav-links { display: flex; }
             .menu-btn, .nav-drop { display: none !important; }
         }
-        @media (max-width: 820px) { .nav-cta { display: none; } }
-        @media (max-width: 820px) and (min-width: 400px) { .nav-cta { display: inline-flex; padding: 10px 16px; font-size: 14px; } }
+        @media (max-width: 1080px) { .nav-cta { display: none; } }
+        @media (max-width: 1080px) and (min-width: 400px) { .nav-cta { display: inline-flex; padding: 10px 16px; font-size: 14px; } }
         @media (max-width: 768px) { .nav-bar { padding: 8px 8px 8px 16px; } }
 
         /* === HERO === */
@@ -251,6 +251,7 @@
                 <a href="index.html" class="nav-link">Inicio</a><a href="consultoria.html" class="nav-link">Consultoría</a>
                 <a href="formaciones.html" class="nav-link">Formaciones</a>
                 <a href="conferencias.html" class="nav-link">Conferencias</a>
+                <a href="quienes-somos.html" class="nav-link">Quiénes somos</a>
                 <a href="recursos/" class="nav-link">Recursos</a>
             </nav>
 
@@ -268,6 +269,7 @@
             <a href="index.html" @click="menuOpen = false">Inicio</a><a href="consultoria.html" @click="menuOpen = false">Consultoría</a>
             <a href="formaciones.html" @click="menuOpen = false">Formaciones</a>
             <a href="conferencias.html" @click="menuOpen = false">Conferencias</a>
+            <a href="quienes-somos.html" @click="menuOpen = false">Quiénes somos</a>
             <a href="recursos/" @click="menuOpen = false">Recursos</a>
             <a href="contact/" @click="menuOpen = false" class="nav-drop-cta">Agendar sesión →</a>
         </nav>
