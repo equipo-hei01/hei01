@@ -82,10 +82,11 @@
 .cu-metodo img{width:100%;height:auto;border-radius:18px}
 .cu-cifras{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0}
 .cu-cifras p{font-size:15px;color:var(--g5)}.cu-cifras strong{display:block;font-size:clamp(2rem,4vw,2.6rem);font-weight:400;letter-spacing:-.03em;color:var(--negro);line-height:1.1}
-.cu-temario{border-top:1px solid var(--g2)}
-.cu-temario div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--g2)}
-.cu-temario .h{color:var(--g4);font-variant-numeric:tabular-nums}
-.cu-temario .m{font-weight:600}
+.cu-temas{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2)}
+.cu-temas li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--g2)}
+.cu-temas .n{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--coral);padding-top:5px;min-width:24px}
+.cu-temas strong{display:block;font-size:1.15rem;font-weight:500;margin-bottom:4px}
+.cu-temas div span{color:var(--g5);line-height:1.55}
 .cu-dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cu-caja{padding:26px;border-radius:18px;background:var(--blanco);box-shadow:var(--sombra)}
 .cu-caja .etiqueta{margin-bottom:10px}
@@ -103,7 +104,7 @@
 .cu-barra span{font-size:14px;line-height:1.3}
 .cu-barra a{flex-shrink:0;padding:10px 16px;border-radius:999px;background:var(--coral);color:var(--negro);font-weight:600;font-size:15px;text-decoration:none}
 @media (max-width:860px){.cu-antesdespues,.cu-calc,.cu-metodo,.cu-dos,.cu-ejemplos{grid-template-columns:1fr}.cu-piezas{grid-template-columns:1fr 1fr}.cu-barra{display:flex}}
-@media (max-width:480px){.cu-piezas{grid-template-columns:1fr}.cu-temario div{grid-template-columns:1fr;gap:4px}.cu-esc dl{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cu-piezas{grid-template-columns:1fr}.cu-esc dl{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.cu-barra{transition:none}}
 @media print{.fondo-portada,.nav-pill,.cu-barra,footer,[data-componente]{display:none!important}.pag-sec{padding:24px 0}}
 </style>
@@ -343,16 +344,13 @@
   <div class="contenedor pag-in">
     <p class="etiqueta">Temario completo</p>
     <h2 id="temario-titulo" class="headline">4 horas, 5 capacidades, un sistema propio.</h2>
-    <div class="cu-temario" role="list">
-      <div role="listitem"><span class="h">0:00–0:20</span><span><span class="m">Encuadre.</span> Cada persona define la tarea que va a dejar de hacer a mano.</span></div>
-      <div role="listitem"><span class="h">0:20–0:55</span><span><span class="m">01 · Proyectos.</span> Creas tu proyecto con el contexto y los archivos que hoy pegas cada vez.</span></div>
-      <div role="listitem"><span class="h">0:55–1:40</span><span><span class="m">02 · Skills.</span> Conviertes tu forma de hacerlo en pasos, criterios y formato, y lo pruebas.</span></div>
-      <div role="listitem"><span class="h">1:40–1:55</span><span><span class="m">Pausa.</span></span></div>
-      <div role="listitem"><span class="h">1:55–2:35</span><span><span class="m">03 · MCP y conectores.</span> Conectas Claude a tu correo, Drive o planillas.</span></div>
-      <div role="listitem"><span class="h">2:35–3:10</span><span><span class="m">04 · Artefactos.</span> Llevas el resultado a un documento, tablero o página.</span></div>
-      <div role="listitem"><span class="h">3:10–3:40</span><span><span class="m">05 · Tareas programadas.</span> Dejas la rutina corriendo en el horario que defines.</span></div>
-      <div role="listitem"><span class="h">3:40–4:00</span><span><span class="m">Cierre.</span> Muestras tu sistema y eliges tu siguiente tarea.</span></div>
-    </div>
+    <ol class="cu-temas">
+      <li><span class="n">01</span><div><strong>Proyectos</strong><span>Creas tu proyecto con el contexto, las instrucciones y los archivos que hoy pegas cada vez. Claude deja de empezar de cero.</span></div></li>
+      <li><span class="n">02</span><div><strong>Skills</strong><span>Conviertes tu forma de hacer la tarea en pasos, criterios y formato que Claude aplica cada vez.</span></div></li>
+      <li><span class="n">03</span><div><strong>MCP y conectores</strong><span>Conectas Claude a tu correo, Drive o planillas para que trabaje con tus datos reales.</span></div></li>
+      <li><span class="n">04</span><div><strong>Artefactos</strong><span>Llevas el resultado a un documento, tablero o página que revisas, ajustas y compartes.</span></div></li>
+      <li><span class="n">05</span><div><strong>Tareas programadas</strong><span>Dejas la rutina corriendo en el horario que defines, y tú mantienes el control.</span></div></li>
+    </ol>
     <p class="pag-cta"><button type="button" class="enlace cu-espera-btn" onclick="window.print()" style="background:none;border:0;padding:0;cursor:pointer">Guardar esta página en PDF para tu jefatura</button></p>
   </div>
 </section>
