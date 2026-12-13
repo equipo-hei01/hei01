@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formación en IA para ejecutivos, líderes y equipos | HEI01</title>
-<meta name="description" content="Formación en IA para ejecutivos y cuatro niveles para toda tu organización, con ejercicios de tu negocio. Encuentra tu nivel y agenda una sesión.">
+<meta name="description" content="Formación en IA para ejecutivos y una ruta de 9 niveles para tu organización, del prompting a tus propios agentes. Encuentra tu nivel y agenda una sesión.">
 <link rel="icon" type="image/svg+xml" href="assets/marca/hei01-icono.svg">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" as="image" href="recursos/fondo.webp">
@@ -17,14 +17,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hei01.com/formaciones.html">
 <meta property="og:title" content="Formación en IA para ejecutivos, líderes y equipos | HEI01">
-<meta property="og:description" content="Formación en IA para ejecutivos y cuatro niveles para toda tu organización, con ejercicios de tu negocio. Encuentra tu nivel y agenda una sesión.">
+<meta property="og:description" content="Formación en IA para ejecutivos y una ruta de 9 niveles para tu organización, del prompting a tus propios agentes. Encuentra tu nivel y agenda una sesión.">
 <meta property="og:locale" content="es_CL">
 <meta property="og:image" content="https://hei01.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Formación en IA para ejecutivos, líderes y equipos | HEI01">
-<meta name="twitter:description" content="Formación en IA para ejecutivos y cuatro niveles para toda tu organización, con ejercicios de tu negocio. Encuentra tu nivel y agenda una sesión.">
+<meta name="twitter:description" content="Formación en IA para ejecutivos y una ruta de 9 niveles para tu organización, del prompting a tus propios agentes. Encuentra tu nivel y agenda una sesión.">
 <meta name="twitter:image" content="https://hei01.com/og-image.png">
 <script src="assets/analitica.js?v=4" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -551,7 +551,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
      "name": "Latinoamérica"
     }
    ],
-   "description": "Formación IA para Ejecutivos y cuatro niveles de formación en IA para la organización, con ejercicios de tu negocio.",
+   "description": "Formación IA para Ejecutivos y una ruta de formación en IA para la organización: un punto de partida y 9 niveles, con ejercicios de tu negocio.",
    "url": "https://hei01.com/formaciones.html",
    "inLanguage": "es-CL"
   },
@@ -1850,25 +1850,30 @@ async function submitGlobalForm() {
 
 /* ===== CUSTOM BUILDER ===== */
 const BUILDER_DATA = [
-  { level:'E', cls:'lb4', name:'Para ejecutivos y directores', courses:[
-    { id:'m8', name:'IA para Ejecutivos', hours:12, desc:'Formación de 3 módulos: ordenar, orientar y movilizar' },
-    { id:'cg', name:'Claude para gerentes', hours:4, desc:'Del prompt al sistema: proyectos, skills, conectores y tareas programadas' }
+  { level:'E', cls:'lb4', name:'Primero, alinear a los ejecutivos', courses:[
+    { id:'m8', name:'IA para Ejecutivos', hours:12, desc:'Formación de 3 módulos: ordenar, orientar y movilizar' }
   ]},
-  { level:1, name:'Inicial', courses:[
+  { level:1, name:'Prompting', courses:[
     { id:'w1', name:'Taller IA Generativa', hours:1.5, desc:'Primer contacto práctico con IA generativa' },
     { id:'b1', name:'Formación Básica', hours:6, desc:'Fundamentos completos con herramientas y prompting' },
     { id:'t1', name:'IA para Todos', hours:8, desc:'Programa integral: tecnologías, casos, ética y futuro' }
   ]},
-  { level:2, name:'Explorador', courses:[
-    { id:'i1', name:'Intermedia 1', hours:4, desc:'Tipos de IA, formatos, Gems y asistentes propios' },
-    { id:'i2', name:'Intermedia 2', hours:4, desc:'Ética, futuro del trabajo y ruta de carrera con IA' }
+  { level:2, name:'Asistentes personalizados', courses:[
+    { id:'i1', name:'Intermedia 1', hours:4, desc:'Tipos de IA, formatos, Gems y asistentes propios' }
   ]},
-  { level:3, name:'Practicante', courses:[
+  { level:3, name:'Construcción de sistemas con IA', courses:[
+    { id:'cp', name:'Claude para profesionales', hours:4, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
+    { id:'cg', name:'Claude para gerentes', hours:4, desc:'Del prompt al sistema: proyectos, skills, conectores y tareas programadas' }
+  ]},
+  { level:5, name:'Hiperautomatizaciones', courses:[
+    { id:'ws', name:'Agentes de IA con Google Workspace Studio', hours:4, desc:'Agentes que procesan correos, redactan minutas y agendan, sin código' }
+  ]},
+  { level:'R', cls:'lb4', name:'Programas por rol', courses:[
     { id:'ao', name:'Avanzada Operativa', hours:4, desc:'IA aplicada a procesos propios del área' },
     { id:'li', name:'IA para Líderes', hours:12, desc:'Movilizar a las personas, victorias rápidas y liderazgo de adopción' },
-    { id:'cp', name:'Claude para profesionales', hours:4, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
     { id:'ve', name:'IA para Ventas', hours:8, desc:'Ciclo comercial completo con IA, de la atracción al cierre' },
-    { id:'la', name:'Laboratorio de Innovación', hours:8, desc:'De la idea al prototipo de IA en un día' }
+    { id:'la', name:'Laboratorio de Innovación', hours:8, desc:'De la idea al prototipo de IA en un día' },
+    { id:'i2', name:'Intermedia 2', hours:4, desc:'Ética, futuro del trabajo y ruta de carrera con IA' }
   ]},
 ];
 
@@ -1877,8 +1882,8 @@ function buildBuilder() {
   container.innerHTML = BUILDER_DATA.map(lvl => `
     <div class="builder-level" style="margin-bottom:1.5rem">
       <div class="builder-level-hdr">
-        <span class="level-badge builder-dot ${lvl.cls || 'lb' + lvl.level}">${lvl.level}</span>
-        ${lvl.level === 'E' ? lvl.name : 'Nivel ' + lvl.level + ' · ' + lvl.name}
+        <span class="level-badge builder-dot ${lvl.cls || 'lb' + lvl.level}">${lvl.level === 'R' ? '+' : lvl.level}</span>
+        ${typeof lvl.level === 'string' ? lvl.name : 'Nivel ' + lvl.level + ' · ' + lvl.name}
       </div>
       <div class="builder-items">
         ${lvl.courses.map(c => `
