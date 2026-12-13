@@ -31,6 +31,51 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* === ESCALERA DE NIVELES === */
+.escalera-intro{margin:2.5rem 0 1rem}
+.esc-pregunta{font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.4rem}
+.esc-guia{display:flex;align-items:center;gap:12px;color:var(--suave);max-width:720px}
+.esc-guia .mano{color:var(--rosa);flex-shrink:0;transform-origin:50% 90%}
+.esc-guia.sin-mano{display:block;margin-bottom:1.25rem}
+.escalera{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;margin:1.25rem 0 1rem}
+.esc-paso{--h:calc(132px + var(--i)*20px);height:var(--h);display:flex;flex-direction:column;justify-content:space-between;text-align:left;gap:6px;padding:12px 10px;border:1px solid var(--linea);border-radius:14px;background:#fff;font-family:inherit;color:var(--tinta);cursor:pointer;transition:border-color var(--dur-base),box-shadow var(--dur-base),transform var(--dur-base) var(--ease-out),background var(--dur-base);min-width:0}
+.esc-paso:hover{border-color:var(--rosa);transform:translateY(-3px);box-shadow:var(--sombra)}
+.esc-paso.active{background:rgba(255,111,97,.12);border-color:var(--rosa);box-shadow:var(--sombra)}
+.esc-paso.prox{background:var(--lila);border-style:dashed;color:var(--suave)}
+.esc-paso.prox.active{background:#fff}
+.esc-num{font-size:12px;color:var(--suave);font-weight:500}
+.esc-nom{font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em;hyphens:manual;overflow-wrap:break-word}
+.esc-et{font-size:11.5px;font-weight:600;color:var(--suave)}
+.esc-paso.active .esc-et{color:var(--tinta)}
+#path-paquetes .level-panel{background:var(--lila);border-radius:20px;padding:24px;margin-bottom:1rem}
+#path-paquetes .level-panel:focus{outline:none}
+.esc-head{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;margin-bottom:1.25rem}
+.esc-head.sin-foto{grid-template-columns:minmax(0,1fr)}
+.esc-head img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}
+.esc-kicker{font-size:13px;font-weight:600;color:var(--rosa);letter-spacing:.04em;text-transform:uppercase}
+.esc-titulo{font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:4px 0 6px}
+.esc-hace{color:var(--suave)}
+.esc-llevas{margin-top:8px}
+.esc-prox{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.esc-prox p{max-width:640px}
+.tarea-nivel,.por-rol{margin-top:3.5rem}
+.tarea-pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.tarea-pasos li{padding:20px;border-right:1px solid var(--linea);font-size:15px;color:var(--suave)}
+.tarea-pasos li:last-child{border-right:0;background:var(--tinta);color:#C9C9D1}
+.tarea-pasos span{display:block;font-size:12.5px;font-weight:600;color:var(--suave)}
+.tarea-pasos li:last-child span{color:var(--rosa)}
+.tarea-pasos strong{display:block;font-size:1.15rem;font-weight:600;color:var(--tinta);margin:4px 0 6px;letter-spacing:-.02em}
+.tarea-pasos li:last-child strong{color:#fff}
+@media(max-width:900px){
+  .escalera{grid-template-columns:minmax(0,1fr);gap:6px}
+  .esc-paso{--h:auto;height:auto;flex-direction:row;align-items:center;justify-content:flex-start;margin-left:calc((9 - var(--i)) * 0px + var(--i) * 10px);padding:10px 14px}
+  .esc-num{min-width:92px}
+  .esc-nom{flex:1;font-size:15px}
+  .esc-head{grid-template-columns:minmax(0,1fr)}
+  .tarea-pasos{grid-template-columns:minmax(0,1fr)}
+  .tarea-pasos li{border-right:0;border-bottom:1px solid var(--linea)}
+}
+@media(max-width:480px){.esc-paso{margin-left:calc(var(--i) * 5px)}.esc-num{min-width:0;display:none}.esc-et{font-size:11px}}
 /* === TOKENS === */
 :root{
 /* alias legado: los nombres antiguos se mantienen, con valores del tema claro */
@@ -716,11 +761,11 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
   <div class="container">
     <div class="section-label animate-on-scroll">Programas de formación</div>
     <h2 class="headline animate-on-scroll delay-1" id="formaciones-titulo" style="margin-bottom:.75rem">Primero, quienes deciden. Después, toda la organización.</h2>
-    <p class="muted animate-on-scroll delay-2" style="max-width:860px;margin-bottom:0">Dos líneas de formación: una para ejecutivos y directores, y cuatro niveles para los equipos.</p>
+    <p class="muted animate-on-scroll delay-2" style="max-width:860px;margin-bottom:0">Primero alineamos a quienes deciden. Después formamos a la organización, nivel por nivel.</p>
 
     <!-- ===== LÍNEA 1: PARA EJECUTIVOS Y DIRECTORES ===== -->
     <div class="linea" id="formaciones-ejecutivos" data-form-zona>
-      <p class="linea-etq"><span class="linea-n">1</span> Para ejecutivos y directores</p>
+      <p class="linea-etq"><span class="linea-n">1</span> Primero, alineamos a los ejecutivos</p>
       <p class="linea-sub">Diseñado para quienes deciden, no para quienes programan: gerentes de área, directores, alta dirección y comité ejecutivo.</p>
       <article class="taller taller-exec" id="ia-para-ejecutivos" aria-labelledby="iae-titulo">
         <div class="taller-main">
@@ -745,94 +790,21 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           <a class="tlink" href="assets/pdf/HEI01-brochure-IA-para-Ejecutivos.pdf" data-descarga="brochure-ia-para-ejecutivos" download>Descargar el brochure (PDF)</a>
         </div>
       </article>
-      <div class="exec-list">
-          <!-- CLAUDE PARA GERENTES -->
-          <div class="ccard claude-card" id="claudeCard" onclick="openCard(this)">
-            <div class="ccard-num fila">
-              Para gerentes · Taller <span class="tag tag-rosa">Nuevo</span>
-            </div>
-            <div class="ccard-top">
-              <div class="ccard-title">Claude para gerentes</div>
-              <span class="ccard-hours">4 h</span>
-            </div>
-            <p class="ccard-desc">Del prompt al sistema: cada gerente convierte una tarea que repite, como su planificación estratégica o el reporte al directorio, en un sistema que trabaja solo.</p>
-            <div class="ccard-lbd">Formación abierta de 10 a 15 gerentes o sesión individual · cada uno construye con su propia tarea</div>
-            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para gerentes · 4h', false, false, true)">Anotarme en la lista de espera</button>
-            <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
-            <div class="ccard-detail">
-              <div class="comparison" style="margin-bottom:1.25rem">
-                <div class="comp-col sin">
-                  <div class="comp-title">HOY</div>
-                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Empieza de cero en cada conversación</div>
-                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Pega el mismo contexto de siempre</div>
-                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Explica otra vez el formato que espera el directorio</div>
-                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Copia el resultado a otro lado, a mano</div>
-                </div>
-                <div class="comp-col con">
-                  <div class="comp-title">CON SU SISTEMA EN CLAUDE</div>
-                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Proyecto: su contexto y archivos, cargados una vez</div>
-                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Skill: su método, reutilizable</div>
-                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Conectores: sus herramientas y datos, enlazados</div>
-                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Tarea programada: una rutina que se ejecuta sola</div>
-                </div>
-              </div>
-              <div class="tabla-wrap">
-                <div class="tabla-comp" role="table" aria-label="Agenda de 4 horas">
-                  <div role="row"><div class="h" role="cell">0:00–0:20</div><div role="cell"><span class="m">ENCUADRE</span> — Cada gerente define la tarea que va a resolver</div></div>
-                  <div role="row"><div class="h" role="cell">0:20–0:55</div><div role="cell"><span class="m">01 · PROYECTOS</span> — Crea su proyecto con contexto y archivos que no se repiten</div></div>
-                  <div role="row"><div class="h" role="cell">0:55–1:40</div><div role="cell"><span class="m">02 · SKILLS</span> — Convierte su método en pasos, reglas y formato, y lo prueba</div></div>
-                  <div role="row"><div class="h" role="cell">1:40–1:55</div><div role="cell"><span class="m">PAUSA</span></div></div>
-                  <div role="row"><div class="h" role="cell">1:55–2:35</div><div role="cell"><span class="m">03 · MCP Y CONECTORES</span> — Conecta Claude a su correo, Drive o planillas</div></div>
-                  <div role="row"><div class="h" role="cell">2:35–3:10</div><div role="cell"><span class="m">04 · ARTEFACTOS</span> — Lleva el resultado a un documento, tablero o página</div></div>
-                  <div role="row"><div class="h" role="cell">3:10–3:40</div><div role="cell"><span class="m">05 · TAREAS PROGRAMADAS</span> — Deja la rutina corriendo en el horario que define</div></div>
-                  <div role="row"><div class="h" role="cell">3:40–4:00</div><div role="cell"><span class="m">CIERRE</span> — Muestra su sistema y elige su siguiente tarea</div></div>
-                </div>
-              </div>
-              <div class="outcomes">
-                <div class="outcomes-label">Ejercicios con casos de gerentes</div>
-                <div class="outcome-item"><span><strong>Planificación estratégica:</strong> del diagnóstico y los objetivos del año a un plan con iniciativas, responsables e indicadores</span></div>
-                <div class="outcome-item"><span><strong>Reporte mensual para el directorio:</strong> mismos datos, mismo formato, sin rehacerlo cada mes</span></div>
-                <div class="outcome-item"><span><strong>Seguimiento de KPI:</strong> lectura de desvíos y alertas de su área</span></div>
-                <div class="outcome-item"><span><strong>Comités y reuniones:</strong> preparación de la tabla, antecedentes y decisiones pendientes</span></div>
-                <div class="outcome-item"><span><strong>Comparación de propuestas:</strong> proveedores o proyectos evaluados con los mismos criterios</span></div>
-              </div>
-              <div class="outcomes">
-                <div class="outcomes-label">Cada gerente se lleva su tarea resuelta</div>
-                <div class="outcome-item">Proyecto configurado con el contexto y los archivos de su caso</div>
-                <div class="outcome-item">Skill reutilizable, con pasos, reglas y criterios claros</div>
-                <div class="outcome-item">Conectores activos: Claude enlazado a sus herramientas y datos</div>
-                <div class="outcome-item">Artefacto de salida que puede revisar, usar y compartir</div>
-                <div class="outcome-item">Rutina programada, si el plan y los permisos de su cuenta lo permiten</div>
-                <div class="outcome-item">Guía para replicarlo con su siguiente tarea</div>
-              </div>
-              <div class="outcomes">
-                <div class="outcomes-label">Qué se necesita</div>
-                <div class="outcome-item">Cuenta de Claude con plan pagado y su computador</div>
-                <div class="outcome-item">Una tarea que repite, que sabe hacer y que tiene datos</div>
-                <div class="outcome-item">Validación previa de TI para conectar correo, Drive o planillas</div>
-                <div class="outcome-item">Una sesión de 4 horas o dos sesiones de 2 horas</div>
-              </div>
-              <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Claude para gerentes · 4h', true)">Inscribir este curso</button>
-              </div>
-            </div>
-          </div>
-      </div>
+      
       <div class="form-slot"></div>
     </div>
 
     <!-- ===== LÍNEA 2: PARA LA ORGANIZACIÓN ===== -->
     <div class="linea" id="formaciones-organizacion" data-form-zona>
-      <p class="linea-etq"><span class="linea-n">2</span> Para la organización</p>
-      <p class="linea-sub">Cuatro niveles, desde el primer contacto con la IA hasta automatizar: Inicial, Explorador, Practicante y Especialista.</p>
+      <p class="linea-etq"><span class="linea-n">2</span> Después, formamos a la organización</p>
+      <p class="linea-sub">Con los ejecutivos alineados, formamos a la organización. Un punto de partida y 9 niveles, desde no saber nada de IA hasta tus propios agentes. Cada formación te deja algo funcionando.</p>
 
     <!-- BUSCADOR DE NIVEL -->
     <div class="finder animate-on-scroll" id="buscador-nivel" role="group" aria-labelledby="finder-titulo">
       <span class="pildora"><span class="punto" aria-hidden="true"></span>3 preguntas · 1 minuto</span>
       <h3 class="finder-titulo" id="finder-titulo">Encuentra el nivel de tu equipo en 3 preguntas</h3>
       <p class="finder-bajada">Responde con lo que pasa hoy en tu organización y te mostramos por dónde partir.</p>
-      <p class="finder-fallback">Elige tu nivel en las pestañas de abajo.</p>
+      <p class="finder-fallback">Elige tu nivel en la escalera de abajo.</p>
       <div class="finder-app" id="finder-app"></div>
     </div>
 
@@ -840,8 +812,8 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
     <div class="path-selector animate-on-scroll delay-2">
       <div class="path-option active" id="opt-paquetes" role="button" tabindex="0" onclick="setPath('paquetes')" onkeydown="pathKey(event,this)">
         <div class="path-icon" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/></svg></div>
-        <div class="path-title">Ver paquetes predefinidos</div>
-        <div class="path-sub">Programas listos por nivel y perfil. Selecciona el que más se ajusta a tu equipo.</div>
+        <div class="path-title">Ver la ruta por niveles</div>
+        <div class="path-sub">Formaciones listas para cada nivel. Elige la que lleva a tu equipo al siguiente escalón.</div>
       </div>
       <div class="path-option" id="opt-custom" role="button" tabindex="0" onclick="setPath('custom')" onkeydown="pathKey(event,this)">
         <div class="path-icon" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
@@ -850,54 +822,36 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       </div>
     </div>
 
-    <!-- ===== PATH A: PAQUETES ===== -->
+    <!-- ===== PATH A: LA RUTA (escalera) ===== -->
     <div id="path-paquetes">
-      <!-- TALLER DESTACADO -->
-      <article class="taller animate-on-scroll" id="taller-gws" aria-labelledby="taller-titulo">
-        <div class="taller-main">
-          <span class="pildora"><span class="punto" aria-hidden="true"></span>Nuevo · Taller</span>
-          <div class="taller-icon" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div>
-          <h3 class="taller-titulo" id="taller-titulo">Agentes de IA y automatizaciones con Google Workspace Studio</h3>
-          <p class="taller-ben">Sales con un asistente que procesa tus correos, redacta minutas y agenda en Google Calendar.</p>
-        </div>
-        <div class="taller-ficha">
-          <ul>
-            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>4 h en vivo</span></li>
-            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Práctico, con 2 agentes listos para usar</span></li>
-            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Grupos de 10 a 15 personas</span></li>
-          </ul>
-          <a class="btn btn-sec" href="google-workspace-ai.html">Ver el taller</a>
-        </div>
-      </article>
-
-      <!-- LEVEL TABS -->
-      <div class="level-tabs" role="tablist" aria-label="Nivel de formación">
-        <button type="button" class="level-tab active" id="tab-1" onclick="setLevel(1)" role="tab" aria-selected="true" aria-controls="panel-1">
-          <span class="level-tab-num">1</span> Inicial
-        </button>
-        <button type="button" class="level-tab" id="tab-2" onclick="setLevel(2)" role="tab" aria-selected="false" aria-controls="panel-2">
-          <span class="level-tab-num">2</span> Explorador
-        </button>
-        <button type="button" class="level-tab" id="tab-3" onclick="setLevel(3)" role="tab" aria-selected="false" aria-controls="panel-3">
-          <span class="level-tab-num">3</span> Practicante
-        </button>
-        <button type="button" class="level-tab soon" id="tab-4" onclick="setLevel(4)" role="tab" aria-selected="false" aria-controls="panel-4">
-          <span class="level-tab-num">4</span> Especialista
-        </button>
+      <div class="escalera-intro">
+        <h3 class="esc-pregunta">¿En qué nivel estás?</h3>
+        <p class="esc-guia"><svg class="mano" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Identifica tu escalón según lo que haces hoy con la IA y tócalo. Te mostramos la formación que te lleva al siguiente nivel.</span></p>
       </div>
-
-      <!-- PANEL 1: NEÓFITO -->
-      <div class="level-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
-        <div class="level-header">
-          <div class="level-badge lb1">1</div>
-          <div>
-            <h3 class="lh-title">Inicial · Iniciando con la IA</h3>
-            <p class="lh-sub">Para personas sin experiencia previa que quieren entender qué es la IA y cómo les afecta.</p>
-          </div>
-        </div>
+      <div class="escalera" role="tablist" aria-label="Niveles de la ruta de formación">
+        <button type="button" class="esc-paso active" id="tab-0" data-n="0" style="--i:0" onclick="setLevel(0)" role="tab" aria-selected="true" aria-controls="panel-0"><span class="esc-num">Para empezar</span><span class="esc-nom">Punto de partida</span><span class="esc-et">Gratis</span></button><button type="button" class="esc-paso" id="tab-1" data-n="1" style="--i:1" onclick="setLevel(1)" role="tab" aria-selected="false" aria-controls="panel-1"><span class="esc-num">Nivel 1</span><span class="esc-nom">Prompting</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-2" data-n="2" style="--i:2" onclick="setLevel(2)" role="tab" aria-selected="false" aria-controls="panel-2"><span class="esc-num">Nivel 2</span><span class="esc-nom">Asistentes personali&shy;zados</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-3" data-n="3" style="--i:3" onclick="setLevel(3)" role="tab" aria-selected="false" aria-controls="panel-3"><span class="esc-num">Nivel 3</span><span class="esc-nom">Construc&shy;ción de sistemas con IA</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-4" data-n="4" style="--i:4" onclick="setLevel(4)" role="tab" aria-selected="false" aria-controls="panel-4"><span class="esc-num">Nivel 4</span><span class="esc-nom">Automati&shy;zaciones</span><span class="esc-et">Con código</span></button><button type="button" class="esc-paso" id="tab-5" data-n="5" style="--i:5" onclick="setLevel(5)" role="tab" aria-selected="false" aria-controls="panel-5"><span class="esc-num">Nivel 5</span><span class="esc-nom">Hiper&shy;automati&shy;zaciones</span><span class="esc-et">Sin código</span></button><button type="button" class="esc-paso" id="tab-6" data-n="6" style="--i:6" onclick="setLevel(6)" role="tab" aria-selected="false" aria-controls="panel-6"><span class="esc-num">Nivel 6</span><span class="esc-nom">Agentes autónomos</span><span class="esc-et">Sin código</span></button><button type="button" class="esc-paso prox" id="tab-7" data-n="7" style="--i:7" onclick="setLevel(7)" role="tab" aria-selected="false" aria-controls="panel-7"><span class="esc-num">Nivel 7</span><span class="esc-nom">Multi&shy;agentes</span><span class="esc-et">Próximamente</span></button><button type="button" class="esc-paso prox" id="tab-8" data-n="8" style="--i:8" onclick="setLevel(8)" role="tab" aria-selected="false" aria-controls="panel-8"><span class="esc-num">Nivel 8</span><span class="esc-nom">Software con IA</span><span class="esc-et">Próximamente</span></button><button type="button" class="esc-paso prox" id="tab-9" data-n="9" style="--i:9" onclick="setLevel(9)" role="tab" aria-selected="false" aria-controls="panel-9"><span class="esc-num">Nivel 9</span><span class="esc-nom">Sistemas integrados</span><span class="esc-et">Próximamente</span></button>
+      </div>
+      <div class="level-panel active" id="panel-0" data-n="0" role="tabpanel" aria-labelledby="tab-0" tabindex="-1">
+        <div class="esc-head"><img src="assets/eventos/uso-responsable.webp" alt="Charla de HEI01 sobre el uso responsable de la IA" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Punto de partida</p><h3 class="esc-titulo">Punto de partida</h3><p class="esc-hace">No conozco nada de IA o es mi primer acercamiento.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tu primer mapa de la IA y tus primeras preguntas bien hechas.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 1 de 3</div>
+            <div class="ccard-num fila">Punto de partida · <span class="tag tag-rosa">Gratis</span></div>
+            <div class="ccard-top">
+              <div class="ccard-title">Historia de la IA y Fundamentos de la IA</div>
+              <span class="ccard-hours">Por confirmar</span>
+            </div>
+            <p class="ccard-desc">De dónde viene la IA, qué es, qué no es y cómo usarla con cuidado desde el primer día. Solo necesitas una cuenta gratuita de Perplexity.</p>
+            <div class="ccard-lbd">Dos cursos gratis para conocer cómo enseñamos</div>
+            <div class="ccard-precio"><strong>Gratis</strong><span>Formato y fecha por confirmar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Punto de partida · Historia y Fundamentos de la IA', false, false, true)">Quiero que me avisen</button>
+          </div>
+        </div>
+      </div>
+      <div class="level-panel" id="panel-1" data-n="1" role="tabpanel" aria-labelledby="tab-1" tabindex="-1">
+        <div class="esc-head"><img src="assets/eventos/aws-girls-2.webp" alt="Taller práctico de HEI01 con participantes frente a sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 1</p><h3 class="esc-titulo">Prompting</h3><p class="esc-hace">Uso la IA a diario para redactar, resumir y analizar.</p><p class="esc-llevas"><strong>Te llevas:</strong> Prompts que funcionan a la primera para tus tareas de cada día.</p></div></div>
+        <div class="courses-grid">
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num">Nivel 1 · Taller</div>
             <div class="ccard-top">
               <div class="ccard-title">Taller IA Generativa</div>
               <span class="ccard-hours">1,5 h</span>
@@ -921,7 +875,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
           </div>
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 2 de 3</div>
+            <div class="ccard-num">Nivel 1 · Para tu organización</div>
             <div class="ccard-top">
               <div class="ccard-title">Formación Básica</div>
               <span class="ccard-hours">6 h</span>
@@ -947,7 +901,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
           </div>
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 3 de 3</div>
+            <div class="ccard-num">Punto de partida a nivel 2 · Para tu organización</div>
             <div class="ccard-top">
               <div class="ccard-title">IA para Todos</div>
               <span class="ccard-hours">8 h</span>
@@ -975,19 +929,11 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           </div>
         </div>
       </div>
-
-      <!-- PANEL 2: EXPLORADOR -->
-      <div class="level-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
-        <div class="level-header">
-          <div class="level-badge lb2">2</div>
-          <div>
-            <h3 class="lh-title">Explorador · Profundizando con criterio</h3>
-            <p class="lh-sub">Para quienes ya tienen base y quieren usar IA con más criterio.</p>
-          </div>
-        </div>
+      <div class="level-panel" id="panel-2" data-n="2" role="tabpanel" aria-labelledby="tab-2" tabindex="-1">
+        <div class="esc-head"><img src="assets/eventos/taller-practico.webp" alt="Participantes trabajando en grupo durante un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 2</p><h3 class="esc-titulo">Asistentes personalizados</h3><p class="esc-hace">Tengo asistentes que reutilizo yo o mi equipo.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un asistente propio para una tarea que repites, en la herramienta de tu organización: agentes en Copilot, proyectos en Claude, GPTs en ChatGPT o Gems en Gemini.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 1 de 2</div>
+            <div class="ccard-num">Nivel 2 · Taller</div>
             <div class="ccard-top">
               <div class="ccard-title">Intermedia 1</div>
               <span class="ccard-hours">4 h</span>
@@ -1016,103 +962,13 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               </div>
             </div>
           </div>
-          <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 2 de 2</div>
-            <div class="ccard-top">
-              <div class="ccard-title">Intermedia 2</div>
-              <span class="ccard-hours">4 h</span>
-            </div>
-            <p class="ccard-desc">Ética, futuro del trabajo y construcción de una ruta de carrera con IA.</p>
-            <div class="ccard-lbd">Diseño de tu rol como promotor de IA</div>
-            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Intermedia 2 · 4h', false, false, true)">Anotarme en la lista de espera</button>
-            <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
-            <div class="ccard-detail">
-              <div class="module-item">Ética y regulación de la IA</div>
-              <div class="module-item">Sesgos: cómo identificarlos y gestionarlos</div>
-              <div class="module-item">Futuro del trabajo: qué cambia y qué no</div>
-              <div class="module-item">Emociones y miedos frente a la IA</div>
-              <div class="module-item">Cómo construir tu ruta de carrera con IA</div>
-              <div class="module-item">Tu rol como promotor de IA en la organización</div>
-              <div class="outcomes">
-                <div class="outcomes-label">Al terminar podrás...</div>
-                <div class="outcome-item">Liderar conversaciones difíciles sobre IA en tu equipo</div>
-                <div class="outcome-item">Definir tu rol como promotor de adopción interna</div>
-                <div class="outcome-item">Tener criterio ético para evaluar usos de IA</div>
-              </div>
-              <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Intermedia 2 · 4h')">Inscribir este curso</button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-
-      <!-- PANEL 3: PRACTICANTE -->
-      <div class="level-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
-        <div class="level-header">
-          <div class="level-badge lb3">3</div>
-          <div>
-            <h3 class="lh-title">Practicante · Aplicando con impacto</h3>
-            <p class="lh-sub">Para equipos y líderes que quieren resultados concretos, no solo comprensión teórica.</p>
-          </div>
-        </div>
+      <div class="level-panel" id="panel-3" data-n="3" role="tabpanel" aria-labelledby="tab-3" tabindex="-1">
+        <div class="esc-head"><img src="assets/eventos/sesion-ejecutiva.webp" alt="Sesión de HEI01 con profesionales trabajando en sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 3</p><h3 class="esc-titulo">Construcción de sistemas con IA</h3><p class="esc-hace">Armo un sistema que hace mi tarea por mí.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tu tarea resuelta como sistema: proyecto, skill, artefacto y tarea programada.</p></div></div>
         <div class="courses-grid">
-          <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 1 de 5</div>
-            <div class="ccard-top">
-              <div class="ccard-title">Avanzada Operativa</div>
-              <span class="ccard-hours">4 h</span>
-            </div>
-            <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus procesos reales.</p>
-            <div class="ccard-lbd">Diseño de aplicaciones para el área propia</div>
-            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Avanzada Operativa · 4h', false, false, true)">Anotarme en la lista de espera</button>
-            <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
-            <div class="ccard-detail">
-              <div class="module-item">Experimentación con IA en procesos propios</div>
-              <div class="module-item">Diseño de aplicaciones específicas para el área</div>
-              <div class="module-item">Generación de casos de uso aplicables inmediatamente</div>
-              <div class="outcomes">
-                <div class="outcomes-label">Al terminar podrás...</div>
-                <div class="outcome-item">Diseñar un caso de uso de IA para tu área</div>
-                <div class="outcome-item">Aplicar IA en al menos 2 procesos propios</div>
-              </div>
-              <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Avanzada Operativa · 4h')">Inscribir este curso</button>
-              </div>
-            </div>
-          </div>
-          <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 2 de 5</div>
-            <div class="ccard-top">
-              <div class="ccard-title">IA para Líderes</div>
-              <span class="ccard-hours">12 h</span>
-            </div>
-            <p class="ccard-desc">El mayor obstáculo de la adopción es la resistencia cultural. Este programa convierte líderes en agentes de adopción.</p>
-            <div class="ccard-lbd">Actividad práctica en cada uno de los 7 módulos</div>
-            <button type="button" class="ccard-toggle" aria-expanded="false">Ver módulos ↓</button>
-            <div class="ccard-detail">
-              <div class="module-item">M1 · Comprender la IA: fundamentos e integración</div>
-              <div class="module-item">M2 · Mentalidad de experimentación y aprendizaje rápido</div>
-              <div class="module-item">M3 · Victorias rápidas: alto impacto, baja fricción</div>
-              <div class="module-item">M4 · Ética, legal y reglas de uso responsable</div>
-              <div class="module-item">M5 · Movilizar a las personas: marcos para liderar la transición</div>
-              <div class="module-item">M6 · IA y futuro del trabajo: impacto en roles</div>
-              <div class="module-item">M7 · IA generativa y productividad cotidiana</div>
-              <div class="outcomes">
-                <div class="outcomes-label">Al terminar podrás...</div>
-                <div class="outcome-item">Liderar la adopción de IA en tu equipo con método</div>
-                <div class="outcome-item">Identificar y lograr victorias rápidas en menos de 30 días</div>
-                <div class="outcome-item">Gestionar la resistencia cultural con criterio</div>
-              </div>
-              <div class="ccard-cta" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Líderes · 12h')">Inscribir este curso</button>
-              </div>
-            </div>
-          </div>
           <div class="ccard" id="claude-profesionales" onclick="openCard(this)">
-            <div class="ccard-num fila">Curso 3 de 5 <span class="tag tag-rosa">Nuevo</span></div>
+            <div class="ccard-num fila">Nivel 3 · Taller <span class="tag tag-rosa">Nuevo</span> <span class="tag tag-rosa">Nuevo</span></div>
             <div class="ccard-top">
               <div class="ccard-title">Claude para profesionales</div>
               <span class="ccard-hours">4 h</span>
@@ -1188,8 +1044,244 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               </div>
             </div>
           </div>
+          <div class="ccard claude-card" id="claudeCard" onclick="openCard(this)">
+            <div class="ccard-num fila">
+              Nivel 3 · Para gerentes <span class="tag tag-rosa">Nuevo</span>
+            </div>
+            <div class="ccard-top">
+              <div class="ccard-title">Claude para gerentes</div>
+              <span class="ccard-hours">4 h</span>
+            </div>
+            <p class="ccard-desc">Del prompt al sistema: cada gerente convierte una tarea que repite, como su planificación estratégica o el reporte al directorio, en un sistema que trabaja solo.</p>
+            <div class="ccard-lbd">Individual, grupo abierto o grupo cerrado · cada gerente construye con su propia tarea</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para gerentes · 4h', false, false, true)">Anotarme en la lista de espera</button>
+            <button type="button" class="ccard-toggle" aria-expanded="false">Ver programa completo ↓</button>
+            <div class="ccard-detail">
+              <div class="comparison" style="margin-bottom:1.25rem">
+                <div class="comp-col sin">
+                  <div class="comp-title">HOY</div>
+                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Empieza de cero en cada conversación</div>
+                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Pega el mismo contexto de siempre</div>
+                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Explica otra vez el formato que espera el directorio</div>
+                  <div class="comp-item"><span class="comp-icon no"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>Copia el resultado a otro lado, a mano</div>
+                </div>
+                <div class="comp-col con">
+                  <div class="comp-title">CON SU SISTEMA EN CLAUDE</div>
+                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Proyecto: su contexto y archivos, cargados una vez</div>
+                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Skill: su método, reutilizable</div>
+                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Conectores: sus herramientas y datos, enlazados</div>
+                  <div class="comp-item"><span class="comp-icon si"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Tarea programada: una rutina que se ejecuta sola</div>
+                </div>
+              </div>
+              <div class="tabla-wrap">
+                <div class="tabla-comp" role="table" aria-label="Agenda de 4 horas">
+                  <div role="row"><div class="h" role="cell">0:00–0:20</div><div role="cell"><span class="m">ENCUADRE</span> — Cada gerente define la tarea que va a resolver</div></div>
+                  <div role="row"><div class="h" role="cell">0:20–0:55</div><div role="cell"><span class="m">01 · PROYECTOS</span> — Crea su proyecto con contexto y archivos que no se repiten</div></div>
+                  <div role="row"><div class="h" role="cell">0:55–1:40</div><div role="cell"><span class="m">02 · SKILLS</span> — Convierte su método en pasos, reglas y formato, y lo prueba</div></div>
+                  <div role="row"><div class="h" role="cell">1:40–1:55</div><div role="cell"><span class="m">PAUSA</span></div></div>
+                  <div role="row"><div class="h" role="cell">1:55–2:35</div><div role="cell"><span class="m">03 · MCP Y CONECTORES</span> — Conecta Claude a su correo, Drive o planillas</div></div>
+                  <div role="row"><div class="h" role="cell">2:35–3:10</div><div role="cell"><span class="m">04 · ARTEFACTOS</span> — Lleva el resultado a un documento, tablero o página</div></div>
+                  <div role="row"><div class="h" role="cell">3:10–3:40</div><div role="cell"><span class="m">05 · TAREAS PROGRAMADAS</span> — Deja la rutina corriendo en el horario que define</div></div>
+                  <div role="row"><div class="h" role="cell">3:40–4:00</div><div role="cell"><span class="m">CIERRE</span> — Muestra su sistema y elige su siguiente tarea</div></div>
+                </div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Ejercicios con casos de gerentes</div>
+                <div class="outcome-item"><span><strong>Planificación estratégica:</strong> del diagnóstico y los objetivos del año a un plan con iniciativas, responsables e indicadores</span></div>
+                <div class="outcome-item"><span><strong>Reporte mensual para el directorio:</strong> mismos datos, mismo formato, sin rehacerlo cada mes</span></div>
+                <div class="outcome-item"><span><strong>Seguimiento de KPI:</strong> lectura de desvíos y alertas de su área</span></div>
+                <div class="outcome-item"><span><strong>Comités y reuniones:</strong> preparación de la tabla, antecedentes y decisiones pendientes</span></div>
+                <div class="outcome-item"><span><strong>Comparación de propuestas:</strong> proveedores o proyectos evaluados con los mismos criterios</span></div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Cada gerente se lleva su tarea resuelta</div>
+                <div class="outcome-item">Proyecto configurado con el contexto y los archivos de su caso</div>
+                <div class="outcome-item">Skill reutilizable, con pasos, reglas y criterios claros</div>
+                <div class="outcome-item">Conectores activos: Claude enlazado a sus herramientas y datos</div>
+                <div class="outcome-item">Artefacto de salida que puede revisar, usar y compartir</div>
+                <div class="outcome-item">Rutina programada, si el plan y los permisos de su cuenta lo permiten</div>
+                <div class="outcome-item">Guía para replicarlo con su siguiente tarea</div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Qué se necesita</div>
+                <div class="outcome-item">Cuenta de Claude con plan pagado y su computador</div>
+                <div class="outcome-item">Una tarea que repite, que sabe hacer y que tiene datos</div>
+                <div class="outcome-item">Validación previa de TI para conectar correo, Drive o planillas</div>
+                <div class="outcome-item">Una sesión de 4 horas o dos sesiones de 2 horas</div>
+              </div>
+              <div class="ccard-cta" onclick="event.stopPropagation()">
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Claude para gerentes · 4h', true)">Inscribir este curso</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="level-panel" id="panel-4" data-n="4" role="tabpanel" aria-labelledby="tab-4" tabindex="-1">
+        <div class="esc-head"><img src="assets/quienes-somos/sala-de-clases.webp" alt="Sala de clases durante una formación de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 4</p><h3 class="esc-titulo">Automatizaciones</h3><p class="esc-hace">Automatizo flujos con reglas fijas: envíos, documentos y avisos.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un sistema que corre solo en tu Google Workspace, construido con la IA.</p></div></div>
+        <div class="courses-grid">
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 4 de 5</div>
+            <div class="ccard-num fila">Nivel 4 · Taller <span class="tag tag-rosa">Con código</span></div>
+            <div class="ccard-top">
+              <div class="ccard-title">Automatización de certificados con Google Apps Script</div>
+              <span class="ccard-hours">6 a 8 h</span>
+            </div>
+            <p class="ccard-desc">Aprendes a automatizar con un caso concreto: el envío de diplomas. La IA escribe el código; tú lo especificas, lo pruebas y lo dejas funcionando.</p>
+            <div class="ccard-lbd">Cada persona construye su propio sistema de certificados</div>
+            <div class="ccard-precio"><strong>Fecha y precio:</strong> por confirmar<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Automatización de certificados · Apps Script', false, false, true)">Quiero que me avisen</button>
+            <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
+            <div class="ccard-detail">
+              <div class="outcomes">
+                <div class="outcomes-label">Cómo se aprende, paso a paso</div>
+                <div class="outcome-item"><span><strong>Specs:</strong> escribes las especificaciones de funcionalidad, los detalles técnicos y las pruebas</span></div>
+                <div class="outcome-item"><span><strong>Prompt Maestro HEI01:</strong> la IA genera el código a partir de tus specs</span></div>
+                <div class="outcome-item"><span><strong>Apps Script:</strong> copias el código, creas los archivos y lo ejecutas</span></div>
+                <div class="outcome-item"><span><strong>Pruebas:</strong> lo que no funciona vuelve a la IA hasta que corre</span></div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Te llevas funcionando</div>
+                <div class="outcome-item">Un sistema que lee a los aprobados en Google Sheets y crea su certificado en PDF y PNG</div>
+                <div class="outcome-item">Envío por Gmail con las instrucciones para subirlo a LinkedIn</div>
+                <div class="outcome-item">Registro de cada envío y cada error, sin envíos repetidos</div>
+              </div>
+              <div class="outcomes">
+                <div class="outcomes-label">Qué se necesita</div>
+                <div class="outcome-item">Cuenta de Google Workspace y tu computador</div>
+              </div>
+              <div class="ccard-cta" onclick="event.stopPropagation()">
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Automatización de certificados · Apps Script', false, false, true)">Quiero que me avisen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="level-panel" id="panel-5" data-n="5" role="tabpanel" aria-labelledby="tab-5" tabindex="-1">
+        <div class="esc-head"><img src="assets/quienes-somos/mesas-de-trabajo.webp" alt="Mesas de trabajo en un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 5</p><h3 class="esc-titulo">Hiperautomatizaciones</h3><p class="esc-hace">Mis automatizaciones usan IA para redactar o analizar.</p><p class="esc-llevas"><strong>Te llevas:</strong> Agentes de IA que procesan tus correos, redactan minutas y agendan, sin código.</p></div></div>
+        <div class="courses-grid">
+          <article class="taller" id="taller-gws" aria-labelledby="taller-titulo">
+        <div class="taller-main">
+          <span class="pildora"><span class="punto" aria-hidden="true"></span>Taller · sin código</span>
+          <div class="taller-icon" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg></div>
+          <h3 class="taller-titulo" id="taller-titulo">Agentes de IA y automatizaciones con Google Workspace Studio</h3>
+          <p class="taller-ben">Sales con un asistente que procesa tus correos, redacta minutas y agenda en Google Calendar.</p>
+        </div>
+        <div class="taller-ficha">
+          <ul>
+            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>4 h en vivo</span></li>
+            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Práctico, con 2 agentes listos para usar</span></li>
+            <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Grupos de 10 a 15 personas</span></li>
+          </ul>
+          <a class="btn btn-sec" href="google-workspace-ai.html">Ver el taller</a>
+        </div>
+      </article>
+        </div>
+      </div>
+      <div class="level-panel" id="panel-6" data-n="6" role="tabpanel" aria-labelledby="tab-6" tabindex="-1">
+        <div class="esc-head"><img src="assets/eventos/aws-girls-1.webp" alt="Heileen Goodson facilitando una formación" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 6</p><h3 class="esc-titulo">Agentes autónomos</h3><p class="esc-hace">Tengo agentes que ejecutan tareas con criterios y supervisión.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tus propios agentes coordinados en un plugin de Claude, sin código.</p></div></div>
+        <div class="courses-grid">
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num fila">Nivel 6 · Taller <span class="tag tag-rosa">Sin código</span></div>
+            <div class="ccard-top">
+              <div class="ccard-title">Plugins en Claude</div>
+              <span class="ccard-hours">Por confirmar</span>
+            </div>
+            <p class="ccard-desc">Armas un plugin con tus propios agentes y un orquestador que los coordina, sin escribir código.</p>
+            <div class="ccard-lbd">En preparación</div>
+            <div class="ccard-precio"><strong>Fecha y precio:</strong> por confirmar</div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Plugins en Claude · agentes', false, false, true)">Quiero que me avisen</button>
+          </div>
+          <div class="ccard">
+            <div class="ccard-num">Nivel 6 · Para gerentes</div>
+            <div class="ccard-top"><div class="ccard-title">Claude Cowork para gerentes</div><span class="ccard-hours">Próximamente</span></div>
+            <p class="ccard-desc">El paso siguiente a Claude para gerentes: delegar tareas completas a Claude Cowork en tu computador. Individual, grupo abierto o grupo cerrado.</p>
+            <div class="ccard-lbd lbd-soon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En desarrollo</div>
+          </div>
+        </div>
+      </div>
+      <div class="level-panel" id="panel-7" data-n="7" role="tabpanel" aria-labelledby="tab-7" tabindex="-1">
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 7</p><h3 class="esc-titulo">Multiagentes</h3><p class="esc-hace">Tengo agentes especializados que trabajan coordinados.</p></div></div>
+        <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
+      </div>
+      <div class="level-panel" id="panel-8" data-n="8" role="tabpanel" aria-labelledby="tab-8" tabindex="-1">
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 8</p><h3 class="esc-titulo">Software con IA</h3><p class="esc-hace">Construyo integraciones, APIs y arquitectura formal.</p></div></div>
+        <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
+      </div>
+      <div class="level-panel" id="panel-9" data-n="9" role="tabpanel" aria-labelledby="tab-9" tabindex="-1">
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 9</p><h3 class="esc-titulo">Sistemas integrados</h3><p class="esc-hace">Tengo un ecosistema conectado, siempre con TI y el comité de IA.</p></div></div>
+        <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
+      </div>
+
+      <div class="tarea-nivel">
+        <h3 class="esc-pregunta">Una tarea que sube de nivel</h3>
+        <p class="esc-guia sin-mano">Traes una tarea real a tu primer curso y la misma tarea crece contigo. Por ejemplo, el reporte semanal de tu área.</p>
+        <ol class="tarea-pasos">
+          <li><span>Nivel 1 · Prompting</span><strong>Un buen prompt</strong>Le pides el reporte a la IA y revisas lo que te entrega.</li>
+          <li><span>Nivel 2 · Asistentes</span><strong>Un asistente</strong>Ya conoce tu formato y tus criterios.</li>
+          <li><span>Nivel 3 · Sistemas con IA</span><strong>Un sistema</strong>Lee tus planillas y te deja el reporte listo cada lunes.</li>
+          <li><span>Nivel 6 · Agentes autónomos</span><strong>Un agente</strong>Un orquestador con sus agentes junta, redacta y revisa. Tú apruebas.</li>
+        </ol>
+      </div>
+
+      <div class="por-rol">
+        <h3 class="esc-pregunta">Programas por rol</h3>
+        <p class="esc-guia sin-mano">Se suman a cualquier nivel, en formación abierta o para tu equipo.</p>
+        <div class="courses-grid">
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num">Programa por rol</div>
+            <div class="ccard-top">
+              <div class="ccard-title">Avanzada Operativa</div>
+              <span class="ccard-hours">4 h</span>
+            </div>
+            <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus procesos reales.</p>
+            <div class="ccard-lbd">Diseño de aplicaciones para el área propia</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Avanzada Operativa · 4h', false, false, true)">Anotarme en la lista de espera</button>
+            <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
+            <div class="ccard-detail">
+              <div class="module-item">Experimentación con IA en procesos propios</div>
+              <div class="module-item">Diseño de aplicaciones específicas para el área</div>
+              <div class="module-item">Generación de casos de uso aplicables inmediatamente</div>
+              <div class="outcomes">
+                <div class="outcomes-label">Al terminar podrás...</div>
+                <div class="outcome-item">Diseñar un caso de uso de IA para tu área</div>
+                <div class="outcome-item">Aplicar IA en al menos 2 procesos propios</div>
+              </div>
+              <div class="ccard-cta" onclick="event.stopPropagation()">
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Avanzada Operativa · 4h')">Inscribir este curso</button>
+              </div>
+            </div>
+          </div>
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num">Programa por rol</div>
+            <div class="ccard-top">
+              <div class="ccard-title">IA para Líderes</div>
+              <span class="ccard-hours">12 h</span>
+            </div>
+            <p class="ccard-desc">El mayor obstáculo de la adopción es la resistencia cultural. Este programa convierte líderes en agentes de adopción.</p>
+            <div class="ccard-lbd">Actividad práctica en cada uno de los 7 módulos</div>
+            <button type="button" class="ccard-toggle" aria-expanded="false">Ver módulos ↓</button>
+            <div class="ccard-detail">
+              <div class="module-item">M1 · Comprender la IA: fundamentos e integración</div>
+              <div class="module-item">M2 · Mentalidad de experimentación y aprendizaje rápido</div>
+              <div class="module-item">M3 · Victorias rápidas: alto impacto, baja fricción</div>
+              <div class="module-item">M4 · Ética, legal y reglas de uso responsable</div>
+              <div class="module-item">M5 · Movilizar a las personas: marcos para liderar la transición</div>
+              <div class="module-item">M6 · IA y futuro del trabajo: impacto en roles</div>
+              <div class="module-item">M7 · IA generativa y productividad cotidiana</div>
+              <div class="outcomes">
+                <div class="outcomes-label">Al terminar podrás...</div>
+                <div class="outcome-item">Liderar la adopción de IA en tu equipo con método</div>
+                <div class="outcome-item">Identificar y lograr victorias rápidas en menos de 30 días</div>
+                <div class="outcome-item">Gestionar la resistencia cultural con criterio</div>
+              </div>
+              <div class="ccard-cta" onclick="event.stopPropagation()">
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Líderes · 12h')">Inscribir este curso</button>
+              </div>
+            </div>
+          </div>
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num">Programa por rol</div>
             <div class="ccard-top">
               <div class="ccard-title">IA para Ventas</div>
               <span class="ccard-hours">8 h</span>
@@ -1216,7 +1308,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
           </div>
           <div class="ccard" onclick="openCard(this)">
-            <div class="ccard-num">Curso 5 de 5</div>
+            <div class="ccard-num">Programa por rol</div>
             <div class="ccard-top">
               <div class="ccard-title">Laboratorio de Innovación</div>
               <span class="ccard-hours">8 h</span>
@@ -1241,30 +1333,34 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- PANEL 4: ESPECIALISTA -->
-      <div class="level-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
-        <div class="level-header soon">
-          <div class="level-badge lb5">4</div>
-          <div>
-            <h3 class="lh-title">Especialista · Próximamente</h3>
-            <p class="lh-sub">Programas de especialización profunda en herramientas y automatización.</p>
-          </div>
-        </div>
-        <div class="courses-grid soon">
-          <div class="ccard">
-            <div class="ccard-num">Curso 1 de 2</div>
-            <div class="ccard-top"><div class="ccard-title">Claude Cowork para gerentes</div><span class="ccard-hours">Próximamente</span></div>
-            <p class="ccard-desc">El paso siguiente a Claude para gerentes: delegar tareas completas a Claude Cowork en tu computador.</p>
-            <div class="ccard-lbd lbd-soon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En desarrollo</div>
-          </div>
-          <div class="ccard">
-            <div class="ccard-num">Curso 2 de 2</div>
-            <div class="ccard-top"><div class="ccard-title">Automatización IA · Google Apps Script</div><span class="ccard-hours">Próximamente</span></div>
-            <p class="ccard-desc">Automatización de flujos con IA y Google Workspace. Con código mínimo, guiado paso a paso.</p>
-            <div class="ccard-lbd lbd-soon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En desarrollo</div>
+          <div class="ccard" onclick="openCard(this)">
+            <div class="ccard-num">Programa por rol</div>
+            <div class="ccard-top">
+              <div class="ccard-title">Intermedia 2</div>
+              <span class="ccard-hours">4 h</span>
+            </div>
+            <p class="ccard-desc">Ética, futuro del trabajo y construcción de una ruta de carrera con IA.</p>
+            <div class="ccard-lbd">Diseño de tu rol como promotor de IA</div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Intermedia 2 · 4h', false, false, true)">Anotarme en la lista de espera</button>
+            <button type="button" class="ccard-toggle" aria-expanded="false">Ver detalles ↓</button>
+            <div class="ccard-detail">
+              <div class="module-item">Ética y regulación de la IA</div>
+              <div class="module-item">Sesgos: cómo identificarlos y gestionarlos</div>
+              <div class="module-item">Futuro del trabajo: qué cambia y qué no</div>
+              <div class="module-item">Emociones y miedos frente a la IA</div>
+              <div class="module-item">Cómo construir tu ruta de carrera con IA</div>
+              <div class="module-item">Tu rol como promotor de IA en la organización</div>
+              <div class="outcomes">
+                <div class="outcomes-label">Al terminar podrás...</div>
+                <div class="outcome-item">Liderar conversaciones difíciles sobre IA en tu equipo</div>
+                <div class="outcome-item">Definir tu rol como promotor de adopción interna</div>
+                <div class="outcome-item">Tener criterio ético para evaluar usos de IA</div>
+              </div>
+              <div class="ccard-cta" onclick="event.stopPropagation()">
+                <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Intermedia 2 · 4h')">Inscribir este curso</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1523,16 +1619,50 @@ function pathKey(e, el) {
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
 }
 
-/* ===== LEVEL TABS ===== */
+/* ===== ESCALERA DE NIVELES ===== */
 function setLevel(n) {
-  document.querySelectorAll('.level-tab').forEach((t, i) => {
-    t.classList.toggle('active', i + 1 === n);
-    t.setAttribute('aria-selected', i + 1 === n);
+  n = Number(n);
+  document.querySelectorAll('.esc-paso').forEach(t => {
+    const on = Number(t.dataset.n) === n;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
   });
-  document.querySelectorAll('.level-panel').forEach((p, i) => p.classList.toggle('active', i + 1 === n));
-  // Close all cards when switching levels
+  document.querySelectorAll('.level-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.n) === n));
   document.querySelectorAll('.ccard.open').forEach(c => closeCard(c));
   document.getElementById('global-reg-form').style.display = 'none';
+  const g = document.querySelector('.esc-guia .mano'); if (g) g.classList.add('usada');
+}
+function initEscalera() {
+  const esc = document.querySelector('.escalera');
+  if (!esc) return;
+  const pasos = Array.from(esc.querySelectorAll('.esc-paso'));
+  pasos.forEach((t, i) => { t.tabIndex = i === 0 ? 0 : -1; });
+  esc.addEventListener('keydown', e => {
+    const i = pasos.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = Math.min(pasos.length - 1, i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = Math.max(0, i - 1);
+    if (e.key === 'Home') j = 0;
+    if (e.key === 'End') j = pasos.length - 1;
+    if (j === null) return;
+    e.preventDefault(); pasos[j].focus(); setLevel(pasos[j].dataset.n);
+  });
+  /* La escalera sube peldaño a peldaño al entrar en pantalla (Web Animations: corre siempre, es suave). */
+  const subir = () => {
+    if (!pasos[0].animate) return;
+    pasos.forEach((t, i) => t.animate(
+      [{opacity: 0, transform: 'translateY(28px)'}, {opacity: 1, transform: 'none'}],
+      {duration: 560, delay: 70 * i, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards'}));
+    const mano = document.querySelector('.esc-guia .mano');
+    if (mano && mano.animate) mano.animate(
+      [{transform: 'translateY(0)'}, {transform: 'translateY(-5px) rotate(-8deg)'}, {transform: 'translateY(0)'}],
+      {duration: 900, delay: 70 * pasos.length, iterations: 3, easing: 'ease-in-out'});
+  };
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); subir(); } }, {threshold: .25});
+  io.observe(esc);
 }
 
 /* ===== ENLACE DIRECTO A UN CURSO (formaciones.html#id-del-curso) ===== */
@@ -1814,21 +1944,21 @@ const FINDER_QUESTIONS = [
   ]}
 ];
 const FINDER_LEVELS = {
-  1: ['Inicial', 'Tu equipo parte de cero. Un primer contacto práctico le quita el miedo y le enseña a pedir bien.'],
-  2: ['Explorador', 'Tu equipo ya probó la IA. Falta criterio para elegir herramientas, formatos y asistentes propios.'],
-  3: ['Practicante', 'Tu equipo ya la usa. Toca llevarla a los procesos reales de cada área.'],
+  0: ['Punto de partida', 'Tu equipo parte de cero. Empieza por la historia y los fundamentos de la IA, y sigue con un primer taller práctico de prompting.'],
+  2: ['Asistentes personalizados', 'Tu equipo ya probó la IA. Toca crear asistentes propios para las tareas que se repiten.'],
+  3: ['Construcción de sistemas con IA', 'Tu equipo ya la usa cada semana. Toca convertir sus tareas en sistemas que trabajan solos.'],
   E: ['IA para Ejecutivos', 'Quien decide necesita rumbo, retorno y reglas claras antes de seguir sumando herramientas. Parte con la formación ejecutiva.'],
-  4: ['Especialista', 'Tu equipo está listo para automatizar. Este nivel está en desarrollo; mientras tanto, parte con el taller de Google Workspace Studio.']
+  5: ['Hiperautomatizaciones', 'Tu equipo está listo para automatizar con agentes de IA, sin código, con Google Workspace Studio.']
 };
 /* P1 manda */
 function finderLevel(a) {
   const [p1, p2, p3] = a;
-  if (p1 === 'A') return 1;
+  if (p1 === 'A') return 0;
   if (p1 === 'B') return 2;
-  if (p1 === 'C') return p3 === 'D' ? 4 : (p3 === 'C' || p2 === 'C') ? 'E' : 3;
+  if (p1 === 'C') return p3 === 'D' ? 5 : (p3 === 'C' || p2 === 'C') ? 'E' : 3;
   if (p3 === 'C') return 'E';
   if (p2 === 'C' && (p3 === 'B' || p3 === 'D')) return 'E';
-  return 4;
+  return 5;
 }
 const finder = { step: 0, answers: [null, null, null], result: null, pointer: false, timer: null };
 
@@ -1862,9 +1992,9 @@ function finderNext() {
 }
 function finderRenderResult(app) {
   const n = finder.result, data = FINDER_LEVELS[n];
-  const lbl = n === 4 ? 'Ver el taller' : n === 'E' ? 'Ver IA para Ejecutivos' : 'Ver cursos de este nivel';
-  const cls = n === 'E' ? 'lb4' : n === 4 ? 'lb5' : 'lb' + n;
-  const titulo = n === 'E' ? 'Línea ejecutiva · ' + data[0] : 'Nivel ' + n + ' · ' + data[0];
+  const lbl = n === 'E' ? 'Ver IA para Ejecutivos' : 'Ver este nivel en la escalera';
+  const cls = n === 'E' ? 'lb4' : 'lb' + Math.min(Math.max(n, 1), 5);
+  const titulo = n === 'E' ? 'Primero, alinear a los ejecutivos · ' + data[0] : (n === 0 ? data[0] : 'Nivel ' + n + ' · ' + data[0]);
   app.innerHTML = `
     <div class="finder-result" role="status" aria-live="polite">
       <div class="level-badge finder-badge ${cls}" aria-hidden="true">${n}</div>
@@ -1881,16 +2011,12 @@ function finderRenderResult(app) {
 function finderGo() {
   const n = finder.result;
   if (document.getElementById('path-paquetes').style.display === 'none') setPath('paquetes');
-  if (n === 4) {
-    document.getElementById('taller-gws').scrollIntoView({behavior: SCROLL_BEHAVIOR, block: 'center'});
-    return;
-  }
   if (n === 'E') {
     document.getElementById('ia-para-ejecutivos').scrollIntoView({behavior: SCROLL_BEHAVIOR, block: 'start'});
     return;
   }
-  setLevel(n); // misma función que usan las pestañas
-  document.querySelector('.level-tabs').scrollIntoView({behavior: SCROLL_BEHAVIOR, block: 'start'});
+  setLevel(n); // misma función que usa la escalera
+  document.querySelector('.escalera').scrollIntoView({behavior: SCROLL_BEHAVIOR, block: 'start'});
 }
 function initFinder() {
   const app = document.getElementById('finder-app');
@@ -1934,6 +2060,7 @@ window.addEventListener('DOMContentLoaded', () => {
   loadPersonData();
   buildBuilder();
   initFinder();
+  initEscalera();
   initReveal();
   // Restore path if saved
   const savedPath = localStorage.getItem('hei01_form_path');
