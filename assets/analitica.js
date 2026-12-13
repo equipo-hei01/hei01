@@ -123,7 +123,7 @@
       var r = caja.querySelector('[role="status"]');
       if (!r) return;
       var t = (r.innerText || '').trim();
-      var nivel = (t.match(/(Nivel\s*\d|Línea ejecutiva)[^\n]*/) || [''])[0];
+      var nivel = (t.match(/(Nivel\s*\d|Punto de partida|Primero, alinear a los ejecutivos|Línea ejecutiva)[^\n]*/) || [''])[0];
       if (nivel && nivel !== ultimo) {
         ultimo = nivel;
         window.dataLayer.push({ event: 'buscador_nivel', nivel_recomendado: nivel, pagina: location.pathname });
