@@ -36,7 +36,7 @@
 .esc-pregunta{font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.4rem}
 .esc-guia{display:flex;align-items:center;gap:12px;color:var(--suave);max-width:720px}
 .esc-guia .mano{color:var(--rosa);flex-shrink:0;transform-origin:50% 90%}
-.esc-guia.sin-mano{display:block;margin-bottom:1.25rem}
+.esc-guia.sin-mano{display:block;margin-bottom:1.25rem;max-width:none}
 .escalera{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;margin:1.25rem 0 1rem}
 .esc-paso{--h:calc(132px + var(--i)*20px);height:var(--h);display:flex;flex-direction:column;justify-content:space-between;text-align:left;gap:6px;padding:12px 10px;border:1px solid var(--linea);border-radius:14px;background:#fff;font-family:inherit;color:var(--tinta);cursor:pointer;transition:border-color var(--dur-base),box-shadow var(--dur-base),transform var(--dur-base) var(--ease-out),background var(--dur-base);min-width:0}
 .esc-paso:hover{border-color:var(--rosa);transform:translateY(-3px);box-shadow:var(--sombra)}
@@ -968,7 +968,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         <div class="esc-head"><img src="assets/eventos/sesion-ejecutiva.webp" alt="Sesión de HEI01 con profesionales trabajando en sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 3</p><h3 class="esc-titulo">Construcción de sistemas con IA</h3><p class="esc-hace">Armo un sistema que hace mi tarea por mí.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tu tarea resuelta como sistema: proyecto, skill, artefacto y tarea programada.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" id="claude-profesionales" onclick="openCard(this)">
-            <div class="ccard-num fila">Nivel 3 · Taller <span class="tag tag-rosa">Nuevo</span> <span class="tag tag-rosa">Nuevo</span></div>
+            <div class="ccard-num fila">Nivel 3 · Taller <span class="tag tag-rosa">Nuevo</span></div>
             <div class="ccard-top">
               <div class="ccard-title">Claude para profesionales</div>
               <span class="ccard-hours">4 h</span>
@@ -1190,12 +1190,6 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <div class="ccard-lbd">En preparación</div>
             <div class="ccard-precio"><strong>Lista de espera abierta</strong><span>Te avisamos primero la fecha y el precio</span></div>
             <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Plugins en Claude · agentes', false, false, true)">Quiero que me avisen</button>
-          </div>
-          <div class="ccard">
-            <div class="ccard-num">Nivel 6 · Para gerentes</div>
-            <div class="ccard-top"><div class="ccard-title">Claude Cowork para gerentes</div><span class="ccard-hours">Próximamente</span></div>
-            <p class="ccard-desc">El paso siguiente a Claude para gerentes: delegar tareas completas a Claude Cowork en tu computador. Individual, grupo abierto o grupo cerrado.</p>
-            <div class="ccard-lbd lbd-soon"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> En desarrollo</div>
           </div>
         </div>
       </div>
