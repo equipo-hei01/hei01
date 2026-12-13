@@ -75,6 +75,11 @@
   // Lista de espera propia de una página, sin fecha: <section data-componente="testimonios" data-espera="ia-ejecutivos">.
   // Muestra el botón que abre el formulario. origen y curso son los mismos que envía formaciones.html.
   var ESPERAS = {
+    'intermedia-1': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Intermedia 1', origen: 'Lista de espera · formación abierta', curso: 'Intermedia 1 · 4h' },
+    'intermedia-2': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Intermedia 2', origen: 'Lista de espera · formación abierta', curso: 'Intermedia 2 · 4h' },
+    'avanzada-operativa': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Avanzada Operativa', origen: 'Lista de espera · formación abierta', curso: 'Avanzada Operativa · 4h' },
+    'claude-gerentes': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Claude para gerentes', origen: 'Lista de espera · formación abierta', curso: 'Claude para gerentes · 4h' },
+    'apps-script': { boton: 'Quiero que me avisen', titulo: 'Te avisamos primero la fecha y el precio de Automatización de certificados', origen: 'Lista de espera · formación abierta', curso: 'Automatización de certificados · Apps Script' },
     'ia-ejecutivos': {
       boton: 'Anotarme en la lista de espera',
       titulo: 'Te avisamos cuando abramos la próxima fecha de IA para Ejecutivos',
@@ -221,15 +226,18 @@
   function montar() {
     var nodos = document.querySelectorAll('[data-componente="testimonios"]');
     [].forEach.call(nodos, function (n, i) {
-      var g = GRUPOS[n.getAttribute('data-grupo') || 'ejecutivos'];
-      if (!g || !g.testimonios.length) { n.hidden = true; return; }
+      // data-grupo="sin": solo la lista de espera, para cursos que aún no tienen testimonios propios.
+      var nombre = n.getAttribute('data-grupo') || 'ejecutivos';
+      var e0 = ESPERAS[n.getAttribute('data-espera') || ''];
+      var g = nombre === 'sin' && e0 ? { etiqueta: 'Lista de espera', titulo: e0.titulo, testimonios: [] } : GRUPOS[nombre];
+      if (!g || (!g.testimonios.length && nombre !== 'sin')) { n.hidden = true; return; }
       var id = 'tst-titulo-' + i;
       n.classList.add('tst');
       n.setAttribute('aria-labelledby', id);
       n.innerHTML = '<div class="tst-in">' +
         '<p class="tst-etiqueta">' + esc(g.etiqueta) + '</p>' +
         '<h2 class="tst-titulo" id="' + id + '">' + esc(g.titulo) + '</h2>' +
-        '<ul class="tst-lista tst-de-' + g.testimonios.length + '">' + g.testimonios.map(tarjeta).join('') + '</ul>' +
+        (g.testimonios.length ? '<ul class="tst-lista tst-de-' + g.testimonios.length + '">' + g.testimonios.map(tarjeta).join('') + '</ul>' : '') +
         boton(ctaDe(n, g), i) +
       '</div>';
       activarEspera(n);
