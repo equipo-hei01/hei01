@@ -27,7 +27,7 @@ Idioma: español (es-CL). Atención en Chile y Latinoamérica; conferencias y fo
 - [Laboratorio de Innovación](https://hei01.com/laboratorio-innovacion-ia.html): programa por rol, 8 horas. Laboratorio de Innovación de 8 horas: tu equipo despierta su creatividad con IA y pasa de la idea al prototipo en un día, con casos de tu negocio. Grupos de 10 a 15 personas; in company, a cotizar.
 - [Intermedia 2](https://hei01.com/intermedia-2-ia.html): programa por rol, 4 horas. Intermedia 2: taller de 4 horas sobre ética de la IA, sesgos, futuro del trabajo y tu ruta como promotor de la IA en tu organización. $350.000 CLP. Grupos de 10 a 15 personas; $350.000 CLP por persona en formación abierta, con lista de espera; in company a cotizar.
 - [Conferencias y stand-up corporativo](https://hei01.com/conferencias.html): Heileen Goodson, con storytelling, neurociencia aplicada y humor. 17 años de trayectoria en transformación digital, 10 como conferencista y 11 países de Iberoamérica.
-- [Taller de agentes de IA con Google Workspace Studio](https://hei01.com/google-workspace-ai.html): 4 horas, en línea y en vivo.
+- [Agentes de IA con Google Workspace Studio](https://hei01.com/google-workspace-ai.html): nivel 5 de la ruta (hiperautomatizaciones), taller en línea y en vivo de 4 horas, sin código. Cada persona crea dos agentes: uno que clasifica correos en Gmail y deja borradores, y otro que convierte reuniones de Google Meet en minutas y compromisos en Google Calendar. Requiere una licencia de Google Workspace que incluya Workspace Studio. Grupos de 10 a 15 personas; $350.000 CLP por persona en formación abierta, con lista de espera; in company a cotizar.
 
 ## Recursos gratuitos
 

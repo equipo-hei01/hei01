@@ -80,6 +80,7 @@
     'avanzada-operativa': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Avanzada Operativa', origen: 'Lista de espera · formación abierta', curso: 'Avanzada Operativa · 4h' },
     'claude-gerentes': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Claude para gerentes', origen: 'Lista de espera · formación abierta', curso: 'Claude para gerentes · 4h' },
     'apps-script': { boton: 'Quiero que me avisen', titulo: 'Te avisamos primero la fecha y el precio de Automatización de certificados', origen: 'Lista de espera · formación abierta', curso: 'Automatización de certificados · Apps Script' },
+    'workspace-studio': { boton: 'Anotarme en la lista de espera', titulo: 'Te avisamos cuando abramos la próxima fecha de Agentes de IA con Google Workspace Studio', origen: 'Lista de espera · formación abierta', curso: 'Agentes de IA con Google Workspace Studio · 4h' },
     'ia-ejecutivos': {
       boton: 'Anotarme en la lista de espera',
       titulo: 'Te avisamos cuando abramos la próxima fecha de IA para Ejecutivos',

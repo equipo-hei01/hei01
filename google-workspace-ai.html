@@ -1,193 +1,113 @@
 <!DOCTYPE html>
-<html lang="es-CL" class="scroll-smooth">
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="assets/analitica.js?v=3" async></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Taller de agentes de IA con Google Workspace Studio | HEI01</title>
-    <meta name="description" content="Taller práctico de HEI01 para crear agentes de IA y automatizaciones con Google Workspace Studio. Revisa el programa y reserva tu cupo en el taller.">
-    <link rel="canonical" href="https://hei01.com/google-workspace-ai.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="HEI01">
-    <meta property="og:url" content="https://hei01.com/google-workspace-ai.html">
-    <meta property="og:title" content="Taller de agentes de IA con Google Workspace Studio | HEI01">
-    <meta property="og:description" content="Taller práctico de HEI01 para crear agentes de IA y automatizaciones con Google Workspace Studio. Revisa el programa y reserva tu cupo en el taller.">
-    <meta property="og:locale" content="es_CL">
-    <meta property="og:image" content="https://hei01.com/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Taller de agentes de IA con Google Workspace Studio | HEI01">
-    <meta name="twitter:description" content="Taller práctico de HEI01 para crear agentes de IA y automatizaciones con Google Workspace Studio. Revisa el programa y reserva tu cupo en el taller.">
-    <meta name="twitter:image" content="https://hei01.com/og-image.png">
-    <link rel="preload" as="image" href="recursos/fondo.webp">
-    <link rel="stylesheet" href="assets/fondo-portada.css?v=2">
-    <link rel="stylesheet" href="assets/pie.css?v=5">
-    <script src="assets/fondo-portada.js?v=3" defer></script>
-    <link rel="icon" href="assets/marca/hei01-icono.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS vía CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            blue: '#0D0D12',      /* Negro HEI01 */
-                            blueDark: '#16161D',  /* Negro suave */
-                            blueLight: '#F4F4F6', /* Gris claro */
-                            purple: '#FF6F61',    /* Coral HEI01 */
-                            purpleLight: '#FFF0EE'/* Coral muy claro */
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-    <!-- Vue 3 vía CDN -->
-    <script src="https://unpkg.com/vue@3.5.47/dist/vue.global.js"></script>
-    <style>
-        [v-cloak] { display: none; }
-
-        /* === TOKENS (alineados con Formaciones) === */
-        :root {
-            --tinta: #0D0D12; --suave: #5C5C66; --lila: #F4F4F6; --linea: #D9D9DE; --rosa: #FF6F61;
-            --vidrio: linear-gradient(rgba(255,255,255,.92), rgba(255,255,255,.5));
-            --sombra: 0 .8px .8px -1px rgba(0,0,0,.04), 0 2.4px 2.4px -2px rgba(0,0,0,.04), 0 6.4px 6.4px -3px rgba(0,0,0,.03), 0 20px 40px -6px rgba(13,13,18,.07);
-            --sombra-alta: 0 1px 1px -.5px rgba(13,13,18,.17), 0 3.6px 3.6px -1.2px rgba(13,13,18,.16), 0 18px 36px -6px rgba(13,13,18,.22);
-            --anillo: 0 0 0 4px rgba(255,111,97,.18);
-            --ease-out: cubic-bezier(.22,1,.36,1);
-        }
-        body { background: #fff; color: var(--tinta); letter-spacing: -.01em; position: relative; }
-        :focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
-
-        /* === FONDO DE ONDAS === */
-
-        /* === TIPOGRAFIA === */
-        .headline { font-weight: 400; letter-spacing: -.03em; line-height: 1.15; color: var(--tinta); }
-        .hero-title { font-size: clamp(2.2rem, 6vw, 4.4rem); letter-spacing: -.04em; line-height: 1.06; margin: 22px auto 20px; }
-        .hero-title .accent { color: var(--rosa); }
-        .t-sec { font-weight: 400; letter-spacing: -.03em; line-height: 1.15; color: var(--tinta); font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
-        .t-card { font-weight: 600; letter-spacing: -.02em; color: var(--tinta); }
-
-        /* === BOTONES === */
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 16px; font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; border: 0; border-radius: 100px; transition: transform .25s var(--ease-out), box-shadow .25s, background .2s, color .2s; }
-        .btn:active { transform: scale(.98); }
-        .btn-pri { background: var(--tinta); color: #fff; padding: 14px 28px; box-shadow: var(--sombra-alta); }
-        .btn-pri:hover { background: var(--rosa); color: var(--tinta); transform: translateY(-2px); box-shadow: var(--anillo), var(--sombra-alta); }
-        .btn-sec { background: var(--vidrio); color: var(--tinta); padding: 13px 24px; box-shadow: var(--sombra); }
-        .btn-sec:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--tinta), var(--sombra); }
-        .btn-block { width: 100%; }
-
-        /* === PILDORA Y PUNTO === */
-        .pildora { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; background: var(--vidrio); border-radius: 100px; padding: 6px 16px; box-shadow: var(--sombra); font-size: 13px; font-weight: 500; color: var(--suave); letter-spacing: .02em; text-transform: uppercase; text-align: left; line-height: 1.35; }
-        .punto { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--rosa); flex-shrink: 0; }
-        .punto::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--rosa); opacity: 0; }
-        @media (prefers-reduced-motion: no-preference) { .punto::after { opacity: 1; animation: pulso 2s var(--ease-out) infinite; } }
-        @keyframes pulso { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
-
-        /* === NAV EN PILDORA === */
-        .nav-pill { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; width: min(1060px, calc(100% - 24px)); border-radius: 100px; background: var(--vidrio); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: var(--sombra); }
-        .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 12px 12px 30px; }
-        .nav-logo { display: flex; flex-shrink: 0; text-decoration: none; }
-        .nav-logo img { display: block; height: 34px; width: auto; }
-        .nav-links { display: none; gap: 4px; align-items: center; }
-        .nav-link { font-size: 15px; font-weight: 500; color: var(--suave); text-decoration: none; padding: 9px 16px; border-radius: 100px; transition: color .2s, background .2s; white-space: nowrap; }
-        .nav-link:hover { color: var(--tinta); background: var(--lila); }
-        .nav-end { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .nav-cta { padding: 12px 24px; min-height: 44px; font-size: 15px; white-space: nowrap; }
-        .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 100px; background: transparent; color: var(--tinta); cursor: pointer; }
-        .menu-btn:hover { background: var(--lila); }
-        .nav-drop { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 24px; background: linear-gradient(rgba(255,255,255,.97), rgba(255,255,255,.92)); box-shadow: var(--sombra-alta); }
-        .nav-drop a { display: block; padding: 12px 16px; border-radius: 16px; font-size: 15px; font-weight: 500; color: var(--tinta); text-decoration: none; }
-        .nav-drop a:hover { background: var(--lila); }
-        .nav-drop a.nav-drop-cta { background: var(--tinta); color: #fff; text-align: center; border-radius: 100px; margin-top: 4px; }
-        .nav-drop a.nav-drop-cta:hover { background: var(--rosa); color: var(--tinta); }
-        @media (min-width: 1081px) {
-            .nav-links { display: flex; }
-            .menu-btn, .nav-drop { display: none !important; }
-        }
-        @media (max-width: 1080px) { .nav-cta { display: none; } }
-        @media (max-width: 1080px) and (min-width: 400px) { .nav-cta { display: inline-flex; padding: 10px 16px; font-size: 14px; } }
-        @media (max-width: 768px) { .nav-bar { padding: 8px 8px 8px 16px; } }
-
-        /* === HERO === */
-        .hero-g { position: relative; text-align: center; padding: 160px 24px 64px; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-sub { font-size: 1.05rem; color: var(--suave); max-width: 640px; margin: 0 auto 1.75rem; line-height: 1.6; }
-        .hero-stats { display: flex; gap: 2.5rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
-        .stat-n { font-size: 2rem; font-weight: 500; color: var(--tinta); display: block; letter-spacing: -.03em; line-height: 1.2; }
-        .stat-l { font-size: 14px; color: var(--suave); }
-        .hero-btns { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
-        @media (max-width: 768px) {
-            .hero-g { padding: 120px 16px 40px; }
-            .hero-stats { gap: 1.5rem; }
-            .hero-btns { flex-direction: column; align-items: stretch; }
-            .hero-btns .btn { width: 100%; }
-        }
-        @media (max-width: 480px) { .pildora { text-transform: none; font-size: 12.5px; border-radius: 20px; } }
-
-        /* === TARJETAS === */
-        .card-f { background: #fff; border: 1px solid rgba(13,13,18,.07); box-shadow: var(--sombra); transition: transform .3s var(--ease-out), box-shadow .3s; }
-        .card-f-hover:hover { transform: translateY(-2px); }
-        .card-f-big { background: #fff; border: 1px solid rgba(255,111,97,.45); box-shadow: var(--sombra-alta); }
-        .label-sec { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); margin-bottom: .75rem; }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto !important; }
-            .btn, .card-f { transition: none; }
-            .btn:hover, .card-f-hover:hover { transform: none; }
-        }
-        html { -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }
-        html, body { overflow-x: hidden; max-width: 100%; }
-        img, svg, video { max-width: 100%; height: auto; }
-        section[id] { scroll-margin-top: 104px; }
-
-        .demo-caret {
-            display: inline-block;
-            width: 2px;
-            height: 1em;
-            margin-left: 1px;
-            background: #0D0D12;
-            animation: demo-blink 1s step-end infinite;
-            vertical-align: -2px;
-        }
-        @keyframes demo-blink { 50% { opacity: 0; } }
-        @keyframes demo-in {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .demo-enter { animation: demo-in 0.4s ease forwards; }
-        @keyframes demo-pulse-ring {
-            0% { box-shadow: 0 0 0 0 rgba(255, 111, 97, 0.35); }
-            100% { box-shadow: 0 0 0 10px rgba(255, 111, 97, 0); }
-        }
-        .demo-live { animation: demo-pulse-ring 1.5s ease-out infinite; }
-        @keyframes demo-scan {
-            0% { transform: translateY(-120%); }
-            100% { transform: translateY(220%); }
-        }
-        .demo-scan::after {
-            content: '';
-            position: absolute;
-            left: 0; right: 0;
-            height: 40%;
-            background: linear-gradient(to bottom, transparent, rgba(255, 111, 97, 0.12), transparent);
-            animation: demo-scan 1.6s ease-in-out infinite;
-            pointer-events: none;
-        }
-        @keyframes demo-check {
-            from { transform: scale(0.6); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        .demo-check { animation: demo-check 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentes de IA con Google Workspace Studio sin código | HEI01</title>
+<meta name="description" content="Taller en vivo de 4 horas: creas sin código dos agentes de IA en Google Workspace Studio, uno para tus correos y otro para minutas y agenda. $350.000.">
+<link rel="icon" type="image/svg+xml" href="assets/marca/hei01-icono.svg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="recursos/fondo.webp">
+<link rel="stylesheet" href="assets/fondo-portada.css?v=32">
+<link rel="stylesheet" href="assets/pie.css?v=5">
+<link rel="stylesheet" href="assets/testimonios.css?v=5">
+<link rel="canonical" href="https://hei01.com/google-workspace-ai.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hei01.com/google-workspace-ai.html">
+<meta property="og:title" content="Agentes de IA con Google Workspace Studio sin código | HEI01">
+<meta property="og:description" content="Taller en vivo de 4 horas: creas sin código dos agentes de IA en Google Workspace Studio, uno para tus correos y otro para minutas y agenda. $350.000.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://hei01.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentes de IA con Google Workspace Studio sin código | HEI01">
+<meta name="twitter:description" content="Taller en vivo de 4 horas: creas sin código dos agentes de IA en Google Workspace Studio, uno para tus correos y otro para minutas y agenda. $350.000.">
+<meta name="twitter:image" content="https://hei01.com/og-image.png">
+<script src="assets/analitica.js?v=4" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portada.css?v=37">
+<link rel="stylesheet" href="assets/menu-movil.css?v=3">
+<script src="assets/fondo-portada.js?v=3" defer></script>
+<script src="assets/menu-movil.js?v=2" defer></script>
+<style>
+/* Plantilla de página de curso (11 bloques). El resto de los estilos viene de portada.css. */
+.cu-escena{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2)}
+.cu-escena li{padding:16px 0;border-bottom:1px solid var(--g2);font-size:18px;line-height:1.5}
+.cu-cuenta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:36px;padding:28px 30px;border-radius:20px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-cuenta strong{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.cu-cuenta span{color:var(--g5);font-size:17px}
+.cu-antesdespues{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cu-col{padding:26px;border-radius:18px;border:1px solid var(--g2);background:var(--blanco)}
+.cu-col.despues{border-color:var(--negro);background:var(--negro);color:#fff}
+.cu-col .etiqueta{margin-bottom:12px}.cu-col.despues .etiqueta{color:var(--coral)}
+.cu-col ul{margin:0;padding-left:18px;line-height:1.6;font-size:16px}.cu-col li+li{margin-top:6px}
+.cu-piezas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:36px 0 0;padding:0;list-style:none}
+.cu-piezas li{padding:18px 16px;border-radius:16px;background:var(--g1)}
+.cu-piezas strong{display:block;font-weight:600;margin-bottom:6px}
+.cu-piezas span{color:var(--g5);font-size:15px;line-height:1.5}
+.cu-ejemplos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.cu-ejemplos li{padding:22px 24px;border-radius:16px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-ejemplos strong{display:block;font-weight:500;margin-bottom:6px}
+.cu-ejemplos span{color:var(--g5);font-size:16px}
+.cu-calc{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.cu-campos{display:grid;gap:22px;padding:28px;border-radius:20px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-campos label{display:block;font-weight:500;margin-bottom:8px}
+.cu-campos .ayuda{display:block;color:var(--g4);font-size:14px;font-weight:400;margin-top:2px}
+.cu-rango{display:flex;align-items:center;gap:14px}
+.cu-rango input{flex:1;accent-color:var(--negro);min-height:44px}
+.cu-rango output{min-width:64px;text-align:right;font-size:20px;font-variant-numeric:tabular-nums}
+.cu-tramos{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.cu-tramos legend{font-weight:500;margin-bottom:8px;padding:0}
+.cu-tramos label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--g2);border-radius:999px;cursor:pointer;font-weight:400;margin:0}
+.cu-tramos input{accent-color:var(--negro)}
+.cu-tramos label:has(input:checked){border-color:var(--negro);background:var(--g1)}
+.cu-res{display:grid;gap:14px}
+.cu-esc{padding:24px 26px;border-radius:18px;border:1px solid var(--g2);background:var(--blanco)}
+.cu-esc.prob{background:var(--negro);border-color:var(--negro);color:#fff}
+.cu-esc .etiqueta{margin-bottom:10px}.cu-esc.prob .etiqueta{color:var(--coral)}
+.cu-esc dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px;margin:0}
+.cu-esc dt{font-size:13px;color:var(--g4)}.cu-esc.prob dt{color:#c9c9d1}
+.cu-esc dd{margin:2px 0 0;font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cu-nota{font-size:14px;color:var(--g4);margin-top:6px}
+.cu-fuente{margin-top:32px;padding:24px 26px;border-radius:16px;background:var(--g1)}
+.oscuro .cu-fuente{background:var(--blanco)}
+.cu-fuente h3{font-size:1.05rem;margin-bottom:10px}
+.cu-fuente p{color:var(--g5);font-size:15px;line-height:1.6}.cu-fuente p+p{margin-top:10px}
+.cu-fuente a{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.cu-metodo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.cu-metodo img{width:100%;height:auto;border-radius:18px}
+.cu-cifras{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0}
+.cu-cifras p{font-size:15px;color:var(--g5)}.cu-cifras strong{display:block;font-size:clamp(2rem,4vw,2.6rem);font-weight:400;letter-spacing:-.03em;color:var(--negro);line-height:1.1}
+.cu-temas{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2)}
+.cu-temas li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--g2)}
+.cu-temas .n{font-size:12px;font-weight:600;letter-spacing:.08em;color:#B8342A;padding-top:5px;min-width:24px}
+.cu-temas strong{display:block;font-size:1.15rem;font-weight:500;margin-bottom:4px}
+.cu-temas div span{color:var(--g5);line-height:1.55}
+.cu-dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cu-caja{padding:26px;border-radius:18px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-caja .etiqueta{margin-bottom:10px}
+.cu-caja ul{margin:0;padding-left:18px;color:var(--g5);line-height:1.6}.cu-caja li+li{margin-top:6px}
+.cu-fecha{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:8px 0 0}
+.cu-fecha dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g4);margin-bottom:4px}
+.cu-fecha dd{font-size:17px;margin:0}
+.cu-espera-btn{font:inherit}
+[hidden]{display:none!important}
+.cu-caja a{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.cu-siguiente{margin-top:28px;color:var(--g4);font-size:15px}
+.cu-siguiente a{color:inherit}
+.cu-barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--negro);color:#fff;box-shadow:var(--sombra-alta);transform:translateY(140%);transition:transform .3s}
+.cu-barra.ver{transform:none}
+.cu-barra span{font-size:14px;line-height:1.3}
+.cu-barra a{flex-shrink:0;padding:10px 16px;border-radius:999px;background:var(--coral);color:var(--negro);font-weight:600;font-size:15px;text-decoration:none}
+@media (max-width:860px){.cu-antesdespues,.cu-calc,.cu-metodo,.cu-dos,.cu-ejemplos{grid-template-columns:1fr}.cu-piezas{grid-template-columns:1fr 1fr}.cu-barra{display:flex}}
+@media (max-width:480px){.cu-piezas{grid-template-columns:1fr}.cu-esc dl{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cu-barra{transition:none}}
+@media print{.fondo-portada,.nav-pill,.cu-barra,footer,[data-componente]{display:none!important}.pag-sec{padding:24px 0}}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -199,16 +119,78 @@
    "url": "https://hei01.com/"
   },
   {
-   "@type": "Service",
-   "@id": "https://hei01.com/google-workspace-ai.html#servicio",
-   "name": "Taller de agentes de IA con Google Workspace Studio",
-   "serviceType": "Taller práctico de inteligencia artificial",
+   "@type": "Course",
+   "@id": "https://hei01.com/google-workspace-ai.html#curso",
+   "name": "Agentes de IA con Google Workspace Studio",
+   "description": "Taller en vivo de 4 horas: creas sin código dos agentes de IA en Google Workspace Studio, uno para tus correos y otro para minutas y agenda. $350.000.",
+   "url": "https://hei01.com/google-workspace-ai.html",
+   "inLanguage": "es-CL",
    "provider": {
     "@id": "https://hei01.com/#organizacion"
    },
-   "url": "https://hei01.com/google-workspace-ai.html",
+   "educationalLevel": "Nivel 5 · Hiperautomatizaciones",
+   "teaches": [
+    "Cuentas y licencias",
+    "Entorno de pruebas",
+    "Anatomía de un agente",
+    "Agente para Gmail",
+    "Agente para reuniones"
+   ],
+   "timeRequired": "PT4H",
+   "offers": {
+    "@type": "Offer",
+    "category": "Formación abierta",
+    "price": "350000",
+    "priceCurrency": "CLP",
+    "url": "https://hei01.com/google-workspace-ai.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://hei01.com/google-workspace-ai.html#faq",
    "inLanguage": "es-CL",
-   "description": "Taller práctico de 4 horas intensivas para crear agentes de IA y automatizaciones con Google Workspace Studio."
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Necesito saber programar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Todo se hace sin código."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta y cuánto dura?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dura 4 horas. $350.000 CLP por persona en formación abierta. In company y grupos cerrados se cotizan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuándo es la próxima fecha?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Te anotas en la lista de espera y te avisamos por correo cuando abramos una fecha."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué necesito?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Una licencia de Google Workspace que incluya Workspace Studio, tu computador y conexión a internet para el taller en línea."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo hacerla con mi equipo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Para tu equipo se hace in company o en grupo cerrado, de 10 a 15 personas, y se cotiza en una sesión ejecutiva."
+     }
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -228,7 +210,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Taller de agentes de IA con Google Workspace Studio",
+     "name": "Agentes de IA con Google Workspace Studio",
      "item": "https://hei01.com/google-workspace-ai.html"
     }
    ]
@@ -237,696 +219,260 @@
 }
 </script>
 </head>
-<body class="bg-white font-sans antialiased selection:bg-brand-purple selection:text-black" id="app" v-cloak>
-    <div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="recursos/fondo.webp"><source src="recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
+<body>
+<div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="recursos/fondo.webp"><source src="recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5G4MFF75" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="nav-pill">
-        <div class="nav-bar">
-            <a href="index.html" class="nav-logo" aria-label="HEI01, ir al inicio">
-                <img src="assets/marca/hei01-compacto.svg" alt="HEI01" width="380" height="172">
-            </a>
+<nav class="nav-pill" aria-label="Principal">
+  <a href="./" class="nav-logo" aria-label="HEI01, ir al inicio"><img src="assets/marca/hei01-compacto.svg" alt="HEI01" width="96" height="32"></a>
+  <div class="nav-links">
+    <a href="./" class="nav-link">Inicio</a><a href="consultoria.html" class="nav-link">Consultoría</a>
+    <a href="formaciones.html" class="nav-link active" aria-current="page">Formaciones</a>
+    <a href="conferencias.html" class="nav-link">Conferencias</a>
+    <a href="quienes-somos.html" class="nav-link">Quiénes somos</a>
+    <a href="recursos/" class="nav-link">Recursos</a>
+    <a href="contact/" class="btn btn-pri nav-cta">Agendar sesión →</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-drop" aria-label="Menú"><svg class="ico-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="ico-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="nav-drop" id="nav-drop" aria-label="Menú móvil" hidden><a href="./">Inicio</a><a href="consultoria.html">Consultoría</a><a href="formaciones.html" aria-current="page">Formaciones</a><a href="conferencias.html">Conferencias</a><a href="quienes-somos.html">Quiénes somos</a><a href="recursos/">Recursos</a><a href="contact/" class="nav-drop-cta">Agendar sesión →</a></nav>
+</nav>
 
-            <nav class="nav-links" aria-label="Principal">
-                <a href="index.html" class="nav-link">Inicio</a><a href="consultoria.html" class="nav-link">Consultoría</a>
-                <a href="formaciones.html" class="nav-link">Formaciones</a>
-                <a href="conferencias.html" class="nav-link">Conferencias</a>
-                <a href="quienes-somos.html" class="nav-link">Quiénes somos</a>
-                <a href="recursos/" class="nav-link">Recursos</a>
-            </nav>
+<main class="pag">
 
-            <div class="nav-end">
-                <a href="contact/" class="btn btn-pri nav-cta">
-                    Agendar sesión →
-                </a>
-                <button type="button" class="menu-btn" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen ? 'true' : 'false'" :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'">
-                    <svg v-if="!menuOpen" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    <svg v-else xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
+<!-- 1 · La promesa -->
+<section class="pag-hero" aria-labelledby="pag-titulo">
+  <div class="contenedor pag-in">
+    <p class="migas-pag"><a href="./">Inicio</a> · <a href="formaciones.html">Formaciones</a> · Workspace Studio</p>
+    <p class="etiqueta">Nivel 5 · Hiperautomatizaciones</p>
+    <h1 id="pag-titulo" class="headline">Tus correos y tus reuniones, trabajando solos.</h1>
+    <p class="que-es-texto">En este taller en línea y en vivo construyes, sin código, dos agentes de IA con Google Workspace Studio en tu propia cuenta: uno clasifica tus correos y te deja el borrador listo; el otro convierte tus reuniones en minutas y compromisos agendados.</p>
+    <dl class="pag-datos" style="margin-top:32px">
+      <div><dt>Duración</dt><dd>4 horas</dd></div>
+      <div><dt>Grupos</dt><dd>De 10 a 15 personas.</dd></div>
+      <div><dt>Valor</dt><dd>$350.000 CLP por persona.</dd></div>
+    </dl>
+    <p class="pag-cta"><a href="#reservar" class="btn btn-pri">Anotarme en la lista de espera →</a> <a class="enlace" href="#retorno">Calcular cuánto recupero</a></p>
+  </div>
+</section>
+
+<!-- 2 · ¿Te pasa esto? -->
+<section class="pag-sec oscuro" aria-labelledby="pasa-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">¿Te pasa esto?</p>
+    <h2 id="pasa-titulo" class="headline">¿Se te va la mañana entre la bandeja de entrada y las minutas?</h2>
+    <ul class="cu-escena"><li>Lees cada correo para saber cuál es urgente.</li><li>Respondes lo mismo una y otra vez.</li><li>Después de cada reunión, escribes la minuta a mano.</li><li>Y los compromisos quedan en una libreta, no en el calendario.</li></ul>
+  </div>
+</section>
+
+<!-- 3 · Qué te llevas -->
+<section class="pag-sec" id="te-llevas" aria-labelledby="llevas-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Qué te llevas implementado</p>
+    <h2 id="llevas-titulo" class="headline">Dos agentes funcionando en tu Google Workspace.</h2>
+    <div class="cu-antesdespues">
+      <div class="cu-col"><p class="etiqueta">Antes</p><ul><li>Correos revisados uno por uno.</li><li>Minutas escritas a mano.</li><li>Compromisos que se olvidan.</li></ul></div>
+      <div class="cu-col despues"><p class="etiqueta">Después</p><ul><li>Un agente que clasifica tus correos en Gmail por urgencia y deja un borrador para que lo apruebes.</li><li>Un asistente que lee la transcripción de Google Meet, escribe la minuta en Google Docs y agenda los compromisos en Google Calendar.</li><li>Una biblioteca de prompts para agentes y tu diploma de participación.</li></ul></div>
+    </div>
+    <ol class="cu-piezas" aria-label="Lo que aprendes"><li><strong>Disparador</strong><span>El correo o la reunión que activa al agente.</span></li><li><strong>Gemini</strong><span>Lee, resume y decide.</span></li><li><strong>Pasos</strong><span>Etiquetar, redactar, agendar.</span></li><li><strong>Tu revisión</strong><span>El agente no envía: tú apruebas.</span></li></ol>
+  </div>
+</section>
+
+<!-- 4 · Así se ve en tu trabajo -->
+<section class="pag-sec oscuro" aria-labelledby="ejemplos-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Así se ve en tu trabajo</p>
+    <h2 id="ejemplos-titulo" class="headline">Lo mismo te sirve para más de una tarea.</h2>
+    <ul class="cu-ejemplos"><li><strong>Correos de clientes</strong><span>Clasificados por urgencia, con borrador listo.</span></li><li><strong>Minutas de reuniones</strong><span>Resumen, tareas y compromisos en Google Docs.</span></li><li><strong>Agenda</strong><span>Compromisos creados en Google Calendar.</span></li><li><strong>Seguimiento de proyectos</strong><span>Acuerdos de cada reunión, sin escribirlos a mano.</span></li></ul>
+  </div>
+</section>
+
+<!-- 5 · Calcula tu retorno -->
+<section class="pag-sec" id="retorno" aria-labelledby="retorno-titulo">
+  <div class="contenedor pag-in">
+    <div>
+      <p class="etiqueta">Calcula tu retorno</p>
+      <h2 id="retorno-titulo" class="headline">¿Cuánto tiempo recupera tu equipo?</h2>
+    </div>
+    <div class="cu-calc">
+      <form class="cu-campos" id="calc" onsubmit="return false" aria-label="Datos para calcular el retorno">
+        <div>
+          <label for="c-horas">Horas a la semana en tareas que este curso mejora</label>
+          <div class="cu-rango"><input type="range" id="c-horas" min="1" max="20" value="3"><output for="c-horas" id="o-horas">3 h</output></div>
         </div>
-        <nav v-show="menuOpen" class="nav-drop" aria-label="Menú móvil">
-            <a href="index.html" @click="menuOpen = false">Inicio</a><a href="consultoria.html" @click="menuOpen = false">Consultoría</a>
-            <a href="formaciones.html" @click="menuOpen = false">Formaciones</a>
-            <a href="conferencias.html" @click="menuOpen = false">Conferencias</a>
-            <a href="quienes-somos.html" @click="menuOpen = false">Quiénes somos</a>
-            <a href="recursos/" @click="menuOpen = false">Recursos</a>
-            <a href="contact/" @click="menuOpen = false" class="nav-drop-cta">Agendar sesión →</a>
-        </nav>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section class="hero-g" aria-labelledby="hero-titulo">
-        <div class="hero-content">
-            <div><span class="pildora"><span class="punto" aria-hidden="true"></span>Taller práctico · 4 horas intensivas</span></div>
-
-            <h1 class="headline hero-title" id="hero-titulo">
-                Agentes de IA y automatizaciones con <span class="accent">Google Workspace Studio</span>
-            </h1>
-
-            <p class="hero-sub">
-                Construye tu primer agente de IA para procesar correos, generar minutas de reuniones y agendar compromisos automáticos en Google Calendar sin escribir código complejo. Necesitas una licencia de Google que incluya Workspace Studio.
-            </p>
-
-            <div class="hero-stats">
-                <div><span class="stat-n">4 h</span><span class="stat-l">Formación práctica</span></div>
-                <div><span class="stat-n">2</span><span class="stat-l">Agentes listos para usar</span></div>
-                <div><span class="stat-n">10–15</span><span class="stat-l">Personas por grupo</span></div>
-                <div><span class="stat-n">100%</span><span class="stat-l">Ecosistema Google</span></div>
-            </div>
-
-            <div class="hero-btns">
-                <a href="https://forms.gle/BTqtQtU5KLZSUWth7" target="_blank" rel="noopener noreferrer" class="btn btn-pri">
-                    <span>Asegurar mi cupo</span>
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </a>
-                <a href="#demo" class="btn btn-sec">Ver demo del agente</a>
-            </div>
+        <div>
+          <label for="c-personas">Personas que harían el curso</label>
+          <div class="cu-rango"><input type="range" id="c-personas" min="1" max="15" value="1"><output for="c-personas" id="o-personas">1</output></div>
         </div>
-    </section>
-
-    <!-- DEMO ANIMADA: GOOGLE WORKSPACE STUDIO -->
-    <section id="demo" class="py-12 sm:py-20 bg-white border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-                <h2 class="label-sec">Así se usa en el día a día</h2>
-                <p class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">Del pedido en lenguaje natural al agente trabajando en Gmail</p>
-                <p class="text-slate-600 text-sm mt-3 leading-relaxed">
-                    En el taller construyes esto en tu propia cuenta: describes lo que necesitas, Workspace Studio arma los pasos con Gemini y el agente actúa solo cuando llega un correo.
-                </p>
-            </div>
-
-            <!-- Indicador de fases -->
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 text-xs font-bold uppercase tracking-wider">
-                <span :class="demoPhase === 'typing' ? 'bg-brand-blue text-white' : 'bg-slate-100 text-slate-500'" class="px-3 py-1.5 rounded-full transition-colors">1. Pedido</span>
-                <span class="text-slate-300 hidden sm:inline">→</span>
-                <span :class="demoPhase === 'building' ? 'bg-brand-purple text-black' : 'bg-slate-100 text-slate-500'" class="px-3 py-1.5 rounded-full transition-colors">2. Diseño del agente</span>
-                <span class="text-slate-300 hidden sm:inline">→</span>
-                <span :class="demoPhase === 'running' || demoPhase === 'result' || demoPhase === 'done' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'" class="px-3 py-1.5 rounded-full transition-colors">3. Ejecución real</span>
-            </div>
-
-            <!-- Ventana tipo producto -->
-            <div class="card-f relative max-w-5xl mx-auto rounded-2xl overflow-hidden">
-                <div v-if="demoPhase === 'idle' || demoPhase === 'done'" class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 px-6 text-center bg-white/80 backdrop-blur-sm">
-                    <p class="text-sm sm:text-base font-semibold text-slate-700 max-w-md">{{ demoPhase === 'done' ? 'Así queda el agente listo para tu revisión. ¿Quieres ver el flujo otra vez?' : 'Mira cómo el agente clasifica un correo y deja un borrador listo para tu aprobación.' }}</p>
-                    <button type="button" @click="replayDemo" class="btn btn-pri">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z"/></svg>
-                        <span>{{ demoPhase === 'done' ? 'Volver a reproducir' : 'Reproducir demo' }}</span>
-                    </button>
-                </div>
-                <!-- Chrome -->
-                <div class="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 bg-slate-100 border-b border-slate-200">
-                    <div class="flex gap-1.5 shrink-0">
-                        <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                    </div>
-                    <div class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2 sm:px-3 py-1 text-[11px] text-slate-500 font-medium truncate">
-                        studio.google.com · Clasificador de clientes
-                    </div>
-                </div>
-
-                <div class="grid lg:grid-cols-12 lg:min-h-[420px]">
-                    <!-- Sidebar Studio -->
-                    <aside class="hidden lg:flex lg:col-span-3 flex-col bg-slate-50 border-r border-slate-200 p-4">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Workspace Studio</p>
-                        <div class="space-y-1 text-sm">
-                            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-brand-blue/20 shadow-sm">
-                                <span class="w-2 h-2 rounded-full bg-brand-purple demo-live"></span>
-                                <span class="font-semibold text-slate-800">Clasificador Gmail</span>
-                            </div>
-                            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400">
-                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                                <span>Minutas Meet</span>
-                            </div>
-                            <div class="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400">
-                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                                <span>Agenda Calendar</span>
-                            </div>
-                        </div>
-                        <p class="mt-auto pt-6 text-[10px] text-slate-400 leading-relaxed">Gemini · Gmail · Docs · Calendar</p>
-                    </aside>
-
-                    <!-- Lienzo principal -->
-                    <div class="lg:col-span-9 p-4 sm:p-6 bg-gradient-to-br from-white to-slate-50 min-h-[320px] sm:min-h-[380px]">
-                        <!-- FASE 1: prompt -->
-                        <div v-show="demoPhase === 'idle' || demoPhase === 'typing'" class="space-y-4">
-                            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Nuevo agente · Describe lo que necesitas</p>
-                            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm min-h-[140px]">
-                                <p class="text-sm text-slate-800 leading-relaxed font-medium">
-                                    {{ demoTyped }}<span v-if="demoPhase === 'typing' && demoTyped.length < demoPrompt.length" class="demo-caret"></span>
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2 text-xs text-slate-500">
-                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-50 text-red-600 font-semibold">Gmail</span>
-                                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">Gemini</span>
-                                <span>Herramientas sugeridas</span>
-                            </div>
-                        </div>
-
-                        <!-- FASE 2: construcción de pasos -->
-                        <div v-show="demoPhase === 'building'" class="space-y-4">
-                            <p class="text-xs font-bold text-brand-blue uppercase tracking-wider">Gemini está armando el flujo</p>
-                            <ol class="space-y-3">
-                                <template v-for="(step, i) in demoBuildSteps" :key="demoCycle + '-b-' + i">
-                                <li v-if="demoBuildIndex >= i"
-                                    class="demo-enter flex items-start gap-3 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
-                                    <span class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-xs font-bold shrink-0"
-                                          :class="step.tone">{{ i + 1 }}</span>
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex flex-wrap items-center gap-2">
-                                            <p class="text-sm font-bold text-slate-900">{{ step.title }}</p>
-                                            <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-md bg-slate-100 text-slate-500">{{ step.tool }}</span>
-                                        </div>
-                                        <p class="text-xs text-slate-500 mt-0.5">{{ step.desc }}</p>
-                                    </div>
-                                </li>
-                                </template>
-                            </ol>
-                        </div>
-
-                        <!-- FASE 3 y 4: ejecución -->
-                        <div v-show="demoPhase === 'running' || demoPhase === 'result' || demoPhase === 'done'" class="space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Agente en ejecución</p>
-                                <span class="text-[10px] font-bold px-2 py-1 rounded-full bg-emerald-50 text-emerald-700">Disparador: nuevo correo</span>
-                            </div>
-
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <!-- Correo entrante -->
-                                <div class="relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-4 shadow-sm" :class="{'demo-scan': demoPhase === 'running' && demoRunIndex < 2}">
-                                    <div class="flex items-center gap-2 mb-3">
-                                        <span class="w-8 h-8 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">G</span>
-                                        <div>
-                                            <p class="text-xs font-bold text-slate-900">Gmail · Bandeja de entrada</p>
-                                            <p class="text-[10px] text-slate-400">hace 12 segundos</p>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs font-bold text-slate-800">Re: propuesta comercial Q3</p>
-                                    <p class="text-[11px] text-slate-500 mt-1">De: <span class="font-semibold text-slate-700">ana.silva@cliente.cl</span></p>
-                                    <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                                        Hola, necesitamos la cotización actualizada para el viernes. El directorio revisa el presupuesto mañana a las 09:00.
-                                    </p>
-                                </div>
-
-                                <!-- Trabajo del agente -->
-                                <div class="space-y-2">
-                                    <template v-for="(run, i) in demoRunSteps" :key="demoCycle + '-r-' + i">
-                                    <div v-if="demoRunIndex >= i"
-                                         class="demo-enter flex items-center gap-3 bg-white border rounded-2xl px-3 py-2.5"
-                                         :class="demoRunIndex > i || demoPhase === 'result' || demoPhase === 'done' ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200'">
-                                        <span v-if="demoRunIndex > i || demoPhase === 'result' || demoPhase === 'done'" class="demo-check w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0">✓</span>
-                                        <span v-else class="w-5 h-5 rounded-full border-2 border-brand-blue border-t-transparent animate-spin shrink-0"></span>
-                                        <span class="text-xs font-semibold text-slate-700 min-w-0">{{ run.label }}</span>
-                                    </div>
-                                    </template>
-                                </div>
-                            </div>
-
-                            <!-- Resultado -->
-                            <div v-if="demoPhase === 'result' || demoPhase === 'done'" class="demo-enter bg-gradient-to-r from-brand-blueLight to-brand-purpleLight border border-brand-purple/20 rounded-2xl p-4">
-                                <p class="text-xs font-bold text-brand-blue uppercase tracking-wider mb-2">Listo para tu revisión</p>
-                                <div class="flex flex-wrap gap-2 mb-3">
-                                    <span class="text-[10px] font-bold uppercase px-2 py-1 rounded bg-red-100 text-red-700">Prioridad: urgente</span>
-                                    <span class="text-[10px] font-bold uppercase px-2 py-1 rounded bg-amber-100 text-amber-800">Etiqueta: Cliente / Q3</span>
-                                    <span class="text-[10px] font-bold uppercase px-2 py-1 rounded bg-white text-slate-600 border border-slate-200">Borrador en Gmail</span>
-                                </div>
-                                <p class="text-sm text-slate-800 italic leading-relaxed">
-                                    “Ana, gracias por el aviso. Te enviamos la cotización actualizada hoy antes de las 18:00 para que el directorio la tenga mañana a las 09:00. ¿Confirmas el alcance del Q3?”
-                                </p>
-                                <p class="text-[11px] text-slate-500 mt-2">El agente no envía: deja el borrador. Tú apruebas con un clic.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <fieldset class="cu-tramos">
+          <legend>Costo de una hora de trabajo</legend>
+          <label><input type="radio" name="c-costo" value="12000"> Analista · $12.000</label>
+          <label><input type="radio" name="c-costo" value="20000" checked> Jefatura · $20.000</label>
+          <label><input type="radio" name="c-costo" value="35000"> Directivo · $35.000</label>
+        </fieldset>
+      </form>
+      <div class="cu-res" aria-live="polite">
+        <div class="cu-esc">
+          <p class="etiqueta">Escenario conservador</p>
+          <dl>
+            <div><dt>Horas que recuperas al mes</dt><dd id="r-c-h">–</dd></div>
+            <div><dt>Plata que recuperas al mes</dt><dd id="r-c-p">–</dd></div>
+            <div class="cu-inv"><dt>Recuperas la inversión en</dt><dd id="r-c-s">–</dd></div>
+            <div><dt id="r-c-at">Retorno en 12 meses</dt><dd id="r-c-a">–</dd></div>
+          </dl>
         </div>
-    </section>
-
-    <!-- PARA QUIÉN ES -->
-    <section class="py-12 sm:py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
-                <h2 class="label-sec">Diseñado para ejecutivos y profesionales</h2>
-                <p class="t-sec">¿Para quién es este programa?</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="card-f card-f-hover p-6 sm:p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-brand-blueLight text-brand-blue flex items-center justify-center mb-6">
-                        <i data-lucide="briefcase" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="t-card text-xl mb-3">Líderes de TI y Operaciones</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Que buscan automatizar flujos de trabajo en sus equipos reduciendo la fricción entre Gmail, Drive, Docs y Calendar, con la licencia de Google que ya incluye Workspace Studio.
-                    </p>
-                </div>
-
-                <div class="card-f card-f-hover p-6 sm:p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-brand-purpleLight text-brand-purple flex items-center justify-center mb-6">
-                        <i data-lucide="trending-up" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="t-card text-xl mb-3">Consultores y jefes de proyecto</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Profesionales que gestionan múltiples proyectos y necesitan asistentes inteligentes que extraigan compromisos y minutas de forma autónoma.
-                    </p>
-                </div>
-
-                <div class="card-f card-f-hover p-6 sm:p-8 rounded-2xl">
-                    <div class="w-12 h-12 rounded-xl bg-brand-blueLight text-brand-blue flex items-center justify-center mb-6">
-                        <i data-lucide="zap" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="t-card text-xl mb-3">Fundadores y directores</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        Orientados a optimizar el tiempo directivo delegando tareas administrativas complejas a agentes basados en Gemini.
-                    </p>
-                </div>
-            </div>
+        <div class="cu-esc prob">
+          <p class="etiqueta">Escenario probable</p>
+          <dl>
+            <div><dt>Horas que recuperas al mes</dt><dd id="r-p-h">–</dd></div>
+            <div><dt>Plata que recuperas al mes</dt><dd id="r-p-p">–</dd></div>
+            <div class="cu-inv"><dt>Recuperas la inversión en</dt><dd id="r-p-s">–</dd></div>
+            <div><dt id="r-p-at">Retorno en 12 meses</dt><dd id="r-p-a">–</dd></div>
+          </dl>
         </div>
-    </section>
+        <p class="cu-nota">Estimación con supuestos a la vista. La inversión suma el valor del curso y tus horas en la sala.</p>
+        <p class="cu-nota" id="cu-aviso" hidden>Con estos datos, el escenario conservador no recupera la inversión en 12 meses. Prueba con una tarea que te tome más horas a la semana: el curso rinde más donde más tiempo se va.</p>
+      </div>
+    </div>
+    <div class="cu-fuente">
+      <h3>De dónde sale este número</h3>
+      <p><strong>Ahorro: 50% (conservador) y 70% (probable) del tiempo de la tarea.</strong> McKinsey estimó en 2023 que la IA generativa y otras tecnologías de hoy podrían automatizar actividades que ocupan entre 60% y 70% del tiempo de las personas. Cuidado: es un techo teórico, no una medición en tu equipo. Por eso el escenario conservador parte en 50%, bajo ese rango. <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener">McKinsey, «The economic potential of generative AI», 2023</a>.</p>
+      <p><strong>Adopción: 40% (conservador) y 60% (probable).</strong> No todas las personas que aprenden una herramienta la usan después. En un experimento con más de 6.000 personas de 56 empresas, cerca del 40% de quienes tenían Copilot lo usó con regularidad durante 6 meses. <a href="https://arxiv.org/abs/2504.11443" target="_blank" rel="noopener">Dillon y otros, «Early Impacts of M365 Copilot», 2025</a>.</p>
+      <p><strong>La cuenta:</strong> horas a la semana × 4 × ahorro × adopción × personas × costo por hora.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- METODOLOGÍA EXPERIENCIAL -->
-    <section id="metodologia" class="py-12 sm:py-20 bg-white border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-                <div class="space-y-6">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-blueLight text-brand-blue text-xs font-bold uppercase tracking-wider">
-                        <span>Aprende construyendo</span>
-                    </div>
-                    <h2 class="t-sec">
-                        Aprendes construyendo, con tu propia cuenta
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed">
-                        El taller no se queda en teorías sobre IA. Trabajarás directamente en tu entorno y sales con dos agentes funcionando.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-purpleLight text-brand-purple flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="check-circle" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="t-card">Laboratorio guiado paso a paso</h3>
-                                <p class="text-slate-500 text-sm">Construcción en vivo de 2 casos de uso reales de automatización empresarial.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-purpleLight text-brand-purple flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="check-circle" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="t-card">Instrucciones efectivas para agentes de IA</h3>
-                                <p class="text-slate-500 text-sm">Estructura de formatos consistentes para ejecutar acciones automáticas.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 rounded-lg bg-brand-purpleLight text-brand-purple flex items-center justify-center shrink-0 mt-1">
-                                <i data-lucide="check-circle" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="t-card">Acompañamiento personalizado</h3>
-                                <p class="text-slate-500 text-sm">Grupos de 10 a 15 personas, para acompañar a cada una mientras construye.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-br from-slate-50 to-brand-blueLight/50 p-5 sm:p-8 rounded-3xl border border-slate-200 relative shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200">
-                        <span class="text-sm font-semibold text-slate-900">Entregables inmediatos</span>
-                        <span class="text-xs px-2.5 py-1 rounded bg-brand-purpleLight text-brand-blue font-mono font-bold">Te llevas</span>
-                    </div>
-                    <ul class="divide-y divide-slate-200 text-sm text-slate-700">
-                        <li class="py-4 flex items-start gap-3 justify-between">
-                            <span class="min-w-0 pr-2">Agente que clasifica tus correos en Gmail</span>
-                            <i data-lucide="check" class="w-4 h-4 text-brand-blue font-bold shrink-0 mt-0.5"></i>
-                        </li>
-                        <li class="py-4 flex items-start gap-3 justify-between">
-                            <span class="min-w-0 pr-2">Asistente de minutas y Google Calendar</span>
-                            <i data-lucide="check" class="w-4 h-4 text-brand-blue font-bold shrink-0 mt-0.5"></i>
-                        </li>
-                        <li class="py-4 flex items-start gap-3 justify-between">
-                            <span class="min-w-0 pr-2">Biblioteca de prompts para agentes de IA</span>
-                            <i data-lucide="check" class="w-4 h-4 text-brand-blue font-bold shrink-0 mt-0.5"></i>
-                        </li>     
-                        <li class="py-4 flex items-start gap-3 justify-between">
-                            <span class="min-w-0 pr-2">Diploma de participación</span>
-                            <i data-lucide="check" class="w-4 h-4 text-brand-blue font-bold shrink-0 mt-0.5"></i>
-                        </li>                                                                      
-                    </ul>
-                </div>
-            </div>
+<!-- 6 · Cómo lo vas a lograr -->
+<section class="pag-sec oscuro" aria-labelledby="metodo-titulo">
+  <div class="contenedor pag-in">
+    <div class="cu-metodo">
+      <div>
+        <p class="etiqueta">Cómo lo vas a lograr</p>
+        <h2 id="metodo-titulo" class="headline">Aprendes haciendo, con tu trabajo.</h2>
+        <div class="cu-cifras">
+          <p><strong>70%</strong>práctica en cada sesión</p>
+          <p><strong>10 a 15</strong>personas por grupo</p>
         </div>
-    </section>
+        <ul class="cu-escena">
+          <li>Cada actividad usa los procesos y problemas reales de tu organización.</li>
+          <li>Haces cada ejercicio en el momento, no después.</li>
+          <li>Al salir de cada sesión, ya aplicaste.</li>
+        </ul>
+      </div>
+      <img src="assets/quienes-somos/mesas-de-trabajo.webp" alt="Mesas de trabajo durante una formación de HEI01" width="1260" height="840" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
 
-    <!-- PLAN DE ESTUDIOS (ACORDEÓN INTERACTIVO VUE) -->
-    <section id="temario" class="py-12 sm:py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10 sm:mb-16">
-                <h2 class="label-sec">4 horas intensivas</h2>
-                <p class="t-sec">Plan de estudios</p>
-            </div>
+<!-- 7 · Temario -->
+<section class="pag-sec" id="temario" aria-labelledby="temario-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Temario completo</p>
+    <h2 id="temario-titulo" class="headline">Lo que vas a ver, tema por tema.</h2>
+    <ol class="cu-temas"><li><span class="n">01</span><div><strong>Cuentas y licencias</strong><span>Diferencias entre cuentas personales, Google One y licencias de Google Workspace.</span></div></li><li><span class="n">02</span><div><strong>Entorno de pruebas</strong><span>Configuras tu espacio para construir sin riesgos.</span></div></li><li><span class="n">03</span><div><strong>Anatomía de un agente</strong><span>Disparadores, pasos y prompts estructurados.</span></div></li><li><span class="n">04</span><div><strong>Agente para Gmail</strong><span>Analiza tus correos, los clasifica por prioridad y genera borradores.</span></div></li><li><span class="n">05</span><div><strong>Agente para reuniones</strong><span>Lee las transcripciones de Google Meet desde Drive, resume con Gemini, escribe la minuta en Google Docs y agenda en Google Calendar.</span></div></li></ol>
+    <p class="pag-cta"><button type="button" class="enlace cu-espera-btn" onclick="window.print()" style="background:none;border:0;padding:0;cursor:pointer">Guardar esta página en PDF para tu jefatura</button></p>
+  </div>
+</section>
 
-            <div class="space-y-4">
-                <div v-for="(bloque, index) in temario" :key="index" class="card-f rounded-2xl overflow-hidden">
-                    <button @click="toggleBloque(index)" :aria-expanded="activeBloque === index ? 'true' : 'false'" :aria-controls="'bloque-' + index" class="w-full p-4 sm:p-6 text-left flex items-start sm:items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
-                        <div class="flex items-start sm:items-center space-x-3 sm:space-x-4 min-w-0">
-                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-blue text-white font-bold flex items-center justify-center text-sm shadow-sm shrink-0">
-                                {{ index + 1 }}
-                            </span>
-                            <div class="min-w-0">
-                                <h3 class="t-card text-base sm:text-lg leading-snug">{{ bloque.titulo }}</h3>
-                                <p class="text-xs text-slate-500 font-medium mt-0.5">{{ bloque.duracion }} • {{ bloque.subtitulo }}</p>
-                            </div>
-                        </div>
-                        <i data-lucide="chevron-down" :class="{'rotate-180': activeBloque === index}" class="w-5 h-5 text-slate-500 transition-transform shrink-0 mt-1 sm:mt-0"></i>
-                    </button>
+<!-- 8 · Prueba -->
+<section class="pag-sec oscuro" aria-labelledby="prueba-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Quién te acompaña</p>
+    <h2 id="prueba-titulo" class="headline">+600 personas formadas en IA en 2026.</h2>
+    <p class="que-es-texto">Las formaciones de HEI01 las lidera Heileen Goodson, CAIO de HEI01, con 17 años de trayectoria en transformación digital.</p>
+  </div>
+</section>
+<section data-componente="testimonios" data-grupo="sin" data-espera="workspace-studio" id="reservar"></section>
 
-                    <div v-show="activeBloque === index" :id="'bloque-' + index" class="px-4 sm:px-6 pb-6 pt-2 border-t border-slate-100 bg-slate-50/50">
-                        <ul class="space-y-3">
-                            <li v-for="(tema, tIdx) in bloque.temas" :key="tIdx" class="flex items-start space-x-3 text-sm text-slate-700">
-                                <span class="text-brand-blue font-bold">•</span>
-                                <span>{{ tema }}</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- 9 · Para quién -->
+<section class="pag-sec" aria-labelledby="quien-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">¿Es para ti?</p>
+    <h2 id="quien-titulo" class="headline">Con honestidad: para quién es y para quién no.</h2>
+    <div class="cu-dos">
+      <div class="cu-caja"><p class="etiqueta">Es para ti si…</p><ul><li>Lideras TI u Operaciones y quieres quitarle fricción al equipo entre Gmail, Drive, Docs y Calendar.</li><li>Gestionas varios proyectos y necesitas minutas y compromisos al día.</li><li>Diriges y quieres delegar tareas administrativas a agentes basados en Gemini.</li></ul></div>
+      <div class="cu-caja"><p class="etiqueta">No es para ti si…</p><ul><li>Tu cuenta de Google no incluye Workspace Studio.</li><li>Quieres escribir código. Mira el nivel 4, Automatizaciones con Apps Script.</li></ul></div>
+    </div>
+  </div>
+</section>
 
-    <!-- SIMULADOR DE ROI (COMPONENTE INTERACTIVO VUE) -->
-    <section id="calculadora" class="py-12 sm:py-20 bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="card-f bg-gradient-to-br from-brand-blueLight via-white to-brand-purpleLight/50 rounded-3xl p-5 sm:p-12">
-                <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-                    <span class="label-sec">Simulador</span>
-                    <h2 class="t-sec mt-1">Calcula cuánto ahorra tu equipo al automatizar</h2>
-                    <p class="text-slate-600 text-sm mt-2">Estimación del impacto financiero al automatizar tareas operativas en tu equipo con Google Workspace Studio.</p>
-                </div>
+<!-- 10 · Qué necesitas y preguntas -->
+<section id="preguntas" class="faq" aria-labelledby="faq-titulo">
+  <div class="contenedor faq-in">
+    <p class="etiqueta">Qué necesitas y preguntas frecuentes</p>
+    <h2 id="faq-titulo" class="headline">Sobre Agentes de IA con Google Workspace Studio.</h2>
+    <div class="faq-item"><h3 class="faq-q">¿Necesito saber programar?</h3><p class="faq-a">No. Todo se hace sin código.</p></div><div class="faq-item"><h3 class="faq-q">¿Cuánto cuesta y cuánto dura?</h3><p class="faq-a">Dura 4 horas. $350.000 CLP por persona en formación abierta. In company y grupos cerrados se cotizan.</p></div><div class="faq-item"><h3 class="faq-q">¿Cuándo es la próxima fecha?</h3><p class="faq-a">Te anotas en la lista de espera y te avisamos por correo cuando abramos una fecha.</p></div><div class="faq-item"><h3 class="faq-q">¿Qué necesito?</h3><p class="faq-a">Una licencia de Google Workspace que incluya Workspace Studio, tu computador y conexión a internet para el taller en línea.</p></div><div class="faq-item"><h3 class="faq-q">¿Puedo hacerla con mi equipo?</h3><p class="faq-a">Sí. Para tu equipo se hace in company o en grupo cerrado, de 10 a 15 personas, y se cotiza en una sesión ejecutiva.</p></div>
+  </div>
+</section>
 
-                <div class="grid md:grid-cols-2 gap-8 items-center">
-                    <div class="space-y-6">
-                        <div>
-                            <label for="roi-horas" class="block text-xs font-bold text-slate-700 uppercase mb-2">
-                                Horas semanales perdidas en tareas repetitivas (por persona):
-                            </label>
-                            <input id="roi-horas" type="range" min="2" max="20" v-model="horasSemanales" class="w-full accent-brand-blue bg-slate-200 rounded-lg h-2">
-                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-slate-500 font-semibold mt-1">
-                                <span class="hidden sm:inline">2 h</span>
-                                <span class="font-bold text-brand-blue text-base text-center sm:text-left">{{ horasSemanales }} h/semana</span>
-                                <span class="hidden sm:inline">20 h</span>
-                            </div>
-                        </div>
+<!-- 11 · Cierre -->
+<section class="pag-sec pag-cierre" aria-labelledby="cierre-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Reserva tu lugar</p>
+    <h2 id="cierre-titulo" class="headline">Cada mes que esperas, esas horas se siguen yendo.</h2>
+    <p class="que-es-texto">Con los datos de la calculadora, son <strong id="cierre-monto">–</strong> al mes en el escenario conservador.</p>
+    <dl class="cu-fecha">
+      <div><dt>Duración</dt><dd>4 horas</dd></div>
+      <div><dt>Valor</dt><dd>$350.000 CLP por persona.</dd></div>
+      <div><dt>Grupo</dt><dd>De 10 a 15 personas.</dd></div>
+    </dl>
+    <p class="pag-cta"><a href="#reservar" class="btn btn-pri">Quiero que me avisen →</a> <a class="enlace" href="contact/?opcion=formacion">Cotizar para mi equipo</a></p>
+    <p class="cu-siguiente">¿No sabes si este es tu nivel? <a href="formaciones.html#buscador-nivel">Encuéntralo en un minuto</a>.</p>
+  </div>
+</section>
 
-                        <div>
-                            <label for="roi-personas" class="block text-xs font-bold text-slate-700 uppercase mb-2">
-                                Tamaño del equipo a impactar:
-                            </label>
-                            <input id="roi-personas" type="range" min="1" max="25" v-model="tamanoEquipo" class="w-full accent-brand-blue bg-slate-200 rounded-lg h-2">
-                            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs text-slate-500 font-semibold mt-1">
-                                <span class="hidden sm:inline">1 persona</span>
-                                <span class="font-bold text-brand-blue text-base text-center sm:text-left">{{ tamanoEquipo }} colaboradores</span>
-                                <span class="hidden sm:inline">25 personas</span>
-                            </div>
-                        </div>
+<div class="cu-barra" id="cu-barra" aria-hidden="true">
+  <span>Lista de espera abierta</span>
+  <a href="#reservar" tabindex="-1">Avisarme</a>
+</div>
 
-                        <div>
-                            <label for="roi-costo" class="block text-xs font-bold text-slate-700 uppercase mb-2">
-                                Costo promedio estimado por hora (CLP):
-                            </label>
-                            <select id="roi-costo" v-model="costoHora" class="w-full max-w-full bg-white border border-slate-300 rounded-xl px-3 sm:px-4 py-2.5 text-base sm:text-sm text-slate-800 focus:outline-none focus:border-brand-blue shadow-sm">
-                                <option :value="12000">$12.000 CLP / hr (Analista)</option>
-                                <option :value="20000">$20.000 CLP / hr (Jefatura / Profesional)</option>
-                                <option :value="35000">$35.000 CLP / hr (Directivo / Senior)</option>
-                            </select>
-                        </div>
-                    </div>
+</main>
 
-                    <div class="card-f p-6 rounded-2xl text-center space-y-4">
-                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider block">Ahorro estimado mensual</span>
-                        <p class="text-2xl sm:text-3xl font-medium text-brand-blue break-all">${{ ahorroMensualFormateado }} CLP</p>
-                        
-                        <div class="pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-2">
-                            <div class="flex justify-between gap-3">
-                                <span>Horas ahorradas al mes:</span>
-                                <span class="text-slate-900 font-bold shrink-0">{{ horasAhorradasMes }} h</span>
-                            </div>
-                            <div class="flex justify-between gap-3 text-left">
-                                <span>Ahorro del primer mes frente a la inversión del taller:</span>
-                                <span class="text-brand-blue font-bold shrink-0">{{ roiMultiplicador }} veces</span>
-                            </div>
-                        </div>
-                        <p class="text-[11px] text-slate-500 text-left">Estimación: supone que los agentes ahorran el 70% de esas horas, 4 semanas al mes, y un cupo de $350.000 por persona.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer data-componente="pie"><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
+<script>
+/* Calculadora de retorno. Supuestos de este curso a la vista en «De dónde sale este número». */
+(function () {
+  var PRECIO = 350000, HORAS_CURSO = 4;
+  var ESC = { c: { ahorro: 0.5, adop: 0.40 }, p: { ahorro: 0.7, adop: 0.60 } };
+  var $ = function (id) { return document.getElementById(id); };
+  var clp = function (n) { return (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL'); };
+  var num = function (n) { return (Math.round(n * 10) / 10).toLocaleString('es-CL'); };
+  if (PRECIO === null) {
+    document.querySelectorAll('.cu-inv').forEach(function (d) { d.remove(); });
+    $('r-c-at').textContent = $('r-p-at').textContent = 'Recuperas en 12 meses';
+  }
+  function calcular() {
+    var h = +$('c-horas').value, p = +$('c-personas').value;
+    var costo = +(document.querySelector('input[name="c-costo"]:checked') || { value: 20000 }).value;
+    $('o-horas').textContent = h + ' h'; $('o-personas').textContent = p;
+    var inversion = PRECIO === null ? 0 : (PRECIO + HORAS_CURSO * costo) * p;
+    Object.keys(ESC).forEach(function (k) {
+      var horas = h * 4 * ESC[k].ahorro * ESC[k].adop * p;
+      var plata = horas * costo;
+      $('r-' + k + '-h').textContent = num(horas) + ' h';
+      $('r-' + k + '-p').textContent = clp(plata);
+      if (PRECIO !== null) $('r-' + k + '-s').textContent = Math.ceil(inversion / (plata / 4)) + ' semanas';
+      $('r-' + k + '-a').textContent = clp(plata * 12 - inversion);
+      if (k === 'c') $('cu-aviso').hidden = plata * 12 >= inversion;
+      if (k === 'c') $('cierre-monto').textContent = clp(plata);
+    });
+  }
+  ['c-horas', 'c-personas'].forEach(function (id) { $(id).addEventListener('input', calcular); });
+  document.querySelectorAll('input[name="c-costo"]').forEach(function (r) { r.addEventListener('change', calcular); });
+  calcular();
+})();
 
-    <!-- PRICING / INVERSIÓN -->
-    <section id="inversion" class="py-12 sm:py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-                <h2 class="label-sec">Grupos de 10 a 15 personas</h2>
-                <p class="t-sec">Inversión del programa</p>
-            </div>
-
-            <div class="card-f-big rounded-3xl p-5 sm:p-10 relative mt-4">
-                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-blue text-white hover:bg-brand-purple hover:text-black text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 sm:px-4 py-1 rounded-full shadow-md whitespace-nowrap">
-                    Formato online en vivo
-                </div>
-
-                <div class="text-center space-y-4 mb-8">
-                    <p class="text-4xl sm:text-5xl font-medium text-slate-900 tracking-tighter">$350.000 <span class="text-lg text-slate-500 font-normal">CLP por persona</span></p>
-                    <p class="text-sm text-slate-600 font-medium">Programa completo de 4 horas</p>
-                    <p class="text-xs text-slate-500">Formación abierta. In company o grupos cerrados: a cotizar.</p>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700 my-8 py-6 border-y border-slate-100">
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 font-bold"></i>
-                        <span>Taller en vivo (4 h intensivas)</span>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 font-bold"></i>
-                        <span>2 agentes de IA funcionando</span>
-                    </div>                    
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 font-bold"></i>
-                        <span>Biblioteca de prompts</span>
-                    </div>                    
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="check" class="w-5 h-5 text-brand-purple shrink-0 font-bold"></i>
-                        <span>Diploma de participación</span>
-                    </div>
-                </div>
-
-                <a href="https://forms.gle/BTqtQtU5KLZSUWth7" target="_blank" rel="noopener noreferrer" class="btn btn-pri btn-block">
-                    Reservar mi cupo
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer data-componente="pie" data-nota="Google Workspace, Gmail, Google Docs y Google Calendar son marcas registradas de Google LLC." v-pre><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
+/* Botón fijo en el celular desde «Qué te llevas» hasta el cierre. */
+(function () {
+  var barra = document.getElementById('cu-barra'), desde = document.getElementById('te-llevas'), hasta = document.getElementById('cierre-titulo');
+  if (!barra || !desde || !('IntersectionObserver' in window)) return;
+  var pasado = false, final = false;
+  function pintar() { var v = pasado && !final; barra.classList.toggle('ver', v); barra.setAttribute('aria-hidden', v ? 'false' : 'true'); barra.querySelectorAll('a').forEach(function (a) { a.tabIndex = v ? 0 : -1; }); }
+  new IntersectionObserver(function (e) { pasado = e[0].boundingClientRect.top < 0 || e[0].isIntersecting; pintar(); }).observe(desde);
+  new IntersectionObserver(function (e) { final = e[0].isIntersecting; pintar(); }).observe(hasta);
+})();
+</script>
+<script src="assets/testimonios.js?v=12" data-base="" defer></script>
 <script src="assets/pie.js?v=5" data-base="" defer></script>
-
-    <!-- LOGICA VUE 3 -->
-    <script>
-        const { createApp, ref, computed, onMounted, onUnmounted, nextTick } = Vue;
-
-        createApp({
-            setup() {
-                const activeBloque = ref(0);
-                const menuOpen = ref(false);
-                const horasSemanales = ref(6);
-                const tamanoEquipo = ref(4);
-                const costoHora = ref(20000);
-
-                const demoPrompt = 'Cuando llegue un correo de un cliente, clasifícalo por urgencia y genera un borrador de respuesta en Gmail. No lo envíes: déjalo listo para que yo lo apruebe.';
-                const demoTyped = ref('');
-                const demoPhase = ref('idle');
-                const demoBuildIndex = ref(-1);
-                const demoRunIndex = ref(-1);
-                const demoCycle = ref(0);
-                let demoGeneration = 0;
-                let demoTimer = null;
-                let demoWaitResolve = null;
-
-                const demoBuildSteps = [
-                    { tool: 'Gmail', title: 'Activador: correo nuevo', desc: 'Se dispara al llegar un mensaje a la bandeja de entrada.', tone: 'bg-red-500' },
-                    { tool: 'Gemini', title: 'Analizar contenido', desc: 'Extrae cliente, plazo, urgencia y el pedido concreto.', tone: 'bg-brand-purple !text-black' },
-                    { tool: 'Gmail', title: 'Clasificar y etiquetar', desc: 'Aplica Urgente, Normal o Informativo según el análisis.', tone: 'bg-brand-blue' },
-                    { tool: 'Gmail', title: 'Redactar borrador', desc: 'Escribe una respuesta ejecutiva y la deja sin enviar.', tone: 'bg-emerald-600' }
-                ];
-
-                const demoRunSteps = [
-                    { label: 'Leyendo el correo en Gmail' },
-                    { label: 'Gemini detecta plazo: viernes / 09:00' },
-                    { label: 'Etiqueta aplicada: Urgente · Cliente' },
-                    { label: 'Borrador creado, pendiente de tu aprobación' }
-                ];
-
-                const demoWait = (ms) => new Promise((resolve) => {
-                    demoWaitResolve = resolve;
-                    demoTimer = setTimeout(() => {
-                        demoWaitResolve = null;
-                        resolve();
-                    }, ms);
-                });
-
-                const stopStudioDemo = () => {
-                    demoGeneration += 1;
-                    if (demoTimer) {
-                        clearTimeout(demoTimer);
-                        demoTimer = null;
-                    }
-                    if (demoWaitResolve) {
-                        const resolve = demoWaitResolve;
-                        demoWaitResolve = null;
-                        resolve();
-                    }
-                };
-
-                const runStudioDemo = async () => {
-                    const gen = ++demoGeneration;
-                    const alive = () => gen === demoGeneration;
-
-                    demoCycle.value += 1;
-                    demoTyped.value = '';
-                    demoPhase.value = 'typing';
-                    demoBuildIndex.value = -1;
-                    demoRunIndex.value = -1;
-
-                    for (let i = 1; i <= demoPrompt.length; i++) {
-                        if (!alive()) return;
-                        demoTyped.value = demoPrompt.slice(0, i);
-                        const ch = demoPrompt[i - 1];
-                        await demoWait(ch === ' ' ? 28 : 16);
-                    }
-
-                    if (!alive()) return;
-                    await demoWait(5000);
-                    demoPhase.value = 'building';
-
-                    for (let i = 0; i < demoBuildSteps.length; i++) {
-                        if (!alive()) return;
-                        demoBuildIndex.value = i;
-                        await demoWait(750);
-                    }
-
-                    if (!alive()) return;
-                    await demoWait(5000);
-                    demoPhase.value = 'running';
-
-                    for (let i = 0; i < demoRunSteps.length; i++) {
-                        if (!alive()) return;
-                        demoRunIndex.value = i;
-                        await demoWait(850);
-                    }
-
-                    if (!alive()) return;
-                    demoPhase.value = 'result';
-                    await demoWait(1400);
-                    if (!alive()) return;
-                    demoPhase.value = 'done';
-                };
-
-                const replayDemo = () => {
-                    stopStudioDemo();
-                    runStudioDemo();
-                };
-
-                const temario = ref([
-                    {
-                        titulo: "Bloque 1: Clasificación de correos y respuestas en Gmail",
-                        duracion: "2 horas",
-                        subtitulo: "Fundamentos y clasificación automática",
-                        temas: [
-                            "Diferencias clave entre cuentas personales, Google One y licencias de Google Workspace.",
-                            "Configuración del entorno de pruebas.",
-                            "Anatomía de un agente: disparadores, pasos y prompts estructurados.",
-                            "Laboratorio 1: Agente que analiza correos de Gmail, los clasifica por prioridad y genera borradores automáticos."
-                        ]
-                    },
-                    {
-                        titulo: "Bloque 2: Reuniones con Google Meet y Google Calendar",
-                        duracion: "2 horas",
-                        subtitulo: "De la reunión a la minuta y la agenda",
-                        temas: [
-                            "Laboratorio 2: Flujo automático que lee transcripciones de Google Meet desde Drive.",
-                            "Procesamiento con Gemini: resumen, tareas y compromisos.",
-                            "Minutas automáticas en Google Docs y compromisos agendados en Google Calendar.",                            
-                        ]
-                    }
-                ]);
-
-                const toggleBloque = (index) => {
-                    activeBloque.value = activeBloque.value === index ? null : index;
-                };
-
-                const horasAhorradasMes = computed(() => {
-                    return Math.round(horasSemanales.value * 4 * tamanoEquipo.value * 0.7);
-                });
-
-                const ahorroMensualFormateado = computed(() => {
-                    const total = horasAhorradasMes.value * costoHora.value;
-                    return total.toLocaleString('es-CL');
-                });
-
-                // Precio publicado en la sección Inversión: $350.000 CLP por persona
-                const PRECIO_POR_PERSONA = 350000;
-                const roiMultiplicador = computed(() => {
-                    const ahorro = horasAhorradasMes.value * costoHora.value;
-                    const inversion = PRECIO_POR_PERSONA * tamanoEquipo.value;
-                    return (ahorro / inversion).toFixed(1).replace('.', ',');
-                });
-
-                const closeMenuOnDesktop = () => {
-                    if (window.innerWidth > 820) menuOpen.value = false;
-                };
-
-                onMounted(() => {
-                    nextTick(() => {
-                        if (window.lucide) {
-                            window.lucide.createIcons();
-                        }
-                    });
-                    window.addEventListener('resize', closeMenuOnDesktop);
-                });
-
-                onUnmounted(() => {
-                    window.removeEventListener('resize', closeMenuOnDesktop);
-                    stopStudioDemo();
-                });
-
-                return {
-                    activeBloque,
-                    temario,
-                    toggleBloque,
-                    horasSemanales,
-                    tamanoEquipo,
-                    costoHora,
-                    horasAhorradasMes,
-                    ahorroMensualFormateado,
-                    roiMultiplicador,
-                    menuOpen,
-                    demoPrompt,
-                    demoTyped,
-                    demoPhase,
-                    demoBuildIndex,
-                    demoRunIndex,
-                    demoBuildSteps,
-                    demoRunSteps,
-                    demoCycle,
-                    replayDemo
-                };
-            }
-        }).mount('#app');
-    </script>
 </body>
 </html>
