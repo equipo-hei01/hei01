@@ -801,9 +801,9 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
     <!-- BUSCADOR DE NIVEL -->
     <div class="finder animate-on-scroll" id="buscador-nivel" role="group" aria-labelledby="finder-titulo">
-      <span class="pildora"><span class="punto" aria-hidden="true"></span>3 preguntas · 1 minuto</span>
-      <h3 class="finder-titulo" id="finder-titulo">Encuentra el nivel de tu equipo en 3 preguntas</h3>
-      <p class="finder-bajada">Responde con lo que pasa hoy en tu organización y te mostramos por dónde partir.</p>
+      <span class="pildora"><span class="punto" aria-hidden="true"></span>Hasta 7 preguntas · 1 minuto</span>
+      <h3 class="finder-titulo" id="finder-titulo">Encuentra tu nivel según lo que ya sabes hacer</h3>
+      <p class="finder-bajada">Respondes por ti o por la mayoría de tu equipo. Partimos por el primer escalón que todavía no dominan, porque sin lo básico lo siguiente satura.</p>
       <p class="finder-fallback">Elige tu nivel en la escalera de abajo.</p>
       <div class="finder-app" id="finder-app"></div>
     </div>
@@ -1924,52 +1924,44 @@ function updateBuilder() {
 }
 
 /* ===== BUSCADOR DE NIVEL ===== */
-const FINDER_QUESTIONS = [
-  { q: '¿Cómo usa IA hoy tu equipo?', opts: [
-    ['A', 'Casi nadie la usa'],
-    ['B', 'Algunos la prueban por su cuenta'],
-    ['C', 'La usan cada semana en su trabajo'],
-    ['D', 'Hay procesos que ya dependen de ella']
-  ]},
-  { q: '¿Quién se va a formar?', opts: [
-    ['A', 'Equipos operativos o administrativos'],
-    ['B', 'Jefaturas y líderes de equipo'],
-    ['C', 'Gerencia o directorio']
-  ]},
-  { q: '¿Qué necesitas lograr en 90 días?', opts: [
-    ['A', 'Que la usen con criterio en el día a día'],
-    ['B', 'Aplicarla a los procesos de cada área'],
-    ['C', 'Decidir rumbo, riesgo y retorno'],
-    ['D', 'Automatizar tareas con agentes']
-  ]}
+/* Primero lo básico: la persona responde qué SABE HACER hoy, escalón por escalón.
+   Su nivel es el primer escalón que todavía no domina («No estoy seguro» cuenta como no). */
+const FINDER_QUIEN = { q: '¿Para quién buscas la formación?', opts: [
+  ['O', 'Para mí o para mi equipo'],
+  ['E', 'Tengo que decidir cómo adoptar la IA en mi organización']
+]};
+const FINDER_PASOS = [
+  [0, '¿Sabes qué es la IA generativa, qué hace bien, en qué se equivoca y qué datos no debes darle?'],
+  [1, '¿Escribes tus prompts con una estructura (rol, contexto, tarea y formato) y los ajustas hasta que el resultado sirve?'],
+  [2, '¿Tienes un asistente propio que reutilizas, con instrucciones y archivos (un GPT, una Gem, un proyecto en Claude o un agente en Copilot)?'],
+  [3, '¿Tienes una tarea que se hace sola, con skills, conectores o tareas programadas?'],
+  [4, '¿Has automatizado un flujo con reglas fijas, por ejemplo con Google Apps Script?'],
+  [5, '¿Tus automatizaciones usan agentes de IA que redactan o analizan?']
 ];
+const FINDER_SN = [['S', 'Sí'], ['N', 'Todavía no'], ['?', 'No estoy seguro']];
 const FINDER_LEVELS = {
-  0: ['Punto de partida', 'Tu equipo parte de cero. Empieza por la historia y los fundamentos de la IA, y sigue con un primer taller práctico de prompting.'],
-  2: ['Asistentes personalizados', 'Tu equipo ya probó la IA. Toca crear asistentes propios para las tareas que se repiten.'],
-  3: ['Construcción de sistemas con IA', 'Tu equipo ya la usa cada semana. Toca convertir sus tareas en sistemas que trabajan solos.'],
-  E: ['IA para Ejecutivos', 'Quien decide necesita rumbo, retorno y reglas claras antes de seguir sumando herramientas. Parte con la formación ejecutiva.'],
-  5: ['Hiperautomatizaciones', 'Tu equipo está listo para automatizar con agentes de IA, sin código, con Google Workspace Studio.']
+  0: ['Punto de partida', 'Antes de usar más la IA, conviene entender qué es y cómo cuidarte. Empieza por la historia y los fundamentos.'],
+  1: ['Prompting', 'Ya conoces la IA. El siguiente paso es pedir bien: una estructura de prompt que funcione a la primera. Es la base de todo lo demás.'],
+  2: ['Asistentes personalizados', 'Ya pides bien. Ahora toca crear un asistente propio para las tareas que repites.'],
+  3: ['Construcción de sistemas con IA', 'Ya tienes asistentes. El siguiente paso es convertir una tarea en un sistema que trabaja solo.'],
+  4: ['Automatizaciones', 'Ya tienes sistemas. Toca automatizar flujos con reglas, con Google Apps Script y la IA como copiloto.'],
+  5: ['Hiperautomatizaciones', 'Ya automatizas. Ahora toca sumar agentes de IA que redactan y analizan, sin código.'],
+  6: ['Agentes autónomos', 'Ya tienes automatizaciones con IA. El siguiente paso son tus propios agentes coordinados en un plugin de Claude.'],
+  E: ['IA para Ejecutivos', 'Quien decide necesita rumbo, reglas claras y un plan para sumar a toda la organización, técnicos y no técnicos. Parte con la formación ejecutiva.']
 };
-/* P1 manda */
-function finderLevel(a) {
-  const [p1, p2, p3] = a;
-  if (p1 === 'A') return 0;
-  if (p1 === 'B') return 2;
-  if (p1 === 'C') return p3 === 'D' ? 5 : (p3 === 'C' || p2 === 'C') ? 'E' : 3;
-  if (p3 === 'C') return 'E';
-  if (p2 === 'C' && (p3 === 'B' || p3 === 'D')) return 'E';
-  return 5;
+const finder = { step: 0, answers: [], result: null, pointer: false, timer: null };
+function finderItem(i) {
+  if (i === 0) return { q: FINDER_QUIEN.q, opts: FINDER_QUIEN.opts };
+  return { q: FINDER_PASOS[i - 1][1], opts: FINDER_SN };
 }
-const finder = { step: 0, answers: [null, null, null], result: null, pointer: false, timer: null };
-
 function finderRender() {
   const app = document.getElementById('finder-app');
   if (!app) return;
-  if (finder.result) { finderRenderResult(app); return; }
-  const i = finder.step, item = FINDER_QUESTIONS[i], last = i === FINDER_QUESTIONS.length - 1;
+  if (finder.result !== null) { finderRenderResult(app); return; }
+  const i = finder.step, item = finderItem(i), total = FINDER_PASOS.length + 1;
   app.innerHTML = `
-    <div class="finder-meta" id="finder-count">Pregunta ${i + 1} de 3</div>
-    <div class="barra-progreso" role="progressbar" aria-label="Avance del buscador" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${i + 1}"><i style="transform:scaleX(${(i + 1) / 3})"></i></div>
+    <div class="finder-meta" id="finder-count">${i === 0 ? 'Para empezar' : 'Lo que ya sabes hacer · ' + i + ' de ' + FINDER_PASOS.length}</div>
+    <div class="barra-progreso" role="progressbar" aria-label="Avance del buscador" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${i + 1}"><i style="transform:scaleX(${(i + 1) / total})"></i></div>
     <fieldset class="finder-fs">
       <legend>${item.q}</legend>
       <div class="finder-opts">
@@ -1978,14 +1970,17 @@ function finderRender() {
     </fieldset>
     <div class="finder-nav">
       ${i > 0 ? '<button type="button" class="btn-ter" data-finder="back">← Atrás</button>' : '<span></span>'}
-      <button type="button" class="btn btn-sec" data-finder="next"${finder.answers[i] ? '' : ' disabled'}>${last ? 'Ver mi nivel' : 'Siguiente'}</button>
+      <button type="button" class="btn btn-sec" data-finder="next"${finder.answers[i] ? '' : ' disabled'}>Siguiente</button>
     </div>`;
 }
 function finderNext() {
   clearTimeout(finder.timer);
-  if (!finder.answers[finder.step]) return;
-  if (finder.step < FINDER_QUESTIONS.length - 1) { finder.step++; finderRender(); return; }
-  finder.result = finderLevel(finder.answers);
+  const i = finder.step, a = finder.answers[i];
+  if (!a) return;
+  if (i === 0 && a === 'E') finder.result = 'E';
+  else if (i > 0 && a !== 'S') finder.result = FINDER_PASOS[i - 1][0];
+  else if (i === FINDER_PASOS.length) finder.result = 6;
+  else { finder.step++; finderRender(); return; }
   finderRender();
   const t = document.getElementById('finder-nivel');
   if (t) t.focus({preventScroll: true});
@@ -1997,8 +1992,8 @@ function finderRenderResult(app) {
   const titulo = n === 'E' ? 'Primero, alinear a los ejecutivos · ' + data[0] : (n === 0 ? data[0] : 'Nivel ' + n + ' · ' + data[0]);
   app.innerHTML = `
     <div class="finder-result" role="status" aria-live="polite">
-      <div class="level-badge finder-badge ${cls}" aria-hidden="true">${n}</div>
-      <span class="pildora">Te recomendamos</span>
+      <div class="level-badge finder-badge ${cls}" aria-hidden="true">${n === 'E' ? 'E' : n}</div>
+      <span class="pildora">Te recomendamos partir aquí</span>
       <h4 class="finder-nivel" id="finder-nivel" tabindex="-1">${titulo}</h4>
       <p class="finder-frase">${data[1]}</p>
       <div class="finder-acciones">
@@ -2027,6 +2022,7 @@ function initFinder() {
   app.addEventListener('change', e => {
     if (!e.target.matches('input[type=radio]')) return;
     finder.answers[finder.step] = e.target.value;
+    finder.answers.length = finder.step + 1;
     const next = app.querySelector('[data-finder="next"]');
     if (next) next.disabled = false;
     clearTimeout(finder.timer);
@@ -2038,7 +2034,7 @@ function initFinder() {
     const act = b.dataset.finder;
     if (act === 'next') finderNext();
     else if (act === 'back') { clearTimeout(finder.timer); finder.step = Math.max(0, finder.step - 1); finderRender(); }
-    else if (act === 'restart') { finder.step = 0; finder.answers = [null, null, null]; finder.result = null; finderRender(); const c = document.querySelector('#finder-app input'); if (c) c.focus({preventScroll: true}); }
+    else if (act === 'restart') { finder.step = 0; finder.answers = []; finder.result = null; finderRender(); const c = document.querySelector('#finder-app input'); if (c) c.focus({preventScroll: true}); }
     else if (act === 'go') finderGo();
   });
 }
