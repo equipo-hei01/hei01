@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude para profesionales: del prompt al sistema | HEI01</title>
+<meta name="description" content="Taller de 4 horas para convertir una tarea que repites en un sistema con Claude: proyecto, skill, conectores, artefacto y tarea programada. $350.000 CLP.">
+<link rel="icon" type="image/svg+xml" href="assets/marca/hei01-icono.svg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" href="recursos/fondo.webp">
+<link rel="stylesheet" href="assets/fondo-portada.css?v=32">
+<link rel="stylesheet" href="assets/pie.css?v=5">
+<link rel="stylesheet" href="assets/testimonios.css?v=5">
+<link rel="canonical" href="https://hei01.com/claude-para-profesionales.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hei01.com/claude-para-profesionales.html">
+<meta property="og:title" content="Claude para profesionales: del prompt al sistema | HEI01">
+<meta property="og:description" content="Taller de 4 horas para convertir una tarea que repites en un sistema con Claude: proyecto, skill, conectores, artefacto y tarea programada. $350.000 CLP.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://hei01.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude para profesionales: del prompt al sistema | HEI01">
+<meta name="twitter:description" content="Taller de 4 horas para convertir una tarea que repites en un sistema con Claude: proyecto, skill, conectores, artefacto y tarea programada. $350.000 CLP.">
+<meta name="twitter:image" content="https://hei01.com/og-image.png">
+<script src="assets/analitica.js?v=4" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portada.css?v=37">
+<link rel="stylesheet" href="assets/menu-movil.css?v=3">
+<script src="assets/fondo-portada.js?v=3" defer></script>
+<script src="assets/menu-movil.js?v=2" defer></script>
+<style>
+/* Plantilla de página de curso (11 bloques). El resto de los estilos viene de portada.css. */
+.cu-escena{list-style:none;margin:0;padding:0;border-top:1px solid var(--g2)}
+.cu-escena li{padding:16px 0;border-bottom:1px solid var(--g2);font-size:18px;line-height:1.5}
+.cu-cuenta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:36px;padding:28px 30px;border-radius:20px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-cuenta strong{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.cu-cuenta span{color:var(--g5);font-size:17px}
+.cu-antesdespues{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cu-col{padding:26px;border-radius:18px;border:1px solid var(--g2);background:var(--blanco)}
+.cu-col.despues{border-color:var(--negro);background:var(--negro);color:#fff}
+.cu-col .etiqueta{margin-bottom:12px}.cu-col.despues .etiqueta{color:var(--coral)}
+.cu-col ul{margin:0;padding-left:18px;line-height:1.6;font-size:16px}.cu-col li+li{margin-top:6px}
+.cu-piezas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:36px 0 0;padding:0;list-style:none}
+.cu-piezas li{padding:18px 16px;border-radius:16px;background:var(--g1)}
+.cu-piezas strong{display:block;font-weight:600;margin-bottom:6px}
+.cu-piezas span{color:var(--g5);font-size:15px;line-height:1.5}
+.cu-ejemplos{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.cu-ejemplos li{padding:22px 24px;border-radius:16px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-ejemplos strong{display:block;font-weight:500;margin-bottom:6px}
+.cu-ejemplos span{color:var(--g5);font-size:16px}
+.cu-calc{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.cu-campos{display:grid;gap:22px;padding:28px;border-radius:20px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-campos label{display:block;font-weight:500;margin-bottom:8px}
+.cu-campos .ayuda{display:block;color:var(--g4);font-size:14px;font-weight:400;margin-top:2px}
+.cu-rango{display:flex;align-items:center;gap:14px}
+.cu-rango input{flex:1;accent-color:var(--negro);min-height:44px}
+.cu-rango output{min-width:64px;text-align:right;font-size:20px;font-variant-numeric:tabular-nums}
+.cu-tramos{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.cu-tramos legend{font-weight:500;margin-bottom:8px;padding:0}
+.cu-tramos label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--g2);border-radius:999px;cursor:pointer;font-weight:400;margin:0}
+.cu-tramos input{accent-color:var(--negro)}
+.cu-tramos label:has(input:checked){border-color:var(--negro);background:var(--g1)}
+.cu-res{display:grid;gap:14px}
+.cu-esc{padding:24px 26px;border-radius:18px;border:1px solid var(--g2);background:var(--blanco)}
+.cu-esc.prob{background:var(--negro);border-color:var(--negro);color:#fff}
+.cu-esc .etiqueta{margin-bottom:10px}.cu-esc.prob .etiqueta{color:var(--coral)}
+.cu-esc dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 20px;margin:0}
+.cu-esc dt{font-size:13px;color:var(--g4)}.cu-esc.prob dt{color:#c9c9d1}
+.cu-esc dd{margin:2px 0 0;font-size:clamp(1.3rem,2.6vw,1.7rem);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cu-nota{font-size:14px;color:var(--g4);margin-top:6px}
+.cu-fuente{margin-top:32px;padding:24px 26px;border-radius:16px;background:var(--g1)}
+.oscuro .cu-fuente{background:var(--blanco)}
+.cu-fuente h3{font-size:1.05rem;margin-bottom:10px}
+.cu-fuente p{color:var(--g5);font-size:15px;line-height:1.6}.cu-fuente p+p{margin-top:10px}
+.cu-fuente a{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.cu-metodo{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.cu-metodo img{width:100%;height:auto;border-radius:18px}
+.cu-cifras{display:flex;flex-wrap:wrap;gap:12px 32px;margin:24px 0}
+.cu-cifras p{font-size:15px;color:var(--g5)}.cu-cifras strong{display:block;font-size:clamp(2rem,4vw,2.6rem);font-weight:400;letter-spacing:-.03em;color:var(--negro);line-height:1.1}
+.cu-temario{border-top:1px solid var(--g2)}
+.cu-temario div{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--g2)}
+.cu-temario .h{color:var(--g4);font-variant-numeric:tabular-nums}
+.cu-temario .m{font-weight:600}
+.cu-dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cu-caja{padding:26px;border-radius:18px;background:var(--blanco);box-shadow:var(--sombra)}
+.cu-caja .etiqueta{margin-bottom:10px}
+.cu-caja ul{margin:0;padding-left:18px;color:var(--g5);line-height:1.6}.cu-caja li+li{margin-top:6px}
+.cu-fecha{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:8px 0 0}
+.cu-fecha dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--g4);margin-bottom:4px}
+.cu-fecha dd{font-size:17px;margin:0}
+.cu-espera-btn{font:inherit}
+[hidden]{display:none!important}
+.cu-caja a{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+.cu-siguiente{margin-top:28px;color:var(--g4);font-size:15px}
+.cu-siguiente a{color:inherit}
+.cu-barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--negro);color:#fff;box-shadow:var(--sombra-alta);transform:translateY(140%);transition:transform .3s}
+.cu-barra.ver{transform:none}
+.cu-barra span{font-size:14px;line-height:1.3}
+.cu-barra a{flex-shrink:0;padding:10px 16px;border-radius:999px;background:var(--coral);color:var(--negro);font-weight:600;font-size:15px;text-decoration:none}
+@media (max-width:860px){.cu-antesdespues,.cu-calc,.cu-metodo,.cu-dos,.cu-ejemplos{grid-template-columns:1fr}.cu-piezas{grid-template-columns:1fr 1fr}.cu-barra{display:flex}}
+@media (max-width:480px){.cu-piezas{grid-template-columns:1fr}.cu-temario div{grid-template-columns:1fr;gap:4px}.cu-esc dl{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cu-barra{transition:none}}
+@media print{.fondo-portada,.nav-pill,.cu-barra,footer,[data-componente]{display:none!important}.pag-sec{padding:24px 0}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "Organization", "@id": "https://hei01.com/#organizacion", "name": "HEI01", "url": "https://hei01.com/"},
+  {
+   "@type": "Course",
+   "@id": "https://hei01.com/claude-para-profesionales.html#curso",
+   "name": "Claude para profesionales",
+   "description": "Taller presencial de 4 horas para quienes ya usan Claude a diario: cada persona convierte una tarea que repite en un sistema con proyecto, skill, conectores, artefacto y tarea programada.",
+   "url": "https://hei01.com/claude-para-profesionales.html",
+   "inLanguage": "es-CL",
+   "provider": {"@id": "https://hei01.com/#organizacion"},
+   "timeRequired": "PT4H",
+   "educationalLevel": "Nivel 3 · Construcción de sistemas con IA",
+   "teaches": ["Proyectos de Claude", "Skills", "MCP y conectores", "Artefactos", "Tareas programadas"],
+   "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Presencial",
+    "startDate": "2026-12-18T14:00:00-03:00",
+    "endDate": "2026-12-18T18:00:00-03:00",
+    "location": {"@type": "Place", "name": "La Pastora 128", "address": {"@type": "PostalAddress", "streetAddress": "La Pastora 128", "addressLocality": "Santiago", "addressCountry": "CL"}}
+   },
+   "offers": {"@type": "Offer", "category": "Formación abierta", "price": "350000", "priceCurrency": "CLP", "url": "https://hei01.com/claude-para-profesionales.html"}
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://hei01.com/claude-para-profesionales.html#faq",
+   "inLanguage": "es-CL",
+   "mainEntity": [
+    {"@type": "Question", "name": "¿Necesito saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todo se hace dentro de Claude, sin código. Lo que sí necesitas es usar Claude a diario y saber pedirle bien las cosas."}},
+    {"@type": "Question", "name": "¿Qué plan de Claude necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Una cuenta de Claude con plan pagado. Algunas funciones, como los conectores y las tareas programadas, dependen de tu plan y de los permisos de tu organización."}},
+    {"@type": "Question", "name": "¿Cuánto cuesta y cuánto dura?", "acceptedAnswer": {"@type": "Answer", "text": "$350.000 CLP por persona en formación abierta. Son 4 horas presenciales, en grupos de 10 a 15 personas con 2 facilitadores. In company y grupos cerrados se cotizan."}},
+    {"@type": "Question", "name": "¿Qué pasa si no puedo el 18 de diciembre?", "acceptedAnswer": {"@type": "Answer", "text": "Te anotas en la lista de espera y te avisamos por correo cuando abramos la próxima fecha."}},
+    {"@type": "Question", "name": "¿Puedo hacerla con mi equipo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En la versión para tu equipo los ejercicios usan tareas de gestión de jefaturas y líderes, como el seguimiento semanal o el reporte a gerencia. Se cotiza en una sesión ejecutiva."}}
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://hei01.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Formaciones", "item": "https://hei01.com/formaciones.html"},
+    {"@type": "ListItem", "position": 3, "name": "Claude para profesionales", "item": "https://hei01.com/claude-para-profesionales.html"}
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<div class="fondo-portada" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="recursos/fondo.webp"><source src="recursos/fondo.mp4" type="video/mp4"></video><div class="media-luna"></div></div>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5G4MFF75" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+
+<nav class="nav-pill" aria-label="Principal">
+  <a href="./" class="nav-logo" aria-label="HEI01, ir al inicio"><img src="assets/marca/hei01-compacto.svg" alt="HEI01" width="96" height="32"></a>
+  <div class="nav-links">
+    <a href="./" class="nav-link">Inicio</a><a href="consultoria.html" class="nav-link">Consultoría</a>
+    <a href="formaciones.html" class="nav-link active" aria-current="page">Formaciones</a>
+    <a href="conferencias.html" class="nav-link">Conferencias</a>
+    <a href="quienes-somos.html" class="nav-link">Quiénes somos</a>
+    <a href="recursos/" class="nav-link">Recursos</a>
+    <a href="contact/" class="btn btn-pri nav-cta">Agendar sesión →</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-drop" aria-label="Menú"><svg class="ico-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="ico-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="nav-drop" id="nav-drop" aria-label="Menú móvil" hidden><a href="./">Inicio</a><a href="consultoria.html">Consultoría</a><a href="formaciones.html" aria-current="page">Formaciones</a><a href="conferencias.html">Conferencias</a><a href="quienes-somos.html">Quiénes somos</a><a href="recursos/">Recursos</a><a href="contact/" class="nav-drop-cta">Agendar sesión →</a></nav>
+</nav>
+
+<main class="pag">
+
+<!-- 1 · La promesa -->
+<section class="pag-hero" aria-labelledby="pag-titulo">
+  <div class="contenedor pag-in">
+    <p class="migas-pag"><a href="./">Inicio</a> · <a href="formaciones.html">Formaciones</a> · Claude para profesionales</p>
+    <p class="etiqueta">Nivel 3 · Construcción de sistemas con IA</p>
+    <h1 id="pag-titulo" class="headline">Esa tarea que repites cada semana, hazla por última vez.</h1>
+    <p class="que-es-texto">Claude para profesionales es un taller presencial de 4 horas, manos a la obra. Traes una tarea real de tu trabajo y sales con un sistema en Claude que la hace como tú. Tú revisas y decides.</p>
+    <dl class="pag-datos" style="margin-top:32px">
+      <div><dt>Próxima fecha</dt><dd data-hasta="2026-12-18">Viernes 18 de diciembre, 14:00 a 18:00</dd><dd data-despues hidden>Lista de espera abierta</dd></div>
+      <div><dt>Grupos</dt><dd>De 10 a 15 personas, con 2 facilitadores.</dd></div>
+      <div><dt>Valor</dt><dd>$350.000 CLP por persona.</dd></div>
+    </dl>
+    <p class="pag-cta"><a href="https://luma.com/y8bicmzv" class="btn btn-pri" target="_blank" rel="noopener" data-hasta="2026-12-18">Reservar mi cupo · 18 de diciembre →</a><a href="#reservar" class="btn btn-pri" data-despues hidden>Quiero que me avisen →</a> <a class="enlace" href="#retorno">Calcular cuánto recupero</a></p>
+  </div>
+</section>
+
+<!-- 2 · ¿Te pasa esto? -->
+<section class="pag-sec oscuro" aria-labelledby="pasa-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">¿Te pasa esto?</p>
+    <h2 id="pasa-titulo" class="headline">Es lunes. Abres Claude y, otra vez, empiezas de cero.</h2>
+    <ul class="cu-escena">
+      <li>Pegas el mismo contexto de siempre.</li>
+      <li>Explicas, de nuevo, cómo te gusta el formato.</li>
+      <li>Corriges lo que ya corregiste la semana pasada.</li>
+      <li>Y copias el resultado a otro lado, a mano.</li>
+    </ul>
+    <div class="cu-cuenta"><strong>16 horas al año</strong><span>Son 20 minutos cada vez, 48 semanas al año, en una sola tarea. ¿Cuántas tienes así?</span></div>
+  </div>
+</section>
+
+<!-- 3 · Qué te llevas implementado -->
+<section class="pag-sec" id="te-llevas" aria-labelledby="llevas-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Qué te llevas implementado</p>
+    <h2 id="llevas-titulo" class="headline">Ya sabes pedirle a Claude. Ahora deja de tener que pedírselo.</h2>
+    <div class="cu-antesdespues">
+      <div class="cu-col">
+        <p class="etiqueta">Antes</p>
+        <ul>
+          <li>Cada vez explicas el contexto desde cero.</li>
+          <li>Tu forma de hacerlo vive solo en tu cabeza.</li>
+          <li>Buscas los datos en el correo, Drive o planillas.</li>
+          <li>El resultado queda en el chat y lo copias a mano.</li>
+          <li>Tienes que acordarte de hacerlo.</li>
+        </ul>
+      </div>
+      <div class="cu-col despues">
+        <p class="etiqueta">Después</p>
+        <ul>
+          <li>El contexto vive en un proyecto.</li>
+          <li>Tu método queda en una skill que Claude aplica cada vez.</li>
+          <li>Los datos llegan solos con un conector.</li>
+          <li>El entregable sale como artefacto, listo para compartir.</li>
+          <li>La tarea corre sola en el horario que defines, si tu plan lo permite.</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="cu-piezas" aria-label="Las cinco piezas de tu sistema">
+      <li><strong>Proyecto</strong><span>Tu tarea con memoria propia.</span></li>
+      <li><strong>Skill</strong><span>Tu forma de hacerla, reutilizable.</span></li>
+      <li><strong>Conectores</strong><span>Claude trabaja con tus datos reales.</span></li>
+      <li><strong>Artefacto</strong><span>Un documento, tablero o página.</span></li>
+      <li><strong>Tarea programada</strong><span>La rutina vuelve sola.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · Así se ve en tu trabajo -->
+<section class="pag-sec oscuro" aria-labelledby="ejemplos-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Así se ve en tu trabajo</p>
+    <h2 id="ejemplos-titulo" class="headline">Una tarea hoy. Después, la que sigue con el mismo método.</h2>
+    <ul class="cu-ejemplos">
+      <li><strong>Reporte semanal</strong><span>Lee tus planillas y te deja el reporte con tu formato cada lunes.</span></li>
+      <li><strong>Comparación de propuestas</strong><span>Revisa cada propuesta con tus criterios y te entrega la tabla para decidir.</span></li>
+      <li><strong>Resumen de seguimiento</strong><span>Junta avances, bloqueos y compromisos en un solo resumen.</span></li>
+      <li><strong>Preparación de reuniones</strong><span>Llegas con los acuerdos anteriores y los temas pendientes ordenados.</span></li>
+    </ul>
+    <p class="cu-siguiente">Te llevas también una guía para replicar el sistema con tu siguiente tarea.</p>
+  </div>
+</section>
+
+<!-- 5 · Calcula tu retorno -->
+<section class="pag-sec" id="retorno" aria-labelledby="retorno-titulo">
+  <div class="contenedor pag-in">
+    <div>
+      <p class="etiqueta">Calcula tu retorno</p>
+      <h2 id="retorno-titulo" class="headline">¿Cuánto te cuesta seguir haciéndola a mano?</h2>
+    </div>
+    <div class="cu-calc">
+      <form class="cu-campos" id="calc" onsubmit="return false" aria-label="Datos para calcular el retorno">
+        <div>
+          <label for="c-horas">Horas a la semana en tareas que repites<span class="ayuda">Reportes, resúmenes, comparaciones, preparación de reuniones.</span></label>
+          <div class="cu-rango"><input type="range" id="c-horas" min="1" max="20" value="4"><output for="c-horas" id="o-horas">4 h</output></div>
+        </div>
+        <div>
+          <label for="c-personas">Personas que harían el taller</label>
+          <div class="cu-rango"><input type="range" id="c-personas" min="1" max="15" value="1"><output for="c-personas" id="o-personas">1</output></div>
+        </div>
+        <fieldset class="cu-tramos">
+          <legend>Costo de una hora de trabajo</legend>
+          <label><input type="radio" name="c-costo" value="12000"> Analista · $12.000</label>
+          <label><input type="radio" name="c-costo" value="20000" checked> Jefatura · $20.000</label>
+          <label><input type="radio" name="c-costo" value="35000"> Directivo · $35.000</label>
+        </fieldset>
+      </form>
+      <div class="cu-res" aria-live="polite">
+        <div class="cu-esc">
+          <p class="etiqueta">Escenario conservador</p>
+          <dl>
+            <div><dt>Horas que recuperas al mes</dt><dd id="r-c-h">–</dd></div>
+            <div><dt>Plata que recuperas al mes</dt><dd id="r-c-p">–</dd></div>
+            <div><dt>Recuperas la inversión en</dt><dd id="r-c-s">–</dd></div>
+            <div><dt>Retorno en 12 meses</dt><dd id="r-c-a">–</dd></div>
+          </dl>
+        </div>
+        <div class="cu-esc prob">
+          <p class="etiqueta">Escenario probable</p>
+          <dl>
+            <div><dt>Horas que recuperas al mes</dt><dd id="r-p-h">–</dd></div>
+            <div><dt>Plata que recuperas al mes</dt><dd id="r-p-p">–</dd></div>
+            <div><dt>Recuperas la inversión en</dt><dd id="r-p-s">–</dd></div>
+            <div><dt>Retorno en 12 meses</dt><dd id="r-p-a">–</dd></div>
+          </dl>
+        </div>
+        <p class="cu-nota">Estimación con supuestos a la vista. La inversión suma el valor del taller y tus 4 horas en la sala.</p>
+      </div>
+    </div>
+    <div class="cu-fuente">
+      <h3>De dónde sale este número</h3>
+      <p><strong>Ahorro: 40% (conservador) y 60% (probable) del tiempo de la tarea.</strong> Anthropic analizó 100.000 conversaciones reales y estimó que Claude reduce el tiempo de las tareas en cerca de 80%. Cuidado: ese tiempo lo estimó Claude, no se midió, y el estudio lo hizo la misma empresa que hace Claude. Por eso usamos la mitad o menos. <a href="https://www.anthropic.com/research/estimating-productivity-gains" target="_blank" rel="noopener">Anthropic, «Estimating AI productivity gains», 2025</a>.</p>
+      <p><strong>Adopción: 40% (conservador) y 60% (probable).</strong> No todas las personas que aprenden una herramienta la usan después. En un experimento con más de 6.000 personas de 56 empresas, cerca del 40% de quienes tenían Copilot lo usó con regularidad durante 6 meses. <a href="https://arxiv.org/abs/2504.11443" target="_blank" rel="noopener">Dillon y otros, «Early Impacts of M365 Copilot», 2025</a>.</p>
+      <p><strong>La cuenta:</strong> horas a la semana × 4 × ahorro × adopción × personas × costo por hora.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Cómo lo vas a lograr -->
+<section class="pag-sec oscuro" aria-labelledby="metodo-titulo">
+  <div class="contenedor pag-in">
+    <div class="cu-metodo">
+      <div>
+        <p class="etiqueta">Cómo lo vas a lograr</p>
+        <h2 id="metodo-titulo" class="headline">Nadie avanza solo.</h2>
+        <div class="cu-cifras">
+          <p><strong>70%</strong>práctica con tu propia tarea</p>
+          <p><strong>2</strong>facilitadores en la sala</p>
+          <p><strong>10 a 15</strong>personas por grupo</p>
+        </div>
+        <ul class="cu-escena">
+          <li>Haces cada ejercicio en el momento, con tu propia tarea.</li>
+          <li>Si te trabas, un facilitador te ayuda ahí mismo.</li>
+          <li>Avanzamos juntos: nadie pasa al paso siguiente solo.</li>
+          <li>Terminas con tu sistema funcionando, no con apuntes.</li>
+        </ul>
+      </div>
+      <img src="assets/eventos/taller-practico.webp" alt="Participantes trabajando en sus computadores durante un taller de HEI01" width="1260" height="840" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Temario -->
+<section class="pag-sec" id="temario" aria-labelledby="temario-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Temario completo</p>
+    <h2 id="temario-titulo" class="headline">4 horas, 5 capacidades, un sistema propio.</h2>
+    <div class="cu-temario" role="list">
+      <div role="listitem"><span class="h">0:00–0:20</span><span><span class="m">Encuadre.</span> Cada persona define la tarea que va a dejar de hacer a mano.</span></div>
+      <div role="listitem"><span class="h">0:20–0:55</span><span><span class="m">01 · Proyectos.</span> Creas tu proyecto con el contexto y los archivos que hoy pegas cada vez.</span></div>
+      <div role="listitem"><span class="h">0:55–1:40</span><span><span class="m">02 · Skills.</span> Conviertes tu forma de hacerlo en pasos, criterios y formato, y lo pruebas.</span></div>
+      <div role="listitem"><span class="h">1:40–1:55</span><span><span class="m">Pausa.</span></span></div>
+      <div role="listitem"><span class="h">1:55–2:35</span><span><span class="m">03 · MCP y conectores.</span> Conectas Claude a tu correo, Drive o planillas.</span></div>
+      <div role="listitem"><span class="h">2:35–3:10</span><span><span class="m">04 · Artefactos.</span> Llevas el resultado a un documento, tablero o página.</span></div>
+      <div role="listitem"><span class="h">3:10–3:40</span><span><span class="m">05 · Tareas programadas.</span> Dejas la rutina corriendo en el horario que defines.</span></div>
+      <div role="listitem"><span class="h">3:40–4:00</span><span><span class="m">Cierre.</span> Muestras tu sistema y eliges tu siguiente tarea.</span></div>
+    </div>
+    <p class="pag-cta"><button type="button" class="enlace cu-espera-btn" onclick="window.print()" style="background:none;border:0;padding:0;cursor:pointer">Guardar esta página en PDF para tu jefatura</button></p>
+  </div>
+</section>
+
+<!-- 8 · Prueba -->
+<section class="pag-sec oscuro" aria-labelledby="prueba-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Quién te acompaña</p>
+    <h2 id="prueba-titulo" class="headline">+600 personas formadas en IA en 2026.</h2>
+    <p class="que-es-texto">Facilita Heileen Goodson, CAIO de HEI01, con 17 años de trayectoria en transformación digital, junto a un segundo facilitador en la sala. Esta es la 7.ª edición del taller.</p>
+  </div>
+</section>
+<section data-componente="testimonios" data-grupo="claude" id="reservar"></section>
+
+<!-- 9 · Para quién -->
+<section class="pag-sec" aria-labelledby="quien-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">¿Es para ti?</p>
+    <h2 id="quien-titulo" class="headline">No vienes a ver una demo. Vienes con tu tarea.</h2>
+    <div class="cu-dos">
+      <div class="cu-caja">
+        <p class="etiqueta">Es para ti si traes una tarea que…</p>
+        <ul>
+          <li>Repites cada semana, cada mes o con cada caso.</li>
+          <li>Sabes hacer y sabes cuándo queda bien.</li>
+          <li>Tiene datos: archivos, planillas o apps que conectaremos.</li>
+        </ul>
+      </div>
+      <div class="cu-caja">
+        <p class="etiqueta">No es para ti si…</p>
+        <ul>
+          <li>Estás dando tus primeros pasos con IA. Parte por el <a href="formaciones.html#formaciones-organizacion">nivel 1, Prompting</a>.</li>
+          <li>Buscas inspiración, sin manos a la obra.</li>
+          <li>No tienes una tarea concreta que traer.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Qué necesitas y preguntas -->
+<section id="preguntas" class="faq" aria-labelledby="faq-titulo">
+  <div class="contenedor faq-in">
+    <p class="etiqueta">Qué necesitas y preguntas frecuentes</p>
+    <h2 id="faq-titulo" class="headline">Trae tu computador, tu cuenta de Claude y tu tarea.</h2>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Necesito saber programar?</h3>
+      <p class="faq-a">No. Todo se hace dentro de Claude, sin código. Lo que sí necesitas es usar Claude a diario y saber pedirle bien las cosas.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Qué plan de Claude necesito?</h3>
+      <p class="faq-a">Una cuenta de Claude con plan pagado. Algunas funciones, como los conectores y las tareas programadas, dependen de tu plan y de los permisos de tu organización.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Cuánto cuesta y cuánto dura?</h3>
+      <p class="faq-a">$350.000 CLP por persona en formación abierta. Son 4 horas presenciales, en grupos de 10 a 15 personas con 2 facilitadores. In company y grupos cerrados se cotizan.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Qué pasa si no puedo el 18 de diciembre?</h3>
+      <p class="faq-a">Te anotas en la lista de espera y te avisamos por correo cuando abramos la próxima fecha.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">¿Puedo hacerla con mi equipo?</h3>
+      <p class="faq-a">Sí. En la versión para tu equipo los ejercicios usan tareas de gestión de jefaturas y líderes, como el seguimiento semanal o el reporte a gerencia. Se cotiza en una <a href="contact/?opcion=formacion">sesión ejecutiva</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Cierre -->
+<section class="pag-sec pag-cierre" aria-labelledby="cierre-titulo">
+  <div class="contenedor pag-in">
+    <p class="etiqueta">Reserva tu cupo</p>
+    <h2 id="cierre-titulo" class="headline">Cada mes que esperas, sigues pagando esa tarea a mano.</h2>
+    <p class="que-es-texto" id="cierre-costo">Con los datos de la calculadora, son <strong id="cierre-monto">–</strong> al mes en el escenario conservador.</p>
+    <dl class="cu-fecha">
+      <div><dt>Fecha</dt><dd data-hasta="2026-12-18">Viernes 18 de diciembre, 14:00 a 18:00</dd><dd data-despues hidden>Próxima fecha por anunciar</dd></div>
+      <div><dt>Lugar</dt><dd>La Pastora 128, Santiago</dd></div>
+      <div><dt>Valor</dt><dd>$350.000 CLP por persona</dd></div>
+      <div><dt>Grupo</dt><dd>10 a 15 personas</dd></div>
+    </dl>
+    <p class="pag-cta"><a href="https://luma.com/y8bicmzv" class="btn btn-pri" target="_blank" rel="noopener" data-hasta="2026-12-18">Reservar mi cupo →</a><a href="#reservar" class="btn btn-pri" data-despues hidden>Quiero que me avisen →</a> <a class="enlace" href="contact/?opcion=formacion">Cotizar para mi equipo</a></p>
+    <p class="cu-siguiente">Siguiente escalón de la ruta: <a href="formaciones.html#formaciones-organizacion">nivel 4, Automatizaciones</a>.</p>
+  </div>
+</section>
+
+<div class="cu-barra" id="cu-barra" aria-hidden="true">
+  <span data-hasta="2026-12-18">18 de diciembre · $350.000</span><span data-despues hidden>Lista de espera abierta</span>
+  <a href="https://luma.com/y8bicmzv" target="_blank" rel="noopener" tabindex="-1" data-hasta="2026-12-18">Reservar</a><a href="#reservar" tabindex="-1" data-despues hidden>Avisarme</a>
+</div>
+
+</main>
+
+<footer data-componente="pie"><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
+<script>
+/* Fecha del taller: [data-hasta] se ve hasta ese día (hora de Chile); después se ven los [data-despues]. */
+(function () {
+  var hoy;
+  try { hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+  var vencido = false;
+  document.querySelectorAll('[data-hasta]').forEach(function (el) {
+    if (hoy > el.getAttribute('data-hasta')) { vencido = true; el.remove(); }
+  });
+  if (vencido) document.querySelectorAll('[data-despues]').forEach(function (el) { el.hidden = false; });
+})();
+
+/* Calculadora de retorno. Supuestos de este curso (nivel 3): ahorro 40/60 %, adopción 40/60 %. */
+(function () {
+  var PRECIO = 350000, HORAS_CURSO = 4;
+  var ESC = { c: { ahorro: 0.40, adop: 0.40 }, p: { ahorro: 0.60, adop: 0.60 } };
+  var $ = function (id) { return document.getElementById(id); };
+  var clp = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
+  var num = function (n) { return (Math.round(n * 10) / 10).toLocaleString('es-CL'); };
+  function calcular() {
+    var h = +$('c-horas').value, p = +$('c-personas').value;
+    var costo = +(document.querySelector('input[name="c-costo"]:checked') || { value: 20000 }).value;
+    $('o-horas').textContent = h + ' h'; $('o-personas').textContent = p;
+    var inversion = (PRECIO + HORAS_CURSO * costo) * p;
+    Object.keys(ESC).forEach(function (k) {
+      var horas = h * 4 * ESC[k].ahorro * ESC[k].adop * p;
+      var plata = horas * costo;
+      var semanas = plata > 0 ? inversion / (plata / 4) : 0;
+      $('r-' + k + '-h').textContent = num(horas) + ' h';
+      $('r-' + k + '-p').textContent = clp(plata);
+      $('r-' + k + '-s').textContent = Math.ceil(semanas) + ' semanas';
+      $('r-' + k + '-a').textContent = clp(plata * 12 - inversion);
+      if (k === 'c') $('cierre-monto').textContent = clp(plata);
+    });
+  }
+  ['c-horas', 'c-personas'].forEach(function (id) { $(id).addEventListener('input', calcular); });
+  document.querySelectorAll('input[name="c-costo"]').forEach(function (r) { r.addEventListener('change', calcular); });
+  calcular();
+})();
+
+/* Botón fijo en el celular desde «Qué te llevas» hasta el cierre. */
+(function () {
+  var barra = document.getElementById('cu-barra'), desde = document.getElementById('te-llevas'), hasta = document.getElementById('cierre-titulo');
+  if (!barra || !desde || !('IntersectionObserver' in window)) return;
+  var pasado = false, final = false;
+  function pintar() { var v = pasado && !final; barra.classList.toggle('ver', v); barra.setAttribute('aria-hidden', v ? 'false' : 'true'); barra.querySelectorAll('a').forEach(function (a) { a.tabIndex = v ? 0 : -1; }); }
+  new IntersectionObserver(function (e) { pasado = e[0].boundingClientRect.top < 0 || e[0].isIntersecting; pintar(); }).observe(desde);
+  new IntersectionObserver(function (e) { final = e[0].isIntersecting; pintar(); }).observe(hasta);
+})();
+</script>
+<script src="assets/testimonios.js?v=11" data-base="" defer></script>
+
+<script src="assets/pie.js?v=5" data-base="" defer></script>
+</body>
+</html>
