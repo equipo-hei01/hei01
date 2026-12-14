@@ -359,7 +359,7 @@
    },
    {
     "tipo": "cita",
-    "texto": "Ordenar no es frenar. Es poder avanzar protegiendo a la organización."
+    "texto": "Ordenar es lo que permite avanzar protegiendo a la organización."
    },
    {
     "tipo": "lista_numerada",
@@ -827,7 +827,7 @@
   "minutos": 10,
   "palabra": "PERSONAS",
   "resumen": "Para cuidar y avanzar a la vez: qué decir (y qué no) cuando el equipo pregunta por la IA.",
-  "para_que": "Gestionar el miedo que nadie gestiona. No falta otra formación: falta una narrativa clara y conversaciones honestas.",
+  "para_que": "Gestionar el miedo que nadie gestiona, con una narrativa clara y conversaciones honestas.",
   "necesitas": "Saber qué está decidido y qué no en tu organización sobre IA.",
   "bloques": [
    {
@@ -863,11 +863,11 @@
    {
     "tipo": "dato",
     "cifra": "70 %",
-    "texto": "de las habilidades más buscadas son humanas. La IA no reemplaza lo humano: lo vuelve más valioso.",
+    "texto": "de las habilidades más buscadas son humanas. Con la IA, lo humano vale más.",
     "fuente": "LBS Intelligence, agosto 2026"
    }
   ],
-  "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. No es personas o IA. Es personas con IA.",
+  "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. La salida es personas y IA trabajando juntas.",
   "pregunta": "¿Cuál de las cinco te cuesta más hoy?",
   "siguiente": {
    "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 30 minutos conmigo.",
@@ -906,10 +906,10 @@
     "texto": "Las preguntas probables con respuestas honestas, el orden de una conversación de 30 minutos y las frases a evitar."
    }
   ],
-  "criterio": "Practica en voz alta las dos preguntas más incómodas antes de la reunión. Lo que más tranquiliza a un equipo no es una buena respuesta: es ver que su líder no esquiva la pregunta.",
+  "criterio": "Practica en voz alta las dos preguntas más incómodas antes de la reunión. Lo que más tranquiliza a un equipo es ver que su líder no esquiva la pregunta.",
   "pregunta": "¿Qué pregunta de tu equipo te da más miedo responder?",
   "siguiente": {
-   "texto": "En IA para Líderes trabajamos la resistencia cultural, que es el mayor obstáculo de la adopción.",
+   "texto": "En IA para Líderes trabajamos el miedo y la resistencia que aparecen cuando llega la IA.",
    "cta": "Ver formaciones",
    "url": "../formaciones.html"
   }
