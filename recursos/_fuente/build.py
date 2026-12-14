@@ -734,6 +734,11 @@ def datos_recurso(r, url):
            'inLanguage': 'es-CL', 'url': url, 'mainEntityOfPage': url, 'isAccessibleForFree': True,
            'author': {'@type': 'Person', '@id': AUTORA, 'name': 'Heileen Goodson'},
            'publisher': {'@type': 'Organization', '@id': ORG, 'name': 'HEI01', 'url': DOMINIO + '/'}}
+    if r.get('h1') and r['h1'] != r['titulo']:
+        art['headline'] = r['h1']  # el headline debe leerse en la página (h1)
+        art['alternativeHeadline'] = r['titulo']
+    if r.get('publicado'):
+        art['datePublished'] = r['publicado']  # fecha en que el recurso apareció en hei01.com
     if r.get('fecha'):
         art['dateModified'] = r['fecha']
     return jsonld([art, migas_ld(('Inicio', DOMINIO + '/'), ('Biblioteca de recursos', DOMINIO + '/recursos/'), (r['titulo'], url))])
