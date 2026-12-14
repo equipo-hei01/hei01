@@ -61,7 +61,7 @@
       ],
       cta: {
         hasta: '2026-12-18',
-        antes: { texto: 'Inscribirme en la 7.ª cohorte · 18 de diciembre', url: 'https://luma.com/y8bicmzv?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-18&utm_content=testimonios' },
+        antes: { texto: 'Inscribirme en la 7.ª edición · 18 de diciembre', url: 'https://luma.com/y8bicmzv?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-18&utm_content=testimonios' },
         despues: { texto: 'Inscríbete en la lista de espera', url: 'contact/?opcion=lista-espera-claude' },
         espera: {
           enlace: '¿No puedes el 18? Anótate para la próxima fecha',
