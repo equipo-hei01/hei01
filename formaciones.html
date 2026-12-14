@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+.ccard-fecha[hidden]{display:none!important}
 /* === ESCALERA DE NIVELES === */
 .escalera-intro{margin:2.5rem 0 1rem}
 .esc-pregunta{font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.4rem}
@@ -915,7 +916,9 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <a class="btn btn-pri btn-block ccard-fecha" data-hasta="2026-12-18" href="https://luma.com/y8bicmzv?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-18&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · 18 de diciembre</a>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">¿No puedes el 18? Lista de espera</button>
+            <a class="btn btn-pri btn-block ccard-fecha" data-hasta="2026-12-21" href="https://luma.com/rnh08b6u?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-21&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · lunes 21 (5 cupos)</a>
+            <a class="btn btn-pri btn-block ccard-fecha" data-desde="2026-12-22" data-hasta="2027-01-16" hidden href="https://luma.com/rn5dmjlc?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2027-01-16&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · 16 de enero</a>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">¿No te calza la fecha? Lista de espera</button>
             <a class="ccard-toggle ccard-ver" href="claude-para-profesionales.html">Ver el curso completo →</a>
           </div>
           <div class="ccard claude-card" id="claudeCard">
@@ -1793,16 +1796,19 @@ function toggleFaq(item) {
 }
 </script>
 <script>
-/* Botón con fecha: se oculta después de su último día (hora de Chile) y la lista de espera vuelve a su texto corto. */
+/* Botón con fecha: [data-desde] aparece desde ese día y [data-hasta] se oculta después de su último día (hora de Chile); sin fechas, la lista de espera vuelve a su texto corto. */
 (function () {
   var hoy;
   try { hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
   catch (e) { hoy = new Date().toISOString().slice(0, 10); }
+  document.querySelectorAll('[data-desde]').forEach(function (a) {
+    if (hoy >= a.getAttribute('data-desde')) a.hidden = false;
+  });
   document.querySelectorAll('[data-hasta]').forEach(function (a) {
     if (hoy <= a.getAttribute('data-hasta')) return;
-    var espera = a.parentNode.querySelector('.ccard-espera');
-    if (espera) espera.textContent = 'Anotarme en la lista de espera';
+    var tarjeta = a.parentNode, espera = tarjeta.querySelector('.ccard-espera');
     a.remove();
+    if (espera && !tarjeta.querySelector('.ccard-fecha')) espera.textContent = 'Anotarme en la lista de espera';
   });
 })();
 </script>
