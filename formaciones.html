@@ -915,7 +915,8 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <a class="btn btn-pri btn-block ccard-fecha" data-hasta="2026-12-18" href="https://luma.com/y8bicmzv?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-18&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · 18 de diciembre</a>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">¿No puedes el 18? Lista de espera</button>
+            <a class="btn btn-pri btn-block ccard-fecha" data-hasta="2026-12-21" href="https://luma.com/rnh08b6u?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-21&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · lunes 21 (5 cupos)</a>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">¿No puedes el 18 ni el 21? Lista de espera</button>
             <a class="ccard-toggle ccard-ver" href="claude-para-profesionales.html">Ver el curso completo →</a>
           </div>
           <div class="ccard claude-card" id="claudeCard">
@@ -1800,9 +1801,9 @@ function toggleFaq(item) {
   catch (e) { hoy = new Date().toISOString().slice(0, 10); }
   document.querySelectorAll('[data-hasta]').forEach(function (a) {
     if (hoy <= a.getAttribute('data-hasta')) return;
-    var espera = a.parentNode.querySelector('.ccard-espera');
-    if (espera) espera.textContent = 'Anotarme en la lista de espera';
+    var tarjeta = a.parentNode, espera = tarjeta.querySelector('.ccard-espera');
     a.remove();
+    if (espera && !tarjeta.querySelector('.ccard-fecha')) espera.textContent = 'Anotarme en la lista de espera';
   });
 })();
 </script>
