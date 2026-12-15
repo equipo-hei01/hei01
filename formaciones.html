@@ -352,6 +352,10 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .linea-n{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;background:var(--tinta);color:#fff;flex-shrink:0}
 .linea-sub{color:var(--suave);max-width:920px;text-wrap:pretty;margin-bottom:1.5rem}
 .taller-exec{margin-bottom:1.25rem}
+/* Testimonios de IA para Ejecutivos dentro de la línea 1: sin el marco de sección propio del componente */
+#formaciones-ejecutivos .tst{padding:2.5rem 0 0;border-top:0;background:transparent}
+#formaciones-ejecutivos .tst-in{max-width:none;padding:0}
+#formaciones-ejecutivos .tst-titulo{font-size:clamp(1.35rem,2.4vw,1.85rem);margin-bottom:28px}
 .taller-exec .taller-ficha{gap:12px}
 .taller-exec .btn-ter,.taller-exec .tlink{align-self:flex-start}
 .iae-mods{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;counter-reset:m}
@@ -795,6 +799,8 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       </article>
       
       <div class="form-slot"></div>
+      <!-- Testimonios de IA para Ejecutivos (componente compartido: assets/testimonios.js) -->
+      <section data-componente="testimonios" id="testimonios-ejecutivos"></section>
     </div>
 
     <!-- ===== LÍNEA 2: PARA LA ORGANIZACIÓN ===== -->
@@ -1179,7 +1185,6 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
 <!-- TESTIMONIOS (componente compartido: assets/testimonios.js) -->
 <section data-componente="testimonios" data-grupo="claude" id="testimonios-claude"></section>
-<section data-componente="testimonios"></section>
 
 <!-- FAQ -->
 <section class="section" id="faq" aria-labelledby="faq-titulo">
