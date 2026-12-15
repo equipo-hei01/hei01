@@ -32,6 +32,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .ccard-fecha[hidden]{display:none!important}
+.ccard [data-desde][hidden],.ccard [data-hasta][hidden]{display:none!important}
+.ccard-precio .ccard-monto{display:inline;color:inherit}
 /* === ESCALERA DE NIVELES === */
 .escalera-intro{margin:2.5rem 0 1rem}
 .esc-pregunta{font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:500;letter-spacing:-.02em;margin-bottom:.4rem}
@@ -910,14 +912,14 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             <div class="ccard-num fila">Nivel 3 · Taller <span class="tag tag-rosa">Nuevo</span></div>
             <div class="ccard-top">
               <div class="ccard-title">Claude para profesionales</div>
-              <span class="ccard-hours">4 h</span>
+              <span class="ccard-hours" data-hasta="2026-12-21">4 h</span><span class="ccard-hours" data-desde="2026-12-22" hidden>6 h</span>
             </div>
             <p class="ccard-desc">Del prompt al sistema. Para quienes ya usan Claude a diario: esa tarea que repites cada semana, hazla por última vez. Claude aprende tu tarea y la hace como tú.</p>
             <div class="ccard-lbd">Formación abierta o para tu equipo · cada persona construye con su propia tarea</div>
-            <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
+            <div class="ccard-precio"><strong>Formación abierta:</strong> <span class="ccard-monto" data-hasta="2026-12-21">$350.000 CLP por persona</span><span class="ccard-monto" data-desde="2026-12-22" hidden>$603.000 CLP por persona, con desayuno y almuerzo</span><span>In company o grupos cerrados: a cotizar</span></div>
             <a class="btn btn-pri btn-block ccard-fecha" data-hasta="2026-12-21" href="https://luma.com/rnh08b6u?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-21&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · lunes 21 (5 cupos)</a>
             <a class="btn btn-pri btn-block ccard-fecha" data-desde="2026-12-22" data-hasta="2027-01-16" hidden href="https://luma.com/rn5dmjlc?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2027-01-16&amp;utm_content=formaciones-tarjeta" target="_blank" rel="noopener" onclick="event.stopPropagation()">Inscribirme · 16 de enero</a>
-            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales · 4h', false, false, true)">¿No te calza la fecha? Lista de espera</button>
+            <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Claude para profesionales', false, false, true)">¿No te calza la fecha? Lista de espera</button>
             <a class="ccard-toggle ccard-ver" href="claude-para-profesionales.html">Ver el curso completo →</a>
           </div>
           <div class="ccard claude-card" id="claudeCard">
@@ -1573,7 +1575,7 @@ const BUILDER_DATA = [
     { id:'i1', name:'Intermedia 1', hours:4, desc:'Tipos de IA, formatos, Gems y asistentes propios' }
   ]},
   { level:3, name:'Construcción de sistemas con IA', courses:[
-    { id:'cp', name:'Claude para profesionales', hours:4, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
+    { id:'cp', name:'Claude para profesionales', hours:6, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
     { id:'cg', name:'Claude para gerentes', hours:4, desc:'Del prompt al sistema: proyectos, skills, conectores y tareas programadas' }
   ]},
   { level:5, name:'Hiperautomatizaciones', courses:[
