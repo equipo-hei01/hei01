@@ -212,7 +212,7 @@
       "titular": "Tu punto de partida: movilizar.",
       "titulo": "Hay reglas y prioridades. Ahora, movilizar",
       "texto": "Desde aquí el avance depende de las personas: que conozcan el cambio, quieran hacerlo, sepan cómo, lo implementen y lo sostengan.",
-      "primer_paso": "Parte por las jefaturas intermedias: formación práctica con casos de su propio trabajo, y una medida simple de cuántas personas usan la IA cada semana.",
+      "primer_paso": "Parte por las jefaturas intermedias: formación práctica con casos de su propio trabajo, y una medida concreta de cuántas personas usan la IA cada semana.",
       "recursos": [
        "ia-como-aliada-5-conversaciones",
        "mapa-tareas-rol-ia",
@@ -283,7 +283,7 @@
    {
     "tipo": "texto",
     "titulo": "Qué es una Skill",
-    "texto": "Una Skill es una forma de enseñarle a la IA tu manera de hacer algo. Aquí no queremos que ChatGPT o Claude simplemente “hagan una presentación”. Queremos que aprendan una metodología para crear presentaciones con estructura, storytelling, persuasión, claridad y capacidad de movilizar a una audiencia. Esta se llama Persuasive Presentation Architect."
+    "texto": "Una Skill es una forma de enseñarle a la IA tu manera de hacer algo. Aquí no queremos que ChatGPT o Claude solo “hagan una presentación”. Queremos que aprendan una metodología para crear presentaciones con estructura, storytelling, persuasión, claridad y capacidad de movilizar a una audiencia. Esta se llama Persuasive Presentation Architect."
    },
    {
     "tipo": "pasos",
@@ -458,7 +458,7 @@
   "slug": "politica-uso-ia-una-pagina",
   "titulo": "Plantilla: política de uso de IA en una página",
   "seo_titulo": "Plantilla de política de uso de IA en una página | HEI01",
-  "seo_descripcion": "Plantilla gratis de política de uso de IA en una página: qué sí, qué no, con qué datos y a quién preguntar. Reglas simples que todos entienden.",
+  "seo_descripcion": "Plantilla gratis de política de uso de IA en una página: qué sí, qué no, con qué datos y a quién preguntar. Reglas claras que todos entienden.",
   "fecha": "2026-12-09",
   "publicado": "2026-11-25",
   "para": [
@@ -472,7 +472,7 @@
   "herramienta": "Sin herramienta",
   "minutos": 30,
   "resumen": "Las reglas mínimas para que los equipos usen IA sin esconderse: qué sí, qué no, con qué datos y a quién preguntar.",
-  "para_que": "Pasar de prohibir (y que la usen a escondidas) a reglas simples que todos entienden.",
+  "para_que": "Pasar de prohibir (y que la usen a escondidas) a reglas claras que todos entienden.",
   "necesitas": "30 minutos con alguien de TI o de riesgo y alguien de personas.",
   "bloques": [
    {
@@ -544,7 +544,7 @@
   "tipo": "ejercicio",
   "herramienta": "Sin herramienta",
   "minutos": 25,
-  "resumen": "Un mapa simple de responsables para cada iniciativa de IA, antes de que pase algo.",
+  "resumen": "Un mapa claro de responsables para cada iniciativa de IA, antes de que pase algo.",
   "para_que": "Que cada iniciativa tenga un dueño, alguien que revisa y alguien a quien avisar, y que no se discuta después del error.",
   "necesitas": "La lista de iniciativas o herramientas de IA en uso. 25 minutos con tu equipo de gerencia.",
   "bloques": [
@@ -846,7 +846,7 @@
      {
       "titulo": "¿Qué puedo usar?",
       "no": "Prohibir y que la usen a escondidas.",
-      "si": "Reglas simples: qué datos sí, cuáles no y a quién preguntar."
+      "si": "Reglas claras: qué datos sí, cuáles no y a quién preguntar."
      },
      {
       "titulo": "¿Cómo aprendo?",
