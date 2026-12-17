@@ -49,7 +49,9 @@
 .qs-cifras{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin-top:40px}
 .qs-cifras .c-cifra-d{max-width:260px}
 .qs-anio{font-size:13px;color:var(--g4);margin-top:12px}
-.qs-foto{display:block;width:100%;max-width:420px;height:auto;margin:28px auto 0;border-radius:18px;background:var(--g1)}
+.qs-foto{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;background:var(--g1)}
+.qs-lidera{align-items:center}
+.qs-lidera .headline{margin-bottom:20px}
 .qs-industrias{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;margin-top:28px}
 .qs-industrias li{background:var(--blanco);border:1px solid var(--g2);border-radius:14px;padding:16px 18px;line-height:1.45;color:var(--g5)}
 .qs-industrias strong{display:block;color:var(--negro);font-weight:600;margin-bottom:2px}
@@ -60,7 +62,7 @@
 .qs-carrusel{padding:8px 0 64px}
 .qs-cierre{padding:104px 24px;text-align:center;border-top:1px solid var(--g2)}
 .qs-cierre .pag-cta{justify-content:center}
-@media (max-width:900px){.qs-tres,.qs-principios{grid-template-columns:1fr}.qs-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.qs-tres,.qs-principios{grid-template-columns:1fr}.qs-cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-foto{max-width:340px}}
 @media (max-width:640px){.qs-industrias{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qs-industrias li{padding:12px;font-size:14px}.qs-hero{padding:128px 20px 56px}.qs-carrusel{padding:8px 0 64px}
 .qs-cierre{padding:72px 20px}}
 </style>
@@ -160,23 +162,25 @@
 
 <!-- HEILEEN -->
 <section class="c-sec" aria-labelledby="heileen-titulo">
-  <div class="contenedor c-sobre" data-anim>
+  <div class="contenedor c-sobre qs-lidera" data-anim>
+    <div>
+      <img class="qs-foto rev" style="--r:1" src="assets/impacto/heileen.webp" alt="Heileen Goodson, CAIO de HEI01" width="418" height="600" loading="lazy" decoding="async">
+    </div>
     <div>
       <p class="etiqueta rev" style="--r:0">Quién lidera</p>
-      <h2 id="heileen-titulo" class="headline rev" style="--r:1">Heileen Goodson, CAIO de HEI01.</h2>
-      <img class="qs-foto rev" style="--r:2" src="assets/impacto/heileen.webp" alt="Heileen Goodson, CAIO de HEI01" width="418" height="600" loading="lazy" decoding="async">
-    </div>
-    <div class="rev" style="--r:2">
+      <h2 id="heileen-titulo" class="headline rev" style="--r:1">Heileen Goodson,<br> CAIO de HEI01.</h2>
+      <div class="rev" style="--r:2">
       <p>CAIO (Chief Artificial Intelligence Officer) desde 2024. Trabajó en banca, seguros, retail, aerolíneas, tecnología, educación y fintech, en Chile, Colombia, Perú y México. Hoy lleva esa experiencia a la adopción de IA: ordenar primero, después acelerar.</p>
       <ul class="c-cifras qs-cifras" aria-label="Trayectoria en cifras">
         <li><span class="c-cifra-n">17<small>años</small></span><span class="c-cifra-d">de trayectoria en transformación digital</span></li>
         <li><span class="c-cifra-n">10<small>años</small></span><span class="c-cifra-d">como conferencista</span></li>
+        <li><span class="c-cifra-n">2<small>años</small></span><span class="c-cifra-d">formando equipos en inteligencia artificial</span></li>
         <li><span class="c-cifra-n">11<small>países</small></span><span class="c-cifra-d">de Iberoamérica, de México a España</span></li>
         <li><span class="c-cifra-n">+1.200</span><span class="c-cifra-d">personas inspiradas en conferencias en el buen uso de la IA</span></li>
         <li><span class="c-cifra-n">+600</span><span class="c-cifra-d">personas formadas en IA</span></li>
-        <li><span class="c-cifra-n">2<small>años</small></span><span class="c-cifra-d">formando equipos en inteligencia artificial</span></li>
       </ul>
       <p class="qs-anio">Personas inspiradas y formadas: cifras de 2026.</p>
+      </div>
     </div>
   </div>
 </section>
