@@ -568,3 +568,10 @@ section{overflow:clip}
   .m-accion{font-size:17px;transform:translateY(6px)}
   .a-nombre{display:none}
 }
+
+/* Primera pantalla: acción y prueba */
+.hero-bajada{text-wrap:balance}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:center;margin-top:28px}
+.hero-prueba{margin-top:18px;font-size:15px;line-height:1.5;color:var(--g5)}
+.hero-prueba strong{color:var(--tinta,#0D0D12);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.hero-cta,.hero-prueba{animation:entra .6s var(--ease-out) .6s both}}

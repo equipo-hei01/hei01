@@ -182,16 +182,39 @@
     '<p class="tst-listo" id="' + id + '-ok" role="status" tabindex="-1" hidden>Listo, quedaste en la lista de espera. Te avisamos por correo apenas abramos la próxima fecha.</p>';
   }
 
+  // Los enlaces a #reservar de la página abren el formulario de una vez, sin pedir un segundo clic.
+  function abrirDesdeEnlace(n, f, abrirForm) {
+    if (n.id !== 'reservar' || !n.querySelector('.tst-boton[data-espera-abre]')) return;
+    function ir(ev) {
+      if (f.id && document.getElementById(f.id + '-ok').hidden === false) return;   // ya se anotó
+      if (ev) ev.preventDefault();
+      abrirForm();
+      var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      f.scrollIntoView({ behavior: quieto || !ev ? 'auto' : 'smooth', block: 'start' });
+      f.elements.nombre.focus({ preventScroll: true });
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href="#reservar"]');
+      if (a && !ev.defaultPrevented) ir(ev);
+    });
+    if (location.hash === '#reservar') window.addEventListener('load', function () { ir(); });
+  }
+
   function activarEspera(n) {
     var f = n.querySelector('.tst-espera');
     if (!f) return;
     var abridores = n.querySelectorAll('[data-espera-abre]');
+    function mostrar(abrir) {
+      f.hidden = !abrir;
+      [].forEach.call(abridores, function (o) { o.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
+      document.documentElement.classList.toggle('espera-abierta', abrir);   // en celular, la barra fija no tapa el formulario
+      if (abrir) abierto = Date.now();
+    }
+    abrirDesdeEnlace(n, f, function () { if (f.hidden) mostrar(true); });
     [].forEach.call(abridores, function (b) {
       b.addEventListener('click', function () {
-        var abrir = f.hidden;
-        f.hidden = !abrir;
-        [].forEach.call(abridores, function (o) { o.setAttribute('aria-expanded', abrir ? 'true' : 'false'); });
-        if (abrir) { abierto = Date.now(); f.elements.nombre.focus(); }
+        mostrar(f.hidden);
+        if (!f.hidden) f.elements.nombre.focus();
       });
     });
     var err = f.querySelector('.tst-error');

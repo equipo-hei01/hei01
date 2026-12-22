@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="recursos/fondo.webp">
 <link rel="stylesheet" href="assets/fondo-portada.css?v=2">
 <link rel="stylesheet" href="assets/pie.css?v=5">
-<link rel="stylesheet" href="assets/testimonios.css?v=5">
+<link rel="stylesheet" href="assets/testimonios.css?v=6">
 <script src="assets/fondo-portada.js?v=3" defer></script>
 <link rel="canonical" href="https://hei01.com/formaciones.html">
 <meta property="og:type" content="website">
@@ -186,6 +186,19 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .prueba-cifra .u{color:var(--rosa)}
 .prueba-texto{font-size:16px;color:var(--suave);margin-top:8px}
 /* === IMPACTO (trayectoria + cifras 2026) === */
+.proximas{padding:16px 0 32px}
+.proximas-titulo{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;margin:0 0 8px}
+.proximas-sub{margin:0 0 20px;color:var(--g5);font-size:17px;line-height:1.5}
+.px-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.px{display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;max-width:460px;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--g2);box-shadow:var(--sombra)}
+.px-hoja{width:64px;border-radius:12px;overflow:hidden;border:1px solid var(--g2);text-align:center}
+.px-hoja span{display:block;padding:3px 0;background:#FF6F61;color:#0D0D12;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.px-hoja b{display:block;padding:6px 0 8px;font-size:28px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.px-datos{margin:0;font-size:15.5px;line-height:1.45}
+.px-datos strong{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.px-datos span{display:block}
+.px .btn{grid-column:1/-1;width:100%}
+@media (max-width:600px){.px{max-width:none}}
 .impacto{padding:32px 0 56px}
 .impacto-titulo{text-align:center;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:0 auto 32px;max-width:1100px}
 .impacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1200px;margin:0 auto}
@@ -697,7 +710,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
     <div class="anim-up"><span class="pildora"><span class="punto" aria-hidden="true"></span>Formación corporativa en IA</span></div>
     <h1 class="headline hero-title anim-up d1" id="hero-titulo">¿Cuántos cursos de IA genéricos has comprado sin saber cómo llevarlos a tu <span class="accent">día a&nbsp;día?</span></h1>
     <p class="hero-hook anim-up d2">Pasa cuando el curso no parte desde lo que ya sabes ni usa tu propio trabajo. Aquí encuentras tu escalón en un minuto y avanzas uno a la vez.</p>
-    <p class="hero-sub anim-up d3">En HEI01 diseñamos cada actividad con los procesos y problemas reales de tu organización. <strong>Menos láminas. Más tu negocio.</strong> Al salir de cada sesión, ya aplicaste.</p>
+    <p class="hero-sub anim-up d3">En HEI01 diseñamos cada actividad con los procesos y problemas de tu equipo. <strong>Menos láminas. Más tu negocio.</strong> Al salir de cada sesión, ya aplicaste.</p>
     <div class="hero-stats anim-up d3">
       <div><span class="stat-n">9</span><span class="stat-l">niveles en la ruta</span></div>
       <div><span class="stat-n">11+</span><span class="stat-l">programas disponibles</span></div>
@@ -705,6 +718,31 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
     </div>
   </div>
   <img class="hero-foto anim-up d2" src="assets/formaciones-cajon.webp" alt="" width="1200" height="708" fetchpriority="high" decoding="async">
+</section>
+
+<!-- PRÓXIMAS FECHAS: cada una se oculta sola después de su día (data-hasta); sin fechas vigentes, se quita la sección -->
+<section class="proximas" id="proximas-fechas" aria-labelledby="proximas-titulo">
+  <div class="container">
+    <h2 class="proximas-titulo" id="proximas-titulo">Próximas fechas de Claude para profesionales</h2>
+    <p class="proximas-sub">Traes una tarea que repites y sales con un sistema que la hace contigo. <a class="tlink" href="claude-para-profesionales.html">Ver el taller</a></p>
+    <ul class="px-lista">
+      <li class="px" data-hasta="2026-12-29">
+        <time class="px-hoja" datetime="2026-12-29"><span>Dic</span><b>29</b></time>
+        <p class="px-datos"><strong>Santiago</strong><span>Martes · 14:00 a 18:00</span><span>4 horas · $350.000 CLP</span></p>
+        <a class="btn btn-pri" href="https://luma.com/rnh08b6u?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2026-12-29&amp;utm_content=proximas-fechas" target="_blank" rel="noopener" aria-label="Inscribirme en Claude para profesionales: martes 29 de diciembre en Santiago">Inscribirme →</a>
+      </li>
+      <li class="px" data-hasta="2027-01-23">
+        <time class="px-hoja" datetime="2027-01-23"><span>Ene</span><b>23</b></time>
+        <p class="px-datos"><strong>Santiago</strong><span>Sábado · 10:00 a 17:00</span><span>6 horas · $432.000 CLP</span></p>
+        <a class="btn btn-pri" href="https://luma.com/ybtqo1g8?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2027-01-23&amp;utm_content=proximas-fechas" target="_blank" rel="noopener" aria-label="Inscribirme en Claude para profesionales: sábado 23 de enero en Santiago">Inscribirme →</a>
+      </li>
+      <li class="px" data-hasta="2027-01-30">
+        <time class="px-hoja" datetime="2027-01-30"><span>Ene</span><b>30</b></time>
+        <p class="px-datos"><strong>Valparaíso</strong><span>Sábado · 10:00 a 17:00</span><span>6 horas · $432.000 CLP</span></p>
+        <a class="btn btn-pri" href="https://luma.com/rn5dmjlc?utm_source=hei01&amp;utm_medium=web&amp;utm_campaign=claude-profesionales-2027-01-30&amp;utm_content=proximas-fechas" target="_blank" rel="noopener" aria-label="Inscribirme en Claude para profesionales: sábado 30 de enero en Valparaíso">Inscribirme →</a>
+      </li>
+    </ul>
+  </div>
 </section>
 
 <!-- PRUEBA SOCIAL -->
@@ -1029,7 +1067,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               <div class="ccard-title">Avanzada Operativa</div>
               <span class="ccard-hours">4 h</span>
             </div>
-            <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus procesos reales.</p>
+            <p class="ccard-desc">Del problema al caso de uso en una sesión. Con tus propios procesos.</p>
             <div class="ccard-lbd">Diseño de aplicaciones para el área propia</div>
             <div class="ccard-precio"><strong>Formación abierta:</strong> $350.000 CLP por persona<span>In company o grupos cerrados: a cotizar</span></div>
             <button type="button" class="btn btn-sec btn-block ccard-espera" onclick="event.stopPropagation();openGlobalReg('Avanzada Operativa · 4h', false, false, true)">Anotarme en la lista de espera</button>
@@ -1064,7 +1102,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
               <span class="ccard-hours">8 h</span>
             </div>
             <p class="ccard-desc">Los participantes se animan a proponer, y generan ideas aplicables. De la idea al prototipo en un día.</p>
-            <div class="ccard-lbd">Experimentos de IA con casos del negocio real</div>
+            <div class="ccard-lbd">Experimentos de IA con casos de tu negocio</div>
             <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Laboratorio de Innovación · 8h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="laboratorio-innovacion-ia.html">Ver el curso completo →</a>
           </div>
@@ -1135,6 +1173,15 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
           <div class="pf-radios">
             <label class="pf-radio"><input type="radio" name="gf-fact" value="Boleta"> Boleta</label>
             <label class="pf-radio"><input type="radio" name="gf-fact" value="Factura"> Factura</label>
+          </div>
+        </div>
+
+        <div id="equipo-section" style="display:none;margin-top:1rem">
+          <div class="pf-sub">Para preparar tu cotización (opcional)</div>
+          <div class="pf-grid">
+            <div class="pf"><label for="gf-personas">¿Cuántas personas?</label><select id="gf-personas"><option value="">Elige</option><option>Menos de 10 personas</option><option>10 a 15 personas</option><option>16 a 30 personas</option><option>Más de 30 personas</option></select></div>
+            <div class="pf"><label for="gf-cuando">¿Para cuándo?</label><select id="gf-cuando"><option value="">Elige</option><option>Este mes</option><option>En 1 a 3 meses</option><option>Más adelante</option><option>Todavía no lo sé</option></select></div>
+            <div class="pf pf-full"><label for="gf-necesitan">¿Qué necesitan resolver?</label><input type="text" id="gf-necesitan" maxlength="100" placeholder="Por ejemplo: dejar de hacer a mano el reporte mensual"></div>
           </div>
         </div>
 
@@ -1270,7 +1317,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 <!-- FOOTER -->
 <footer data-componente="pie"><nav aria-label="Pie de página"><a href="./">HEI01</a> · <a href="formaciones.html">Formaciones</a> · <a href="recursos/">Recursos</a></nav></footer>
 <script src="assets/pie.js?v=5" data-base="" defer></script>
-<script src="assets/testimonios.js?v=17" data-base="" defer></script>
+<script src="assets/testimonios.js?v=18" data-base="" defer></script>
 
 <script>
 /* ===== CONSTANTS ===== */
@@ -1399,6 +1446,21 @@ function abrirCursoDesdeEnlace() {
 window.addEventListener('hashchange', abrirCursoDesdeEnlace);
 document.addEventListener('DOMContentLoaded', abrirCursoDesdeEnlace);
 
+/* ===== COTIZAR DESDE LA PÁGINA DE UN CURSO (formaciones.html?cotizar=pagina-del-curso) ===== */
+const COTIZAR = {
+  'ia-para-ejecutivos': 'IA para Ejecutivos · 12h', 'taller-ia-generativa': 'Taller IA Generativa · 1,5 h',
+  'formacion-basica-ia': 'Formación Básica · 6h', 'ia-para-todos': 'IA para Todos · 8h', 'intermedia-1-ia': 'Intermedia 1 · 4h',
+  'claude-para-profesionales': 'Claude para profesionales', 'claude-para-gerentes': 'Claude para gerentes · 4h',
+  'automatizacion-certificados-apps-script': 'Automatización de certificados · Apps Script',
+  'google-workspace-ai': 'Agentes de IA con Google Workspace Studio · 4h', 'avanzada-operativa-ia': 'Avanzada Operativa · 4h',
+  'ia-para-lideres': 'IA para Líderes · 12h', 'ia-para-ventas': 'IA para Ventas · 8h',
+  'laboratorio-innovacion-ia': 'Laboratorio de Innovación · 8h', 'intermedia-2-ia': 'Intermedia 2 · 4h'
+};
+window.addEventListener('load', () => {
+  const curso = new URLSearchParams(location.search).get('cotizar');
+  if (Object.prototype.hasOwnProperty.call(COTIZAR, curso)) openGlobalReg(COTIZAR[curso]);
+});
+
 /* ===== ACCORDION CARDS (one at a time) ===== */
 function openCard(card) {
   if (card.classList.contains('open')) {
@@ -1452,6 +1514,8 @@ function openGlobalReg(courseName, claudeDates = false, builder = false, espera 
   label.style.display = currentCourse ? 'inline-block' : 'none';
   datesSection.style.display = claudeDates ? 'block' : 'none';
   document.getElementById('espera-section').style.display = espera ? 'block' : 'none';
+  document.getElementById('equipo-section').style.display = (espera || claudeDates) ? 'none' : 'block';
+  ['gf-personas', 'gf-cuando', 'gf-necesitan'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('gf-expectativa').value = '';
   document.querySelector('input[name="gf-espera"][value="Formación abierta"]').checked = true;
   document.getElementById('gf-confirm-title').textContent = espera ? '¡Quedaste en la lista de espera!' : '¡Recibido!';
@@ -1459,7 +1523,7 @@ function openGlobalReg(courseName, claudeDates = false, builder = false, espera 
   submitBtn.style.display = '';
   confirm.classList.remove('show');
   submitBtn.disabled = false;
-  lbl.textContent = espera ? 'Anotarme en la lista de espera →' : builder ? 'Solicitar presupuesto →' : claudeDates ? 'Confirmar inscripción →' : 'Solicitar información →';
+  lbl.textContent = espera ? 'Anotarme en la lista de espera →' : claudeDates ? 'Confirmar inscripción →' : 'Pedir cotización →';
 
   document.getElementById('gf-err').style.display = 'none';
   form.style.display = 'block';
@@ -1479,7 +1543,7 @@ async function submitGlobalForm() {
   // en la pestaña «Revisar» de la planilla y no sale correo de confirmación (lo decide el Apps Script).
   const segundos = Math.round((Date.now() - gfAbierto) / 1000);
   if (segundos < 3) {
-    document.getElementById('gf-err-txt').textContent = 'Revisa tus datos y vuelve a presionar Confirmar.';
+    document.getElementById('gf-err-txt').textContent = 'Revisa tus datos y vuelve a presionar el botón.';
     document.getElementById('gf-err').style.display = 'flex';
     return;
   }
@@ -1529,6 +1593,13 @@ async function submitGlobalForm() {
     payload.origen = 'Constructor de curso personalizado';
   } else {
     payload.cursos_seleccionados = [currentCourse];
+  }
+  if (!isClaude && !isEspera) {
+    // Van en columnas que la planilla ya tiene: «Tipo de curso», «Fecha del curso» y «Cursos»
+    payload.tipo_curso = document.getElementById('gf-personas').value;
+    payload.fecha_curso = document.getElementById('gf-cuando').value;
+    const necesitan = document.getElementById('gf-necesitan').value.trim();
+    if (necesitan) payload.cursos_seleccionados = payload.cursos_seleccionados.slice(0, 11).concat('Necesitan: ' + necesitan);
   }
   if (isEspera) {
     payload.origen = 'Lista de espera · formación abierta';
@@ -1820,6 +1891,8 @@ function toggleFaq(item) {
     a.remove();
     if (espera && !tarjeta.querySelector('.ccard-fecha')) espera.textContent = 'Anotarme en la lista de espera';
   });
+  var px = document.getElementById('proximas-fechas');
+  if (px && !px.querySelector('.px')) px.remove();
 })();
 </script>
 </body>
