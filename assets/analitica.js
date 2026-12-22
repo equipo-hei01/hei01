@@ -10,7 +10,7 @@
 
    Eventos que se envían a la capa de datos (dataLayer) para usarlos como activadores en GTM:
      cta_agendar      clic en "Agendar sesión" / "Agendar sesión ejecutiva" (calendario o /contact)
-     cta_inscribir    clic en "Inscribirme", "Asegurar mi cupo", "Reservar…" o formularios de Google
+     cta_inscribir    clic en "Inscribirme", "Asegurar mi cupo", "Reservar…", formularios de Google o botones con data-cta="cta_inscribir"
      lista_espera     formulario de lista de espera enviado (assets/testimonios.js); cta_texto = origen, cta_destino = curso
      descarga_recurso clic en un enlace con data-descarga (Biblioteca: recursos.js; resto del sitio: este archivo)
      buscador_nivel   resultado del buscador "¿Qué nivel necesita mi equipo?" (formaciones.html)
@@ -99,7 +99,7 @@
     var href = a.getAttribute('href') || '';
     if (/agendar|agenda y conversemos/.test(t) || /calendar\.(app\.)?google|(^|\/)contact\/?(\?|$)/.test(href)) {
       enviar('cta_agendar', a, href);
-    } else if (/inscrib|asegurar mi cupo|reservar/.test(t) || /forms\.gle|docs\.google\.com\/forms/.test(href)) {
+    } else if (a.getAttribute('data-cta') === 'cta_inscribir' || /inscrib|asegurar mi cupo|reservar/.test(t) || /forms\.gle|docs\.google\.com\/forms/.test(href)) {
       enviar('cta_inscribir', a, href);
     }
   }, true);

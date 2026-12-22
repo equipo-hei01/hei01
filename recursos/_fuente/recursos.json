@@ -88,7 +88,7 @@
    },
    {
     "tipo": "puente",
-    "texto": "El mapa muestra qué hace cada brazo. Construirlo para tu negocio, con tus propias voces, es lo que hacemos en Claude para profesionales.",
+    "texto": "El mapa muestra qué hace cada brazo. El primer paso es convertir una tarea en un sistema. Eso haces en Claude para profesionales.",
     "cta": "Ver Claude para profesionales",
     "url": "../formaciones.html#claude-profesionales"
    }
@@ -671,8 +671,8 @@
   "pregunta": "¿Cuál dejaste fuera, y quién se va a molestar?",
   "siguiente": {
    "texto": "En la formación Avanzada Operativa tu equipo pasa del problema al caso de uso con sus procesos reales.",
-   "cta": "Ver formaciones",
-   "url": "../formaciones.html"
+   "cta": "Ver Avanzada Operativa",
+   "url": "../avanzada-operativa-ia.html"
   }
  },
  {
@@ -805,8 +805,8 @@
   "pregunta": "¿Qué proceso de tu área elegirías para probar primero?",
   "siguiente": {
    "texto": "En la formación Avanzada Operativa trabajamos así, con los procesos reales de tu equipo.",
-   "cta": "Ver formaciones",
-   "url": "../formaciones.html"
+   "cta": "Ver Avanzada Operativa",
+   "url": "../avanzada-operativa-ia.html"
   }
  },
  {
@@ -867,7 +867,7 @@
     "fuente": "LBS Intelligence, agosto 2026"
    }
   ],
-  "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. La salida es personas y IA trabajando juntas.",
+  "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. La salida es personas e IA trabajando juntas.",
   "pregunta": "¿Cuál de las cinco te cuesta más hoy?",
   "siguiente": {
    "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 30 minutos conmigo.",
@@ -910,8 +910,8 @@
   "pregunta": "¿Qué pregunta de tu equipo te da más miedo responder?",
   "siguiente": {
    "texto": "En IA para Líderes trabajamos el miedo y la resistencia que aparecen cuando llega la IA.",
-   "cta": "Ver formaciones",
-   "url": "../formaciones.html"
+   "cta": "Ver IA para Líderes",
+   "url": "../ia-para-lideres.html"
   }
  },
  {
