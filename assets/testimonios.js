@@ -60,11 +60,11 @@
           video: 'assets/testimonios/claude/nicol-tatiana-sanchez.mp4', poster: 'assets/testimonios/claude/nicol-tatiana-sanchez.webp' }
       ],
       cta: {
-        hasta: '2026-12-18',
-        antes: { texto: 'Inscribirme en la 7.ª edición · 18 de diciembre', url: 'https://luma.com/y8bicmzv?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-18&utm_content=testimonios' },
+        hasta: '2026-12-29',
+        antes: { texto: 'Inscribirme · martes 29 de diciembre', url: 'https://luma.com/rnh08b6u?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-29&utm_content=testimonios' },
         despues: { texto: 'Inscríbete en la lista de espera', url: 'contact/?opcion=lista-espera-claude' },
         espera: {
-          enlace: '¿No puedes el 18? Anótate para la próxima fecha',
+          enlace: '¿No puedes el 29? Anótate para la próxima fecha',
           titulo: 'Te avisamos cuando abramos la próxima fecha',
           origen: 'Lista de espera · Claude para profesionales',
           curso: 'Claude para profesionales'
