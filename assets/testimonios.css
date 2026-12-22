@@ -64,3 +64,4 @@
   .tst-tarjeta{scroll-snap-align:start}
 }
 @media (prefers-reduced-motion:reduce){.tst-tarjeta,.tst-boton{transition:none}.tst-tarjeta:hover,.tst-boton:hover{transform:none}}
+.espera-abierta .cu-barra{display:none}
