@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Formación en IA para ejecutivos, líderes y equipos | HEI01">
 <meta name="twitter:description" content="Formación en IA para ejecutivos y una ruta de 9 niveles para tu organización, del prompting a tus propios agentes. Encuentra tu nivel y agenda una sesión.">
 <meta name="twitter:image" content="https://hei01.com/og-image.png">
-<script src="assets/analitica.js?v=4" async></script>
+<script src="assets/analitica.js?v=5" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -636,7 +636,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
      "name": "¿Cuáles son los precios de los programas?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Publicamos el precio de la formación abierta: $350.000 CLP por persona en los talleres de 4 horas y 900 USD por persona en IA para Ejecutivos, de 12 horas. Las formaciones in company y los grupos cerrados se cotizan, porque dependen del programa, la cantidad de personas y el contexto de tu organización. Te entregamos la propuesta en la sesión ejecutiva de 30 minutos, sin costo."
+      "text": "Publicamos el precio de la formación abierta: $350.000 CLP por persona en los talleres de 4 horas y 900 USD por persona en IA para Ejecutivos, de 12 horas. Claude para profesionales, desde enero, dura 6 horas y cuesta $432.000 CLP por persona. Las formaciones in company y los grupos cerrados se cotizan, porque dependen del programa, la cantidad de personas y el contexto de tu organización. Te entregamos la propuesta en la sesión ejecutiva de 30 minutos, sin costo."
      }
     },
     {
@@ -644,7 +644,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
      "name": "¿Puedo combinar módulos de diferentes niveles en un solo programa?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí. El Constructor de curso en esta página te permite seleccionar exactamente los contenidos que necesitas, de cualquier nivel. Al solicitar presupuesto, diseñamos juntos la secuencia, duración y objetivos del programa personalizado para tu organización."
+      "text": "Sí. El Constructor de curso en esta página te permite seleccionar exactamente los cursos que necesitas, de cualquier nivel. Al solicitar presupuesto, diseñamos juntos la secuencia, duración y objetivos del programa personalizado para tu organización."
      }
     }
    ]
@@ -827,7 +827,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       <div class="path-option" id="opt-custom" role="button" tabindex="0" onclick="setPath('custom')" onkeydown="pathKey(event,this)">
         <div class="path-icon" aria-hidden="true"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
         <div class="path-title">Armar mi propio curso</div>
-        <div class="path-sub">Elige exactamente los contenidos que necesitas, por nivel. Te armamos el presupuesto.</div>
+        <div class="path-sub">Elige exactamente los cursos que necesitas, por nivel. Te armamos el presupuesto.</div>
       </div>
     </div>
 
@@ -835,7 +835,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
     <div id="path-paquetes">
       <div class="escalera-intro">
         <h3 class="esc-pregunta">¿En qué nivel estás?</h3>
-        <p class="esc-guia"><svg class="mano" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Identifica tu escalón según lo que haces hoy con la IA y tócalo. Te mostramos la formación que te lleva al siguiente nivel.</span></p>
+        <p class="esc-guia"><svg class="mano" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><span>Identifica tu escalón según lo que haces hoy con la IA y tócalo. Te mostramos la formación para dar el siguiente paso.</span></p>
       </div>
       <div class="escalera" role="tablist" aria-label="Niveles de la ruta de formación">
         <button type="button" class="esc-paso active" id="tab-0" data-n="0" style="--i:0" onclick="setLevel(0)" role="tab" aria-selected="true" aria-controls="panel-0"><span class="esc-num">Para empezar</span><span class="esc-nom">Punto de partida</span><span class="esc-et">Gratis</span></button><button type="button" class="esc-paso" id="tab-1" data-n="1" style="--i:1" onclick="setLevel(1)" role="tab" aria-selected="false" aria-controls="panel-1"><span class="esc-num">Nivel 1</span><span class="esc-nom">Prompting</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-2" data-n="2" style="--i:2" onclick="setLevel(2)" role="tab" aria-selected="false" aria-controls="panel-2"><span class="esc-num">Nivel 2</span><span class="esc-nom">Asistentes personali&shy;zados</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-3" data-n="3" style="--i:3" onclick="setLevel(3)" role="tab" aria-selected="false" aria-controls="panel-3"><span class="esc-num">Nivel 3</span><span class="esc-nom">Construc&shy;ción de sistemas con IA</span><span class="esc-et">Con formación</span></button><button type="button" class="esc-paso" id="tab-4" data-n="4" style="--i:4" onclick="setLevel(4)" role="tab" aria-selected="false" aria-controls="panel-4"><span class="esc-num">Nivel 4</span><span class="esc-nom">Automati&shy;zaciones</span><span class="esc-et">Con código</span></button><button type="button" class="esc-paso" id="tab-5" data-n="5" style="--i:5" onclick="setLevel(5)" role="tab" aria-selected="false" aria-controls="panel-5"><span class="esc-num">Nivel 5</span><span class="esc-nom">Hiper&shy;automati&shy;zaciones</span><span class="esc-et">Sin código</span></button><button type="button" class="esc-paso" id="tab-6" data-n="6" style="--i:6" onclick="setLevel(6)" role="tab" aria-selected="false" aria-controls="panel-6"><span class="esc-num">Nivel 6</span><span class="esc-nom">Agentes autónomos</span><span class="esc-et">Sin código</span></button><button type="button" class="esc-paso prox" id="tab-7" data-n="7" style="--i:7" onclick="setLevel(7)" role="tab" aria-selected="false" aria-controls="panel-7"><span class="esc-num">Nivel 7</span><span class="esc-nom">Multi&shy;agentes</span><span class="esc-et">Próximamente</span></button><button type="button" class="esc-paso prox" id="tab-8" data-n="8" style="--i:8" onclick="setLevel(8)" role="tab" aria-selected="false" aria-controls="panel-8"><span class="esc-num">Nivel 8</span><span class="esc-nom">Software con IA</span><span class="esc-et">Próximamente</span></button><button type="button" class="esc-paso prox" id="tab-9" data-n="9" style="--i:9" onclick="setLevel(9)" role="tab" aria-selected="false" aria-controls="panel-9"><span class="esc-num">Nivel 9</span><span class="esc-nom">Sistemas integrados</span><span class="esc-et">Próximamente</span></button>
@@ -857,7 +857,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-1" data-n="1" role="tabpanel" aria-labelledby="tab-1" tabindex="-1">
-        <div class="esc-head"><img src="assets/eventos/aws-girls-2.webp" alt="Taller práctico de HEI01 con participantes frente a sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 1</p><h3 class="esc-titulo">Prompting</h3><p class="esc-hace">Uso la IA a diario para redactar, resumir y analizar.</p><p class="esc-llevas"><strong>Te llevas:</strong> Prompts que funcionan a la primera para tus tareas de cada día.</p></div></div>
+        <div class="esc-head"><img src="assets/eventos/aws-girls-2.webp" alt="Taller práctico de HEI01 con participantes frente a sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 1</p><h3 class="esc-titulo">Prompting</h3><p class="esc-hace">Ya conozco la IA, pero me cuesta que el resultado sirva a la primera.</p><p class="esc-llevas"><strong>Te llevas:</strong> Prompts que funcionan a la primera para tus tareas de cada día.</p></div></div>
         <div class="courses-grid">
           <div class="ccard">
             <div class="ccard-num">Nivel 1 · Taller</div>
@@ -867,7 +867,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Primer contacto práctico. Aprenden usando la IA desde el primer minuto.</p>
             <div class="ccard-lbd">Prompts básicos con escenarios reales</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Taller IA Generativa · 1,5 h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Taller IA Generativa · 1,5 h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="taller-ia-generativa.html">Ver el curso completo →</a>
           </div>
           <div class="ccard">
@@ -878,7 +878,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Fundamentos completos con aplicaciones prácticas desde el primer día.</p>
             <div class="ccard-lbd">Prueba de herramientas generativas en vivo</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Formación Básica · 6h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Formación Básica · 6h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="formacion-basica-ia.html">Ver el curso completo →</a>
           </div>
           <div class="ccard">
@@ -889,13 +889,13 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Tecnologías, casos de uso, ética y un primer proyecto de IA, en 8 horas.</p>
             <div class="ccard-lbd">Proyecto de IA desde el problema hasta la solución</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Todos · 8h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Todos · 8h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="ia-para-todos.html">Ver el curso completo →</a>
           </div>
         </div>
       </div>
       <div class="level-panel" id="panel-2" data-n="2" role="tabpanel" aria-labelledby="tab-2" tabindex="-1">
-        <div class="esc-head"><img src="assets/eventos/taller-practico.webp" alt="Participantes trabajando en grupo durante un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 2</p><h3 class="esc-titulo">Asistentes personalizados</h3><p class="esc-hace">Tengo asistentes que reutilizo yo o mi equipo.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un asistente propio para una tarea que repites, en la herramienta de tu organización: agentes en Copilot, proyectos en Claude, GPTs en ChatGPT o Gems en Gemini.</p></div></div>
+        <div class="esc-head"><img src="assets/eventos/taller-practico.webp" alt="Participantes trabajando en grupo durante un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 2</p><h3 class="esc-titulo">Asistentes personalizados</h3><p class="esc-hace">Ya escribo buenos prompts, pero repito las mismas instrucciones cada vez.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un asistente propio para una tarea que repites, en la herramienta de tu organización: agentes en Copilot, proyectos en Claude, GPTs en ChatGPT o Gems en Gemini.</p></div></div>
         <div class="courses-grid">
           <div class="ccard">
             <div class="ccard-num">Nivel 2 · Taller</div>
@@ -912,7 +912,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-3" data-n="3" role="tabpanel" aria-labelledby="tab-3" tabindex="-1">
-        <div class="esc-head"><img src="assets/eventos/sesion-ejecutiva.webp" alt="Sesión de HEI01 con profesionales trabajando en sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 3</p><h3 class="esc-titulo">Construcción de sistemas con IA</h3><p class="esc-hace">Armo un sistema que hace mi tarea por mí.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tu tarea resuelta como sistema: proyecto, skill, artefacto y tarea programada.</p></div></div>
+        <div class="esc-head"><img src="assets/eventos/sesion-ejecutiva.webp" alt="Sesión de HEI01 con profesionales trabajando en sus computadores" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 3</p><h3 class="esc-titulo">Construcción de sistemas con IA</h3><p class="esc-hace">Ya tengo mis asistentes y quiero un sistema que lo conecte todo: avanza lo repetitivo y yo me dedico al análisis estratégico que trae impacto al negocio.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tu tarea resuelta como sistema: proyecto, skill, artefacto y tarea programada.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" id="claude-profesionales">
             <div class="ccard-num fila">Nivel 3 · Taller <span class="tag tag-rosa">Nuevo</span></div>
@@ -946,7 +946,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-4" data-n="4" role="tabpanel" aria-labelledby="tab-4" tabindex="-1">
-        <div class="esc-head"><img src="assets/quienes-somos/sala-de-clases.webp" alt="Sala de clases durante una formación de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 4</p><h3 class="esc-titulo">Automatizaciones</h3><p class="esc-hace">Automatizo flujos con reglas fijas: envíos, documentos y avisos.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un sistema que corre solo en tu Google Workspace, construido con la IA.</p></div></div>
+        <div class="esc-head"><img src="assets/quienes-somos/sala-de-clases.webp" alt="Sala de clases durante una formación de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 4</p><h3 class="esc-titulo">Automatizaciones</h3><p class="esc-hace">Ya tengo un sistema y quiero automatizar flujos con reglas fijas: envíos, documentos y avisos.</p><p class="esc-llevas"><strong>Te llevas:</strong> Un sistema que corre solo en tu Google Workspace, construido con la IA.</p></div></div>
         <div class="courses-grid">
           <div class="ccard">
             <div class="ccard-num fila">Nivel 4 · Taller <span class="tag tag-rosa">Con código</span></div>
@@ -963,7 +963,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-5" data-n="5" role="tabpanel" aria-labelledby="tab-5" tabindex="-1">
-        <div class="esc-head"><img src="assets/quienes-somos/mesas-de-trabajo.webp" alt="Mesas de trabajo en un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 5</p><h3 class="esc-titulo">Hiperautomatizaciones</h3><p class="esc-hace">Mis automatizaciones usan IA para redactar o analizar.</p><p class="esc-llevas"><strong>Te llevas:</strong> Agentes de IA que procesan tus correos, redactan minutas y agendan, sin código.</p></div></div>
+        <div class="esc-head"><img src="assets/quienes-somos/mesas-de-trabajo.webp" alt="Mesas de trabajo en un taller de HEI01" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 5</p><h3 class="esc-titulo">Hiperautomatizaciones</h3><p class="esc-hace">Ya automatizo con reglas fijas y quiero sumar IA que redacte o analice.</p><p class="esc-llevas"><strong>Te llevas:</strong> Agentes de IA que procesan tus correos, redactan minutas y agendan, sin código.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" id="taller-gws">
             <div class="ccard-num fila">Nivel 5 · Taller <span class="tag tag-rosa">Sin código</span></div>
@@ -980,7 +980,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-6" data-n="6" role="tabpanel" aria-labelledby="tab-6" tabindex="-1">
-        <div class="esc-head"><img src="assets/eventos/aws-girls-1.webp" alt="Heileen Goodson facilitando una formación" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 6</p><h3 class="esc-titulo">Agentes autónomos</h3><p class="esc-hace">Tengo agentes que ejecutan tareas con criterios y supervisión.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tus propios agentes coordinados en un plugin de Claude, sin código.</p></div></div>
+        <div class="esc-head"><img src="assets/eventos/aws-girls-1.webp" alt="Heileen Goodson facilitando una formación" width="320" height="213" loading="lazy" decoding="async"><div><p class="esc-kicker">Nivel 6</p><h3 class="esc-titulo">Agentes autónomos</h3><p class="esc-hace">Mis automatizaciones ya usan IA y quiero agentes que ejecuten tareas con criterios y supervisión.</p><p class="esc-llevas"><strong>Te llevas:</strong> Tus propios agentes coordinados en un plugin de Claude, sin código.</p></div></div>
         <div class="courses-grid">
           <div class="ccard" onclick="openCard(this)">
             <div class="ccard-num fila">Nivel 6 · Taller <span class="tag tag-rosa">Sin código</span></div>
@@ -996,15 +996,15 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
         </div>
       </div>
       <div class="level-panel" id="panel-7" data-n="7" role="tabpanel" aria-labelledby="tab-7" tabindex="-1">
-        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 7</p><h3 class="esc-titulo">Multiagentes</h3><p class="esc-hace">Tengo agentes especializados que trabajan coordinados.</p></div></div>
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 7</p><h3 class="esc-titulo">Multiagentes</h3><p class="esc-hace">Ya tengo agentes y quiero que trabajen coordinados.</p></div></div>
         <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
       </div>
       <div class="level-panel" id="panel-8" data-n="8" role="tabpanel" aria-labelledby="tab-8" tabindex="-1">
-        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 8</p><h3 class="esc-titulo">Software con IA</h3><p class="esc-hace">Construyo integraciones, APIs y arquitectura formal.</p></div></div>
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 8</p><h3 class="esc-titulo">Software con IA</h3><p class="esc-hace">Quiero construir integraciones, APIs y arquitectura formal.</p></div></div>
         <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
       </div>
       <div class="level-panel" id="panel-9" data-n="9" role="tabpanel" aria-labelledby="tab-9" tabindex="-1">
-        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 9</p><h3 class="esc-titulo">Sistemas integrados</h3><p class="esc-hace">Tengo un ecosistema conectado, siempre con TI y el comité de IA.</p></div></div>
+        <div class="esc-head sin-foto"><div><p class="esc-kicker">Nivel 9</p><h3 class="esc-titulo">Sistemas integrados</h3><p class="esc-hace">Quiero un ecosistema conectado, siempre con TI y el comité de IA.</p></div></div>
         <div class="esc-prox"><p><strong>Próximamente desarrollaremos formaciones para este contenido.</strong> Mientras tanto, lo trabajamos con tu organización en consultoría, junto a TI.</p><a class="btn btn-sec" href="consultoria.html">Ver consultoría</a></div>
       </div>
 
@@ -1021,7 +1021,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
       <div class="por-rol">
         <h3 class="esc-pregunta">Programas por rol</h3>
-        <p class="esc-guia sin-mano">Se suman a cualquier nivel, en formación abierta o para tu equipo.</p>
+        <p class="esc-guia sin-mano">Se suman a cualquier nivel. Algunos en formación abierta, todos para tu equipo.</p>
         <div class="courses-grid">
           <div class="ccard">
             <div class="ccard-num">Programa por rol</div>
@@ -1043,7 +1043,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Para jefaturas que enfrentan miedo o resistencia en sus equipos. Este programa convierte líderes en agentes de adopción.</p>
             <div class="ccard-lbd">Actividad práctica en cada uno de los 7 módulos</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Líderes · 12h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Líderes · 12h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="ia-para-lideres.html">Ver el curso completo →</a>
           </div>
           <div class="ccard">
@@ -1054,7 +1054,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">IA en todo el ciclo comercial: prospección, personalización, cierre y fidelización.</p>
             <div class="ccard-lbd">Simulación de negociación apoyada por IA</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Ventas · 8h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('IA para Ventas · 8h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="ia-para-ventas.html">Ver el curso completo →</a>
           </div>
           <div class="ccard">
@@ -1065,7 +1065,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
             </div>
             <p class="ccard-desc">Los participantes se animan a proponer, y generan ideas aplicables. De la idea al prototipo en un día.</p>
             <div class="ccard-lbd">Experimentos de IA con casos del negocio real</div>
-            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Laboratorio de Innovación · 8h')">Inscribir este curso</button>
+            <button type="button" class="btn btn-sec btn-block" onclick="openGlobalReg('Laboratorio de Innovación · 8h')" data-cta="cta_inscribir">Cotizar para mi equipo</button>
             <a class="ccard-toggle ccard-ver" href="laboratorio-innovacion-ia.html">Ver el curso completo →</a>
           </div>
           <div class="ccard">
@@ -1088,7 +1088,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
     <div id="path-custom">
       <div class="builder-intro">
         <h3 class="builder-h">Elige exactamente lo que necesitas</h3>
-        <p class="lh-sub">Selecciona los contenidos que quieres incluir en tu programa. Te generamos el presupuesto a medida.</p>
+        <p class="lh-sub">Selecciona los cursos que quieres incluir en tu programa. Te generamos el presupuesto a medida.</p>
       </div>
 
       <div id="builder-levels"></div>
@@ -1096,7 +1096,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
       <div style="margin-bottom:1.25rem">
         <div class="builder-sum-t">Tu programa personalizado</div>
         <div class="builder-summary" id="builderSummary">
-          <div class="builder-summary-empty">Selecciona contenidos para ver el resumen.</div>
+          <div class="builder-summary-empty">Selecciona cursos para ver el resumen.</div>
         </div>
       </div>
 
@@ -1237,12 +1237,12 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this.parentNode)"><span>¿Cuáles son los precios de los programas?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
-        <div class="faq-a">Publicamos el precio de la formación abierta: $350.000 CLP por persona en los talleres de 4 horas y 900 USD por persona en IA para Ejecutivos, de 12 horas. Las formaciones in company y los grupos cerrados se cotizan, porque dependen del programa, la cantidad de personas y el contexto de tu organización. Te entregamos la propuesta en la sesión ejecutiva de 30 minutos, sin costo.</div>
+        <div class="faq-a">Publicamos el precio de la formación abierta: $350.000 CLP por persona en los talleres de 4 horas y 900 USD por persona en IA para Ejecutivos, de 12 horas. Claude para profesionales, desde enero, dura 6 horas y cuesta $432.000 CLP por persona. Las formaciones in company y los grupos cerrados se cotizan, porque dependen del programa, la cantidad de personas y el contexto de tu organización. Te entregamos la propuesta en la sesión ejecutiva de 30 minutos, sin costo.</div>
       </div>
 
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this.parentNode)"><span>¿Puedo combinar módulos de diferentes niveles en un solo programa?</span><span class="faq-icon" aria-hidden="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button>
-        <div class="faq-a">Sí. El Constructor de curso en esta página te permite seleccionar exactamente los contenidos que necesitas, de cualquier nivel. Al solicitar presupuesto, diseñamos juntos la secuencia, duración y objetivos del programa personalizado para tu organización.</div>
+        <div class="faq-a">Sí. El Constructor de curso en esta página te permite seleccionar exactamente los cursos que necesitas, de cualquier nivel. Al solicitar presupuesto, diseñamos juntos la secuencia, duración y objetivos del programa personalizado para tu organización.</div>
       </div>
 
     </div>
@@ -1584,6 +1584,9 @@ const BUILDER_DATA = [
     { id:'cp', name:'Claude para profesionales', hours:6, desc:'Del prompt al sistema con tu propia tarea; abierta o para tu equipo de líderes' },
     { id:'cg', name:'Claude para gerentes', hours:4, desc:'Del prompt al sistema: proyectos, skills, conectores y tareas programadas' }
   ]},
+  { level:4, name:'Automatizaciones', courses:[
+    { id:'as', name:'Automatización de certificados con Google Apps Script', hours:7, rango:'6 a 8', desc:'Certificados que se generan y se envían solos, con código' }
+  ]},
   { level:5, name:'Hiperautomatizaciones', courses:[
     { id:'ws', name:'Agentes de IA con Google Workspace Studio', hours:4, desc:'Agentes que procesan correos, redactan minutas y agendan, sin código' }
   ]},
@@ -1607,10 +1610,10 @@ function buildBuilder() {
       <div class="builder-items">
         ${lvl.courses.map(c => `
           <label class="builder-item">
-            <input type="checkbox" class="builder-check" data-id="${c.id}" data-name="${c.name}" data-hours="${c.hours}" onchange="updateBuilder()">
+            <input type="checkbox" class="builder-check" data-id="${c.id}" data-name="${c.name}" data-hours="${c.hours}" data-rango="${c.rango || ''}" onchange="updateBuilder()">
             <div class="builder-item-info">
               <div class="builder-item-name">${c.name}</div>
-              <div class="builder-item-meta">${String(c.hours).replace(".", ",")} h · ${c.desc}</div>
+              <div class="builder-item-meta">${c.rango || String(c.hours).replace(".", ",")} h · ${c.desc}</div>
             </div>
           </label>`).join('')}
       </div>
@@ -1622,7 +1625,7 @@ function updateBuilder() {
   const selected = [];
   let totalHours = 0;
   document.querySelectorAll('.builder-check:checked').forEach(cb => {
-    selected.push({ name: cb.dataset.name, hours: parseFloat(cb.dataset.hours) });
+    selected.push({ name: cb.dataset.name, hours: parseFloat(cb.dataset.hours), rango: cb.dataset.rango });
     totalHours += parseFloat(cb.dataset.hours);
   });
 
@@ -1633,7 +1636,7 @@ function updateBuilder() {
   const submitBtn = document.getElementById('builderSubmit');
 
   if (selected.length === 0) {
-    summary.innerHTML = '<div class="builder-summary-empty">Selecciona contenidos para ver el resumen.</div>';
+    summary.innerHTML = '<div class="builder-summary-empty">Selecciona cursos para ver el resumen.</div>';
     submitBtn.disabled = true;
     return;
   }
@@ -1641,9 +1644,9 @@ function updateBuilder() {
   submitBtn.disabled = false;
   summary.innerHTML = `
     <div class="builder-tags">
-      ${selected.map(s => `<span class="builder-tag">${s.name} (${String(s.hours).replace(".", ",")} h)</span>`).join('')}
+      ${selected.map(s => `<span class="builder-tag">${s.name} (${s.rango || String(s.hours).replace(".", ",")} h)</span>`).join('')}
     </div>
-    <div class="builder-total">${selected.length} módulo${selected.length > 1 ? 's' : ''} seleccionado${selected.length > 1 ? 's' : ''} · Total: <strong>${totalHours}h</strong></div>
+    <div class="builder-total">${selected.length} curso${selected.length > 1 ? 's' : ''} seleccionado${selected.length > 1 ? 's' : ''} · Total: <strong>${selected.some(s => s.rango) ? 'cerca de ' : ''}${String(totalHours).replace(".", ",")} h</strong></div>
   `;
 }
 
