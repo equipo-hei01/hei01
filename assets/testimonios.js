@@ -20,6 +20,8 @@
      Sin video, la tarjeta muestra solo la cita.
      Un grupo puede llevar un botón (cta) que cambia solo después de una fecha:
        cta: { hasta: 'AAAA-MM-DD' (último día en que se muestra «antes»), antes: {texto, url}, despues: {texto, url} }
+     Con varias fechas: cta.fechas = [{ hasta, texto, url, extra: {texto, url} (enlace opcional al lado) }, …] en orden;
+     se muestra la primera que no venció y, cuando vencen todas, «despues».
      Con cta.espera el grupo lleva una lista de espera: un formulario corto (nombre y correo) que se abre en la misma
      página y guarda en la planilla de HEI01. Antes de la fecha se ofrece como enlace secundario; después, es el botón.
        espera: { enlace (texto del enlace secundario), titulo, origen (cómo queda marcado en la planilla), curso } */
@@ -60,11 +62,15 @@
           video: 'assets/testimonios/claude/nicol-tatiana-sanchez.mp4', poster: 'assets/testimonios/claude/nicol-tatiana-sanchez.webp' }
       ],
       cta: {
-        hasta: '2026-12-29',
-        antes: { texto: 'Inscribirme · martes 29 de diciembre', url: 'https://luma.com/rnh08b6u?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-29&utm_content=testimonios' },
+        fechas: [
+          { hasta: '2026-12-29', texto: 'Inscribirme · martes 29 de diciembre', url: 'https://luma.com/rnh08b6u?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-29&utm_content=testimonios' },
+          { hasta: '2027-01-16', texto: 'Inscribirme · Santiago, sábado 23 de enero', url: 'https://luma.com/ybtqo1g8?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-23&utm_content=testimonios',
+            extra: { texto: 'o inscribirme en Valparaíso, sábado 16 de enero', url: 'https://luma.com/rn5dmjlc?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-16&utm_content=testimonios' } },
+          { hasta: '2027-01-23', texto: 'Inscribirme · Santiago, sábado 23 de enero', url: 'https://luma.com/ybtqo1g8?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-23&utm_content=testimonios' }
+        ],
         despues: { texto: 'Inscríbete en la lista de espera', url: 'contact/?opcion=lista-espera-claude' },
         espera: {
-          enlace: '¿No puedes el 29? Anótate para la próxima fecha',
+          enlace: '¿No te calza la fecha? Anótate para la próxima',
           titulo: 'Te avisamos cuando abramos la próxima fecha',
           origen: 'Lista de espera · Claude para profesionales',
           curso: 'Claude para profesionales'
@@ -124,8 +130,16 @@
 
   function boton(cta, k) {
     if (!cta) return '';
-    var pasado = !!(cta.hasta && hoyChile() > cta.hasta);
-    var op = pasado ? cta.despues : cta.antes;
+    var hoy = hoyChile(), pasado, op;
+    if (cta.fechas) {
+      op = null;
+      for (var i = 0; i < cta.fechas.length; i++) { if (hoy <= cta.fechas[i].hasta) { op = cta.fechas[i]; break; } }
+      pasado = !op;
+      if (pasado) op = cta.despues;
+    } else {
+      pasado = !!(cta.hasta && hoy > cta.hasta);
+      op = pasado ? cta.despues : cta.antes;
+    }
     var e = cta.espera;
     var abre = e ? ' type="button" data-espera-abre aria-expanded="false" aria-controls="tst-espera-' + k + '" data-sin-cta' : '';
     var principal = '';
@@ -137,6 +151,8 @@
         var externo = /^https:/.test(url);
         principal = '<a class="tst-boton" href="' + esc(url) + '"' + (externo ? ' target="_blank" rel="noopener"' : '') + '>' + esc(op.texto) + ' <span aria-hidden="true">→</span></a>';
       }
+      var x = op && op.extra && enlace(op.extra.url);
+      if (x) principal += '<a class="tst-enlace" href="' + esc(x) + '"' + (/^https:/.test(x) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(op.extra.texto) + '</a>';
     }
     if (!principal && !e) return '';
     return '<div class="tst-cta">' + principal +
