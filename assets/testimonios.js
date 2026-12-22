@@ -64,9 +64,9 @@
       cta: {
         fechas: [
           { hasta: '2026-12-29', texto: 'Inscribirme · martes 29 de diciembre', url: 'https://luma.com/rnh08b6u?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2026-12-29&utm_content=testimonios' },
-          { hasta: '2027-01-16', texto: 'Inscribirme · Santiago, sábado 23 de enero', url: 'https://luma.com/ybtqo1g8?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-23&utm_content=testimonios',
-            extra: { texto: 'o inscribirme en Valparaíso, sábado 16 de enero', url: 'https://luma.com/rn5dmjlc?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-16&utm_content=testimonios' } },
-          { hasta: '2027-01-23', texto: 'Inscribirme · Santiago, sábado 23 de enero', url: 'https://luma.com/ybtqo1g8?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-23&utm_content=testimonios' }
+          { hasta: '2027-01-23', texto: 'Inscribirme · Santiago, sábado 23 de enero', url: 'https://luma.com/ybtqo1g8?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-23&utm_content=testimonios',
+            extra: { texto: 'o inscribirme en Valparaíso, sábado 30 de enero', url: 'https://luma.com/rn5dmjlc?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-30&utm_content=testimonios' } },
+          { hasta: '2027-01-30', texto: 'Inscribirme · Valparaíso, sábado 30 de enero', url: 'https://luma.com/rn5dmjlc?utm_source=hei01&utm_medium=web&utm_campaign=claude-profesionales-2027-01-30&utm_content=testimonios' }
         ],
         despues: { texto: 'Inscríbete en la lista de espera', url: 'contact/?opcion=lista-espera-claude' },
         espera: {
