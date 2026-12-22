@@ -248,8 +248,8 @@
   "criterio": "El puntaje total importa menos que el orden. Si un paso de más adelante te salió mejor que uno anterior, tu organización está acelerando antes de ordenar: ahí aparecen los pilotos sin dueño y las licencias sin criterio.",
   "pregunta": "¿En qué paso quedó tu punto de partida?",
   "siguiente": {
-   "texto": "Si quieres revisar tu resultado conmigo y ver cuál sería el primer paso en tu organización, conversemos 30 minutos, sin presión.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres revisar tu resultado conmigo y ver cuál sería el primer paso en tu organización, conversemos 60 minutos, sin presión.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -410,8 +410,8 @@
   "criterio": "No necesitas todas las respuestas: necesitas criterio para decidir qué va primero. El orden importa: si orientas sin antes ordenar, el primer error frena todo lo demás. Y recién con esos pasos firmes, aceleramos.",
   "pregunta": "¿Cuántas pudiste responder con evidencia?",
   "siguiente": {
-   "texto": "Si quieres revisar tus respuestas con alguien que lo ha visto en otros comités, conversemos 30 minutos, sin presión.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres revisar tus respuestas con alguien que lo ha visto en otros comités, conversemos 60 minutos, sin presión.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -523,7 +523,7 @@
   "pregunta": "¿Qué regla te costaría más acordar en tu organización?",
   "siguiente": {
    "texto": "Si quieres ordenar la IA de tu organización con método, conversemos.",
-   "cta": "Agendar 30 minutos",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -588,8 +588,8 @@
   "criterio": "Las celdas rojas son el valor del ejercicio. Si nadie sabe quién responde, es un problema de orden, y se resuelve antes del próximo piloto.",
   "pregunta": "¿Cuántas celdas te quedaron en rojo?",
   "siguiente": {
-   "texto": "Si quieres ordenarlo con tu comité, conversemos 30 minutos.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres ordenarlo con tu comité, conversemos 60 minutos.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -630,8 +630,8 @@
   "criterio": "Antes de mirar el resultado, anota cuál crees que es tu dimensión más débil. Si no coincide con la que te sale, esa diferencia es el primer tema para tu equipo directivo.",
   "pregunta": "¿Qué dimensión te salió más baja, y coincide con la que esperabas?",
   "siguiente": {
-   "texto": "Si quieres revisar el resultado conmigo, agenda 30 minutos.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres revisar el resultado conmigo, agenda 60 minutos.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -764,8 +764,8 @@
   "criterio": "Cerrar un piloto que no funcionó también es un buen resultado: libera presupuesto y credibilidad para el siguiente. Lo que no puede pasar es que no termine nunca.",
   "pregunta": "¿Tu piloto actual tiene fecha de término?",
   "siguiente": {
-   "texto": "Si quieres diseñar el piloto con acompañamiento, conversemos 30 minutos.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres diseñar el piloto con acompañamiento, conversemos 60 minutos.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -870,8 +870,8 @@
   "criterio": "Lo que frena a los equipos es el miedo que nadie gestiona. La salida es personas e IA trabajando juntas.",
   "pregunta": "¿Cuál de las cinco te cuesta más hoy?",
   "siguiente": {
-   "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 30 minutos conmigo.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres diseñar el plan de formación en IA de tus equipos, agenda 60 minutos conmigo.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
@@ -953,8 +953,8 @@
   "criterio": "Hazlo CON la persona, nunca sobre ella. El mismo ejercicio hecho a sus espaldas genera exactamente el miedo que quieres evitar.",
   "pregunta": "¿Qué tarea quedó en la columna humana y te sorprendió?",
   "siguiente": {
-   "texto": "Si quieres diseñar la formación de tus equipos rol por rol, conversemos 30 minutos.",
-   "cta": "Agendar 30 minutos",
+   "texto": "Si quieres diseñar la formación de tus equipos rol por rol, conversemos 60 minutos.",
+   "cta": "Agendar 60 minutos",
    "url": "../contact/"
   }
  },
