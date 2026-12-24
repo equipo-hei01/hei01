@@ -15,8 +15,8 @@
 .pie-hei-redes svg{width:24px;height:24px}
 .pie-hei-linea{height:1px;background:#5C5C66;opacity:.1;margin-top:32px}
 .pie-hei-base{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:32px}
-.pie-hei-legal{display:flex;flex-wrap:wrap;gap:8px 24px}
-.pie-hei-legal a,.pie-hei-boton{font-size:14px;font-weight:500;line-height:26px;color:#5C5C66;text-decoration:none}
+.pie-hei-legal{display:flex;flex-wrap:wrap;gap:0 24px}
+.pie-hei-legal a,.pie-hei-boton{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;line-height:26px;color:#5C5C66;text-decoration:none}
 .pie-hei-legal a:hover,.pie-hei-boton:hover{color:#0D0D12;text-decoration:underline}
 .pie-hei-legal a:focus-visible,.pie-hei-boton:focus-visible{outline:2px solid #0D0D12;outline-offset:3px}
 .pie-hei-copy{margin:0;font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:26px;color:#5C5C66}
