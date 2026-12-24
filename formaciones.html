@@ -48,7 +48,7 @@
 .esc-paso.prox.active{background:#fff}
 .esc-num{font-size:12px;color:var(--suave);font-weight:500}
 .esc-nom{font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.01em;hyphens:manual;overflow-wrap:break-word}
-.esc-et{font-size:11.5px;font-weight:600;color:var(--suave)}
+.esc-et{font-size:12px;font-weight:600;color:var(--suave)}
 .esc-paso.active .esc-et{color:var(--tinta)}
 #path-paquetes .level-panel{background:var(--lila);border-radius:20px;padding:24px;margin-bottom:1rem}
 #path-paquetes .level-panel:focus{outline:none}
@@ -78,7 +78,7 @@
   .tarea-pasos{grid-template-columns:minmax(0,1fr)}
   .tarea-pasos li{border-right:0;border-bottom:1px solid var(--linea)}
 }
-@media(max-width:480px){.esc-paso{margin-left:calc(var(--i) * 5px)}.esc-num{min-width:0;display:none}.esc-et{font-size:11px}}
+@media(max-width:480px){.esc-paso{margin-left:calc(var(--i) * 5px)}.esc-num{min-width:0;display:none}}
 /* === TOKENS === */
 :root{
 /* alias legado: los nombres antiguos se mantienen, con valores del tema claro */
@@ -374,7 +374,7 @@ h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
 .iae-mods{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;counter-reset:m}
 .iae-mods li{border-top:2px solid var(--tinta);padding-top:10px;font-size:14px;color:var(--suave);line-height:1.45}
 .iae-mods li::before{counter-increment:m;content:"0" counter(m);display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--rosa)}
-.iae-alias{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
+.iae-alias{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin-bottom:4px}
 .iae-mods strong{display:block;font-size:16px;font-weight:500;color:var(--tinta);margin:2px 0 2px}
 @media (max-width:640px){.iae-mods{grid-template-columns:1fr}}
 /* === TARJETA CLAUDE === */

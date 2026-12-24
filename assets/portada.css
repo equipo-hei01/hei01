@@ -290,7 +290,7 @@ section{overflow:clip}
 .cifra{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:88px;align-items:center;padding:44px 0 40px;position:relative}
 .cifra-pre{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;line-height:1.4;color:var(--g4);margin-bottom:10px}
 .cifra-n{font-size:clamp(2rem,3.7vw,2.8rem);font-weight:400;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.coral .cifra-u{color:inherit}
+.coral .cifra-u{color:var(--g4)}
 .cifra-u{font-size:.55em;letter-spacing:-.02em;color:var(--g4);margin-left:.15em}
 .cifra-d{color:var(--g5);max-width:360px;font-size:15.5px;line-height:1.6}
 .cifra-tag{margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--negro)}
