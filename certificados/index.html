@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valida un certificado de HEI01 | HEI01</title>
+<meta name="description" content="Escribe el ID y el nombre que aparecen en el certificado y comprueba si fue emitido por HEI01.">
+<meta name="robots" content="noindex">
+<!-- Sin canonical ni og:url a propósito: apuntarían a la dirección sin ID y el enlace compartido podría perderlo. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HEI01">
+<meta property="og:title" content="Valida un certificado de HEI01">
+<meta property="og:description" content="Escribe el ID y el nombre que aparecen en el certificado y comprueba si fue emitido por HEI01.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:image" content="https://hei01.com/certificados/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/marca/hei01-icono.svg">
+<!-- Sin analítica a propósito: la dirección puede traer el ID del certificado de una persona. -->
+<link rel="stylesheet" href="/assets/pie.css?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/portada.css?v=38">
+<link rel="stylesheet" href="/assets/menu-movil.css?v=4">
+<link rel="stylesheet" href="/assets/certificado.css?v=1">
+<script src="/assets/menu-movil.js?v=2" defer></script>
+<script src="/assets/certificado.js?v=1" defer></script>
+</head>
+<body>
+<nav class="nav-pill" aria-label="Principal">
+  <a href="/" class="nav-logo" aria-label="HEI01, ir al inicio"><img src="/assets/marca/hei01-compacto.svg" alt="HEI01" width="96" height="32"></a>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Inicio</a><a href="/consultoria.html" class="nav-link">Consultoría</a>
+    <a href="/formaciones.html" class="nav-link">Formaciones</a>
+    <a href="/conferencias.html" class="nav-link">Conferencias</a>
+    <a href="/quienes-somos.html" class="nav-link">Quiénes somos</a>
+    <a href="/recursos/" class="nav-link">Recursos</a>
+    <a href="/contact/" class="btn btn-pri nav-cta">Agendar sesión →</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-drop" aria-label="Menú"><svg class="ico-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="ico-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="nav-drop" id="nav-drop" aria-label="Menú móvil" hidden><a href="/">Inicio</a><a href="/consultoria.html">Consultoría</a><a href="/formaciones.html">Formaciones</a><a href="/conferencias.html">Conferencias</a><a href="/quienes-somos.html">Quiénes somos</a><a href="/recursos/">Recursos</a><a href="/contact/" class="nav-drop-cta">Agendar sesión →</a></nav>
+</nav>
+
+<main>
+<section class="cert-hero" aria-labelledby="cert-titulo">
+  <div class="contenedor cert-in" id="cert-entrada">
+    <div class="cert-texto">
+      <h1 id="cert-titulo" class="headline">Comprueba si un certificado es de HEI01.</h1>
+      <p>Escribe el ID y el nombre tal como aparecen en el certificado. Los comparamos con nuestro registro de participantes.</p>
+    </div>
+    <div class="cert-ficha">
+      <!-- data-api: dirección /exec de la web app de Apps Script (15_ValidacionWeb.gs) -->
+      <form id="cert-form" data-api="https://script.google.com/macros/s/AKfycbyGC9ytHcCN1U_ZNFYcI_TsE-HoCi93WsMjrPFVVikmviwCp5JyMPUDr01spUkgzMuI/exec" data-muestra="/certificados/muestra.png">
+        <div class="cert-campo"><label for="cert-id">ID del certificado</label><input id="cert-id" name="id" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cert-id-ayuda"><span class="cert-ayuda" id="cert-id-ayuda">Tiene este formato: CLPRIA-20261218-A1B2</span></div>
+        <div class="cert-campo"><label for="cert-nombre">Nombre de la persona</label><input id="cert-nombre" name="nombre" required maxlength="120" autocomplete="off" spellcheck="false"></div>
+        <button type="submit" class="btn btn-pri" id="cert-boton">Validar certificado</button>
+        <noscript><p>Activa JavaScript para validar el certificado.</p></noscript>
+      </form>
+      <div id="cert-resultado" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="contenedor cert-vista" id="cert-vista" hidden></div>
+</section>
+<template id="cert-t-valido">
+  <p class="cert-aviso" hidden>Esta es una muestra con una persona ficticia. No acredita ninguna formación.</p>
+  <div class="cert-diploma">
+    <p class="cert-espera">Cargando la imagen del certificado…</p>
+    <img class="cert-img" width="1600" height="900" alt="" hidden>
+  </div>
+  <div class="cert-detalle">
+    <p class="cert-estado"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>Certificado válido</p>
+    <h1 class="headline" data-campo="nombre" tabindex="-1"></h1>
+    <p class="cert-curso">Participó y aprobó la formación <strong data-campo="curso"></strong>, dictada por HEI01.</p>
+    <dl class="cert-datos">
+      <div><dt>Emitido en</dt><dd data-campo="emitido"></dd></div>
+      <div><dt>Duración</dt><dd data-campo="duracion"></dd></div>
+      <div class="ancho"><dt>ID del certificado</dt><dd data-campo="credencial"></dd></div>
+    </dl>
+    <button type="button" class="enlace cert-otro">Validar otro certificado</button>
+  </div>
+  <div class="cert-publicar" hidden>
+    <h2 class="headline">Publica tu diploma en LinkedIn</h2>
+    <button type="button" class="btn btn-pri cert-compartir" hidden>Compartir desde este dispositivo</button>
+    <ol>
+      <li><h3>Descarga la imagen</h3><p>Es la que se verá en tu publicación.</p><a class="btn cert-bajar" hidden>Descargar diploma</a></li>
+      <li><h3>Ajusta el texto</h3><textarea rows="7" aria-label="Texto de la publicación"></textarea></li>
+      <li><h3>Abre LinkedIn</h3><p>Agrega la imagen con el ícono de foto. Si el texto no aparece, pégalo: ya quedó copiado. Para etiquetar a HEI01, vuelve a escribir @HEI01 y elige la página en la lista.</p><a class="btn btn-pri cert-abrir" target="_blank" rel="noopener">Abrir LinkedIn</a></li>
+    </ol>
+  </div>
+</template>
+<template id="cert-t-no"><div class="cert-res">
+  <h2>No encontramos un certificado con esos datos</h2>
+  <p>Revisa que el ID y el nombre estén escritos como en el certificado. Si coinciden y sigue sin aparecer, <a href="/contact/">escríbenos</a>.</p>
+</div></template>
+<template id="cert-t-error"><div class="cert-res">
+  <h2>No pudimos hacer la consulta</h2>
+  <p>Esto no significa que el certificado sea falso. Inténtalo de nuevo en un momento.</p>
+</div></template>
+</main>
+
+<footer data-componente="pie"><nav aria-label="Pie de página"><a href="/">HEI01</a> · <a href="/formaciones.html">Formaciones</a> · <a href="/recursos/">Recursos</a></nav></footer>
+<script src="/assets/pie.js?v=5" data-base="/" defer></script>
+</body>
+</html>

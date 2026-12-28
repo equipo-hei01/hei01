@@ -1,0 +1,56 @@
+/* Validación de certificados (certificados/). Usa la base de portada.css. */
+.cert-hero{padding:152px 0 96px}
+.cert-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;max-width:var(--ancho-ancho)}
+.cert-texto h1{font-size:clamp(2rem,3.8vw,3.2rem);margin-bottom:20px}
+.cert-texto p{font-size:clamp(1.02rem,1.6vw,1.15rem);color:var(--g5);max-width:460px}
+.cert-ficha{background:var(--blanco);border:1px solid var(--g2);border-radius:20px;padding:32px;box-shadow:var(--sombra)}
+.cert-campo{margin-bottom:20px}
+.cert-campo label{display:block;margin-bottom:6px;font-size:15px;font-weight:600;color:var(--negro)}
+.cert-campo input{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--g4);border-radius:10px;background:var(--blanco);color:var(--negro);font:inherit;font-size:16px}
+.cert-campo input:focus-visible{outline:2px solid var(--negro);outline-offset:2px}
+.cert-ayuda{display:block;margin-top:6px;font-size:14px;color:var(--g4)}
+.cert-ficha .btn{width:100%}
+.cert-ficha .btn[disabled]{opacity:.6;cursor:progress}
+.cert-res{margin-top:28px;padding-top:28px;border-top:1px solid var(--g2)}
+.cert-res h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;color:var(--negro)}
+.cert-res p{color:var(--g5)}
+.cert-res a{color:var(--negro);text-decoration-color:var(--coral);text-underline-offset:3px}
+.cert-hero [hidden]{display:none}
+
+/* Resultado: el diploma es lo primero */
+.cert-vista{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 56px;align-items:center;max-width:var(--ancho-ancho)}
+.cert-aviso{grid-column:1/-1;padding:10px 14px;border:1px solid var(--g2);border-radius:10px;background:var(--blanco);color:var(--g5);font-size:14px}
+.cert-img{display:block;width:100%;height:auto;border:1px solid var(--g2);border-radius:14px;box-shadow:var(--sombra-alta)}
+.cert-espera{display:grid;place-items:center;aspect-ratio:16/9;padding:20px;border:1px dashed var(--g4);border-radius:14px;background:var(--blanco);color:var(--g5);text-align:center}
+.cert-estado{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:8px 16px;border-radius:100px;background:var(--negro);color:var(--blanco);font-size:14px;font-weight:500}
+.cert-estado svg{color:var(--coral)}
+.cert-detalle h1{font-size:clamp(2rem,3.4vw,2.9rem);margin-bottom:12px;overflow-wrap:anywhere;outline:0}
+.cert-curso{font-size:1.08rem;color:var(--g5);margin-bottom:24px}
+.cert-curso strong{color:var(--negro);font-weight:600}
+.cert-datos{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;padding:20px 0;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.cert-datos .ancho{grid-column:1/-1}
+.cert-datos dt{font-size:13px;color:var(--g4);margin-bottom:2px}
+.cert-datos dd{margin:0;font-weight:600;color:var(--negro);overflow-wrap:anywhere}
+.cert-otro{margin-top:10px;padding:0;border:0;background:none;font-family:inherit;font-size:15px;cursor:pointer}
+
+.cert-publicar{grid-column:1/-1;margin-top:40px;padding:44px;border:1px solid var(--g2);border-radius:20px;background:var(--blanco);box-shadow:var(--sombra)}
+.cert-publicar h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:28px}
+.cert-publicar ol{list-style:none;counter-reset:p;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:36px;margin:0;padding:0}
+.cert-publicar li{counter-increment:p;display:flex;flex-direction:column;align-items:flex-start}
+.cert-publicar li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;margin-bottom:12px;border:1.5px solid var(--negro);border-radius:50%;font-size:14px;font-weight:600}
+.cert-publicar h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.cert-publicar li p{font-size:15px;color:var(--g5);margin-bottom:20px}
+.cert-publicar .btn{padding:14px 24px;margin-top:auto}
+.cert-publicar .cert-compartir{width:100%;margin:0 0 28px}
+.cert-bajar{border:1.5px solid var(--negro);color:var(--negro)}
+.cert-bajar:hover{border-color:var(--coral);box-shadow:var(--anillo)}
+.cert-publicar textarea{display:block;width:100%;padding:12px 14px;border:1px solid var(--g4);border-radius:10px;font:inherit;font-size:16px;line-height:1.45;color:var(--negro);resize:vertical}
+.cert-publicar textarea:focus-visible{outline:2px solid var(--negro);outline-offset:2px}
+@media (max-width:900px){
+  .cert-hero{padding:112px 0 72px}
+  .cert-in,.cert-vista,.cert-publicar ol{grid-template-columns:minmax(0,1fr)}
+  .cert-in{gap:32px}
+  .cert-vista{gap:28px}
+  .cert-ficha{padding:24px 20px}
+  .cert-publicar{margin-top:12px;padding:28px 20px}
+}
