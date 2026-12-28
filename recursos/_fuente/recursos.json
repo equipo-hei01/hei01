@@ -459,7 +459,7 @@
   "titulo": "Plantilla: política de uso de IA en una página",
   "seo_titulo": "Plantilla de política de uso de IA en una página | HEI01",
   "seo_descripcion": "Plantilla gratis de política de uso de IA en una página: qué sí, qué no, con qué datos y a quién preguntar. Reglas claras que todos entienden.",
-  "fecha": "2026-12-09",
+  "fecha": "2026-12-28",
   "publicado": "2026-11-25",
   "para": [
    "directorio",
@@ -475,6 +475,11 @@
   "para_que": "Pasar de prohibir (y que la usen a escondidas) a reglas claras que todos entienden.",
   "necesitas": "30 minutos con alguien de TI o de riesgo y alguien de personas.",
   "bloques": [
+   {
+    "tipo": "texto",
+    "titulo": "¿Qué debe incluir una política de uso de IA?",
+    "texto": "Una política de uso de IA dice para qué se usa la IA y para qué no, qué datos se pueden ingresar y cuáles nunca, qué herramientas están aprobadas, quién revisa lo que produce, a quién preguntar y cada cuánto se revisan las reglas. Cabe en una página."
+   },
    {
     "tipo": "tabla",
     "titulo": "Complétala con tu equipo",
