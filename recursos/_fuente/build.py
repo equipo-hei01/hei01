@@ -350,6 +350,13 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .hoja .tipo{margin-top:4px}
 .hoja h3{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .hoja p{font-size:15px}
+.imagenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:14px 0}
+.imagenes figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.imagenes figure.ancha{grid-column:1/-1}
+.imagenes img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--sombra)}
+.imagenes figcaption{font-size:14px;color:var(--suave);line-height:1.45}
+.puntos-lista{padding-left:22px;margin:10px 0}
+.puntos-lista li{margin:6px 0}
 .nota{margin-top:10px;font-size:13px;color:var(--suave)!important}
 .puente{margin:36px 0;padding:28px;border-radius:20px;background:var(--tinta);color:#fff;box-shadow:var(--sombra-alta)}
 .puente p{font-size:19px;line-height:1.5;letter-spacing:-.015em;margin-bottom:18px}
@@ -639,6 +646,17 @@ def bloque(b):
                 f'<span class="puntos"><i></i><i></i><i></i></span><span>{e(b.get("nota", "Cambia lo que está entre [corchetes]"))}</span>'
                 f'<button class="copiar" type="button">{e(b.get("boton", "Copiar prompt"))}</button></div>'
                 f'<pre>{e(b["texto"])}</pre></div></div>')
+    if t == 'lista':
+        intro = f'<p>{e(b["texto"])}</p>' if b.get('texto') else ''
+        return f'<div class="seccion revela">{tit}{intro}<ul class="puntos-lista">' + ''.join(f'<li>{e(i)}</li>' for i in b['items']) + '</ul></div>'
+    if t == 'imagenes':
+        intro = f'<p>{e(b["texto"])}</p>' if b.get('texto') else ''
+        figs = ''
+        for i in b['items']:
+            ancha = ' class="ancha"' if i['ancho'] > i['alto'] else ''
+            figs += (f'<figure{ancha}><img src="{e(i["imagen"])}" alt="{e(i["alt"])}" width="{i["ancho"]}" height="{i["alto"]}" loading="lazy" decoding="async">'
+                     f'<figcaption>{e(i["pie"])}</figcaption></figure>')
+        return f'<div class="seccion revela">{tit}{intro}<div class="imagenes">{figs}</div></div>'
     if t == 'ejemplo':
         return f'<div class="caja revela">{tit}<p class="suave">{e(b["texto"])}</p></div>'
     if t == 'boton':

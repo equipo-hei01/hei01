@@ -1,5 +1,282 @@
 [
  {
+  "slug": "guia-2027-reel-google-vids",
+  "titulo": "Guía 2027: sal de tu perfil de Instagram con IA en Google Vids",
+  "h1": "Este 2027, sal de tu perfil.",
+  "seo_titulo": "Guía 2027: tu reel con IA en Google Vids, gratis | HEI01",
+  "seo_descripcion": "Paso a paso para un reel de Año Nuevo en Google Vids: sales del círculo de tu foto de perfil. Fotos que preparar, imágenes base y prompts por escena.",
+  "og_imagen": "guia-2027/guia-2027-og.jpg",
+  "og_alt": "Guía 2027: el mural del perfil de Instagram con luces y el turnaround de cuerpo entero",
+  "fecha": "2026-12-29",
+  "publicado": "2026-12-29",
+  "para": [
+   "emprendedores"
+  ],
+  "necesidad": [
+   "comunicar"
+  ],
+  "tipo": "guia",
+  "herramienta": "Google Vids y Gemini",
+  "minutos": 60,
+  "palabra": "2027",
+  "resumen": "Con esta guía armas un reel de unos 30 segundos: se encienden las luces de tu perfil, sales del círculo de tu foto, abres un cajón con globos 2027 y celebras con confeti. Todo se hace en Google Vids con tu cuenta de Google.",
+  "para_que": "Hacer tu reel de Año Nuevo con IA, con tu cara de verdad, sin pagar créditos y en una tarde: qué fotos preparar, qué imágenes base pedirle a la IA, qué prompt va en cada escena y cómo montarlo.",
+  "necesitas": "Solo tu cuenta de Google y un computador; no necesitas pagar créditos de IA. Según Google, con una cuenta personal puedes generar 6 clips de video con IA gratis al mes, y este reel usa 4 (fuentes: TechRepublic, sept. 2026, y el blog de Google).",
+  "bloques": [
+   {
+    "tipo": "lista",
+    "titulo": "Antes de empezar",
+    "items": [
+     "Entra desde el computador: la generación con IA no funciona en el celular.",
+     "Pide 1 variante por escena para no gastar tu cupo; si una escena sale mal, te quedan 2 intentos ese mes.",
+     "Cada clip dura hasta 10 segundos y sale en vertical (9:16)."
+    ]
+   },
+   {
+    "tipo": "tabla",
+    "titulo": "Las fotos que debes preparar",
+    "encabezado": [
+     "Foto",
+     "Cómo debe ser",
+     "Para qué sirve"
+    ],
+    "filas": [
+     [
+      "1. Turnaround de cuerpo entero",
+      "Una sola imagen contigo de frente, tres cuartos, de lado y de espalda, fondo claro, con la ropa y los zapatos que quieres en el video",
+      "Que la IA copie tu ropa, tu peinado y tu cuerpo desde cualquier ángulo"
+     ],
+     [
+      "2. Tu cara de cerca",
+      "Bien iluminada, mirando a la cámara, sonriendo",
+      "Que la IA no te cambie la cara"
+     ],
+     [
+      "3. Captura de tu perfil de Instagram",
+      "Desde el celular; se debe ver tu foto, tu nombre, los números, los botones y las primeras fotos",
+      "La escena donde ocurre todo"
+     ],
+     [
+      "4. Tu logo (opcional)",
+      "PNG con fondo transparente",
+      "Lo que queda en el círculo cuando sales, si eliges esa opción"
+     ]
+    ],
+    "nota": "La IA mantiene tu cara cuando le das dos referencias tuyas: un turnaround (tú de cuerpo entero en varios ángulos) y una foto de tu cara de cerca."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Si no tienes un turnaround",
+    "nota": "Súbele a Gemini una foto tuya de cuerpo entero con este prompt",
+    "texto": "Create a turnaround reference sheet of the woman in this photo: the same person five times side by side, full body from head to shoes, on a plain light grey background: front, three-quarter front, side profile, three-quarter back and back. Keep her face, hair, body and outfit exactly the same. Photorealistic studio photo, soft even light."
+   },
+   {
+    "tipo": "imagenes",
+    "titulo": "Así se ven mis fotos de referencia",
+    "items": [
+     {
+      "imagen": "guia-2027/turnaround.webp",
+      "alt": "Turnaround: la misma persona de frente, tres cuartos, de lado y de espalda",
+      "ancho": 1000,
+      "alto": 563,
+      "pie": "Turnaround de cuerpo entero, con la ropa del video."
+     },
+     {
+      "imagen": "guia-2027/cara.webp",
+      "alt": "Foto de cara de cerca, bien iluminada y sonriendo",
+      "ancho": 720,
+      "alto": 1231,
+      "pie": "Mi foto de cara, bien iluminada y sonriendo."
+     }
+    ]
+   },
+   {
+    "tipo": "lista",
+    "titulo": "Las imágenes base",
+    "texto": "Antes de abrir Vids, prepara 3 imágenes del mural de tu perfil. Puedes hacerlas con Gemini o con la IA de imágenes que uses, subiéndole la captura de tu perfil y tu turnaround. Primero decide qué quieres que quede en el círculo cuando salgas de él:",
+    "items": [
+     "Círculo vacío: queda en blanco, como si la foto se hubiera escapado.",
+     "Tu logo: queda tu marca en el lugar de tu foto (la opción de este reel).",
+     "Otra foto: por ejemplo, una foto tuya de este año o el número 2027."
+    ]
+   },
+   {
+    "tipo": "tabla",
+    "encabezado": [
+     "Imagen base",
+     "Qué muestra",
+     "En qué escena se usa"
+    ],
+    "filas": [
+     [
+      "1. Sin luz",
+      "El mural con las luces apagadas y la sala en penumbra",
+      "Escena 0, el comienzo antes del like"
+     ],
+     [
+      "2. Con luz",
+      "El mural con las luces encendidas y tú de cuerpo entero dentro del círculo",
+      "Escenas 0 y 1"
+     ],
+     [
+      "3. Después de salir",
+      "El mural con luces y el círculo como lo elegiste: vacío, con tu logo o con otra foto",
+      "Escenas 2 y 3"
+     ]
+    ]
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "1. Imagen base sin luz",
+    "nota": "Sube la captura de tu perfil y tu turnaround",
+    "texto": "Turn this Instagram profile screenshot into a giant printed mural hanging on a wall, vertical 9:16, in a dim room with the lights off and a soft grey floor. Keep every text, number, button and photo of the profile exactly the same. Inside the round profile picture circle, place the woman from the second image, full body, standing and smiling, on a light background. No fairy lights turned on."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "2. Imagen base con luz",
+    "nota": "Sube la captura de tu perfil y tu turnaround",
+    "texto": "Turn this Instagram profile screenshot into a giant printed mural hanging on a wall, vertical 9:16, framed by warm fairy lights that are turned on, with a wooden floor that reflects the lights. Keep every text, number, button and photo of the profile exactly the same. Inside the round profile picture circle, place the woman from the second image, full body, standing and smiling, on a light background."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "3. Imagen base después de salir",
+    "nota": "Sube la imagen base 2 (y tu logo) y elige una opción",
+    "texto": "Keep this image exactly the same, every text, light and photo. Only change what is inside the round profile picture circle: [leave it empty and plain white] / [put this logo centered on a white background] / [put this photo]. Do not add the woman anywhere else."
+   },
+   {
+    "tipo": "imagenes",
+    "titulo": "Mis 3 imágenes base",
+    "texto": "Revisa que los textos de tu perfil se lean bien en las 3 imágenes: si la IA los cambia, vuelve a pedirle que los mantenga iguales.",
+    "items": [
+     {
+      "imagen": "guia-2027/base-1-sin-luz.webp",
+      "alt": "Imagen base 1: el mural del perfil sin luces",
+      "ancho": 720,
+      "alto": 1279,
+      "pie": "1. Sin luz"
+     },
+     {
+      "imagen": "guia-2027/base-2-con-luz.webp",
+      "alt": "Imagen base 2: el mural con luces y la persona dentro del círculo",
+      "ancho": 720,
+      "alto": 1279,
+      "pie": "2. Con luz"
+     },
+     {
+      "imagen": "guia-2027/base-3-despues.webp",
+      "alt": "Imagen base 3: el mural con luces y el logo en el círculo",
+      "ancho": 720,
+      "alto": 1279,
+      "pie": "3. Después de salir, con logo"
+     }
+    ]
+   },
+   {
+    "tipo": "pasos",
+    "titulo": "Paso a paso en Google Vids",
+    "items": [
+     "Entra a vids.new desde el computador y crea un video en blanco.",
+     "En la barra de arriba cambia el tamaño a Retrato (9:16).",
+     "Abre el panel Video con IA (columna derecha) y elige el modo Crear.",
+     "Deja la configuración en vertical, 10 segundos y 1 variante.",
+     "En Añadir, sube tus imágenes como ingredientes (hasta 3 por escena). En el prompt se llaman @Imagen 1, @Imagen 2 y @Imagen 3.",
+     "Pega el prompt de la escena y aprieta la flecha para generar. Cada clip tarda unos 2 minutos.",
+     "Mira el resultado y aprieta Insertar en escena nueva.",
+     "Repite con las 4 escenas, en orden."
+    ]
+   },
+   {
+    "tipo": "tabla",
+    "titulo": "Qué imagen va en cada escena",
+    "encabezado": [
+     "Escena",
+     "@Imagen 1",
+     "@Imagen 2",
+     "@Imagen 3"
+    ],
+    "filas": [
+     [
+      "0. Like y se encienden las luces",
+      "Base 1 sin luz",
+      "Base 2 con luz",
+      "Cara de cerca"
+     ],
+     [
+      "1. Sales del círculo",
+      "Base 2 con luz",
+      "Turnaround",
+      "Cara de cerca"
+     ],
+     [
+      "2. El cajón y los globos",
+      "Base 3 después de salir",
+      "Turnaround",
+      "Cara de cerca"
+     ],
+     [
+      "3. Confeti y fuegos",
+      "Base 3 después de salir",
+      "Turnaround",
+      "Cara de cerca"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Los prompts de cada escena",
+    "texto": "Copia cada prompt y cambia lo que está entre corchetes por tu pelo y tu ropa. Van en inglés porque así la IA respeta mejor los detalles; la frase final sobre la cara es la que evita que te cambie."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Escena 0. Se encienden las luces con un like (recorta el clip a unos 4 segundos)",
+    "nota": "Copia y pega en Video con IA",
+    "texto": "INTRO SCENE. The video starts exactly as @Imagen 1: the Instagram profile mural on the wall in a dim room, with the fairy lights completely OFF, and the small full-body woman standing still inside the round profile picture circle (same face as @Imagen 3). After one second, a big white Instagram \"like\" heart icon pops up in the center of the mural with a tap, turns bright red and pulses once. Right after the like, the warm fairy lights switch on one by one all around the frame until the scene looks exactly like @Imagen 2. The woman inside the circle stays still and smiling. Static camera, no zoom, full mural in frame. Keep all profile text, numbers, buttons, icons and grid photos unchanged and static. Do not alter her face. Photorealistic, warm, cinematic."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Escena 1. Sales del círculo",
+    "nota": "Cambia lo que está entre [corchetes] por tu pelo y tu ropa",
+    "texto": "SCENE 1. Exactly the setting of @Imagen 1: the Instagram profile mural on the wall framed by warm fairy lights, with the woman standing inside the round profile picture circle. The real woman of @Imagen 2 and @Imagen 3 (identical face, identical smile and features, [your hair], [your outfit and shoes] from @Imagen 2) climbs out of the profile circle, steps down in front of the mural and grows to real life size, standing on the floor full body. The profile circle stays empty and plain white. She smiles and waves at the camera. Static camera, medium-wide shot, she stays full body in frame. Keep all profile text, numbers, buttons, icons and grid photos unchanged and static. Do not alter, beautify or replace her face: it must be exactly the face from @Imagen 3 in every frame. Photorealistic, warm, cinematic."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Escena 2. El botón de archivo se vuelve cajón y salen los globos",
+    "nota": "Cambia lo que está entre [corchetes] por tu pelo y tu ropa",
+    "texto": "SCENE 2. Exactly the setting of @Imagen 1: the Instagram profile mural on the wall framed by warm fairy lights, with the logo inside the round profile picture circle. The real woman of @Imagen 2 and @Imagen 3 (identical face, identical smile and features, [your hair], [your outfit and shoes] from @Imagen 2) stands in front of the mural. She walks to the \"Ver archivo\" button and touches it: the flat button magically transforms into a real three-dimensional white drawer that slides out of the wall. She pulls the white drawer open and gold foil number balloons \"2027\" plus gold and champagne balloons float up out of the drawer. She smiles at the camera, surprised and happy. Static camera, medium-wide shot, she stays full body or knees-up in frame. Keep the logo, all profile text, numbers, icons and grid photos unchanged and static. Do not alter, beautify or replace her face: it must be exactly the face from @Imagen 3 in every frame. Photorealistic, warm, festive, cinematic."
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Escena 3. Confeti, fuegos artificiales y globos",
+    "nota": "Cambia lo que está entre [corchetes] por tu pelo y tu ropa",
+    "texto": "SCENE 3. Same setting as @Imagen 1: the Instagram profile mural on the wall framed by warm fairy lights, with gold \"2027\" foil balloons floating beside it. The real woman of @Imagen 2 and @Imagen 3 (identical face, identical smile and features, [your hair], [your outfit and shoes] from @Imagen 2) celebrates the New Year in front of the mural: golden confetti explodes from above and rains down, golden fireworks burst and sparkle around the wall, more gold and champagne balloons drift in. She raises her arms happily, laughs, then looks at the camera and blows a kiss. Static camera, medium-wide shot, she stays full body or knees-up in frame. Keep all profile text, numbers, buttons, icons and grid photos unchanged and static. Do not alter, beautify or replace her face: it must be exactly the face from @Imagen 3 in every frame. Photorealistic, warm, festive, cinematic."
+   },
+   {
+    "tipo": "pasos",
+    "titulo": "Montaje final",
+    "items": [
+     "Recorta la escena 0: selecciona el clip y arrastra su borde derecho hasta que las luces ya estén encendidas (unos 4 segundos). Después usa Escena > Dividir escena en la marca de reproducción y borra el trozo vacío.",
+     "Pon tu logo en el círculo de las escenas 1 y 3: Recursos > Drive y Fotos, elige el PNG y ajústalo con Formato > Opciones de formato (tamaño y posición). En la escena 1, recorta la capa del logo para que aparezca justo cuando sales del círculo.",
+     "Agrega una transición: haz clic en el ícono entre dos escenas y elige Disolver (1,5 segundos) o Parpadeo.",
+     "Revísalo con Reproducir y descárgalo desde Archivo > Descargar en MP4.",
+     "Al publicar, avisa en el texto que el video fue creado con IA a partir de tus fotos."
+    ]
+   },
+   {
+    "tipo": "ejemplo",
+    "titulo": "Si una escena te cambia la cara",
+    "texto": "Vuelve a generarla con tu foto de cerca como @Imagen 3; muchas veces el segundo intento sale mejor."
+   }
+  ],
+  "criterio": "Lo hice para mi propio reel de Año Nuevo y me sirvió para algo más que celebrar: la IA rinde cuando primero ordenas tus insumos. Con las fotos correctas y un prompt por escena, el video sale en una tarde.",
+  "pregunta": "¿Qué quieres dejar en tu círculo este 2027?",
+  "siguiente": {
+   "texto": "Cuando lo publiques, etiquétame: me encantará verlo.",
+   "cta": "Etiquétame en Instagram",
+   "url": "https://www.instagram.com/heileengoodson/",
+   "cta2": "Cuéntame en LinkedIn"
+  }
+ },
+ {
   "slug": "mapa-del-pulpo",
   "titulo": "El mapa del pulpo: mi contenido delegado en agentes de Claude",
   "h1": "Dejé de ser pulpopreneur.",
