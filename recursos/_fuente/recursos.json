@@ -289,6 +289,41 @@
     ]
    },
    {
+    "tipo": "imagenes",
+    "titulo": "Cómo quedan las escenas",
+    "texto": "Así se ve cada escena en mi reel terminado.",
+    "items": [
+     {
+      "imagen": "guia-2027/escena-0.webp",
+      "alt": "Escena 0 del reel: el corazón del like sobre el mural del perfil",
+      "ancho": 540,
+      "alto": 960,
+      "pie": "Escena 0: el like sobre el perfil apagado, justo antes de que se enciendan las luces."
+     },
+     {
+      "imagen": "guia-2027/escena-1.webp",
+      "alt": "Escena 1 del reel: la persona fuera del círculo, frente al mural con luces",
+      "ancho": 540,
+      "alto": 960,
+      "pie": "Escena 1: sales del círculo y quedas de cuerpo entero frente al mural."
+     },
+     {
+      "imagen": "guia-2027/escena-2.webp",
+      "alt": "Escena 2 del reel: el cajón abierto con globos 2027",
+      "ancho": 540,
+      "alto": 960,
+      "pie": "Escena 2: el botón Ver archivo se vuelve cajón y salen los globos 2027."
+     },
+     {
+      "imagen": "guia-2027/escena-3.webp",
+      "alt": "Escena 3 del reel: confeti dorado y globos frente al mural",
+      "ancho": 540,
+      "alto": 960,
+      "pie": "Escena 3: confeti, fuegos artificiales y globos para cerrar."
+     }
+    ]
+   },
+   {
     "tipo": "ejemplo",
     "titulo": "Si una escena te cambia la cara",
     "texto": "Vuelve a generarla con tu foto de cerca como @Imagen 3; muchas veces el segundo intento sale mejor."
