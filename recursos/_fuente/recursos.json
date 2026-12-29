@@ -34,7 +34,7 @@
    },
    {
     "tipo": "tabla",
-    "titulo": "Las fotos que debes preparar",
+    "titulo": "Lo que vas a preparar",
     "encabezado": [
      "Foto",
      "Cómo debe ser",
@@ -65,35 +65,56 @@
     "nota": "La IA mantiene tu cara cuando le das dos referencias tuyas: un turnaround (tú de cuerpo entero en varios ángulos) y una foto de tu cara de cerca."
    },
    {
+    "tipo": "texto",
+    "titulo": "Foto 1. Tu turnaround de cuerpo entero",
+    "texto": "Una sola imagen contigo de frente, tres cuartos, de lado y de espalda, con fondo claro y con la ropa y los zapatos que quieres en el video. Sirve para que la IA copie tu ropa, tu peinado y tu cuerpo desde cualquier ángulo. Si no lo tienes, súbele a Gemini una foto tuya de cuerpo entero con este prompt:"
+   },
+   {
     "tipo": "prompt",
-    "titulo": "Si no tienes un turnaround",
-    "nota": "Súbele a Gemini una foto tuya de cuerpo entero con este prompt",
+    "titulo": "Prompt del turnaround",
+    "nota": "Sube una foto tuya de cuerpo entero",
     "texto": "Create a turnaround reference sheet of the woman in this photo: the same person five times side by side, full body from head to shoes, on a plain light grey background: front, three-quarter front, side profile, three-quarter back and back. Keep her face, hair, body and outfit exactly the same. Photorealistic studio photo, soft even light."
    },
    {
     "tipo": "imagenes",
-    "titulo": "Así se ven mis fotos de referencia",
+    "titulo": "Cómo queda",
     "items": [
      {
       "imagen": "guia-2027/turnaround.webp",
       "alt": "Turnaround: la misma persona de frente, tres cuartos, de lado y de espalda",
       "ancho": 1000,
       "alto": 563,
-      "pie": "Turnaround de cuerpo entero, con la ropa del video."
-     },
+      "pie": "Así queda: tú en cinco ángulos, con la ropa del video."
+     }
+    ]
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Foto 2. Tu cara de cerca",
+    "texto": "Bien iluminada, mirando a la cámara y sonriendo. No necesita prompt: es una foto tuya. Es la que evita que la IA te cambie la cara."
+   },
+   {
+    "tipo": "imagenes",
+    "titulo": "Cómo queda",
+    "items": [
      {
       "imagen": "guia-2027/cara.webp",
       "alt": "Foto de cara de cerca, bien iluminada y sonriendo",
       "ancho": 720,
       "alto": 1231,
-      "pie": "Mi foto de cara, bien iluminada y sonriendo."
+      "pie": "Así queda: cara bien iluminada y sonriendo."
      }
     ]
    },
    {
+    "tipo": "texto",
+    "titulo": "Foto 3. La captura de tu perfil de Instagram",
+    "texto": "Sácala desde el celular; se debe ver tu foto, tu nombre, los números, los botones y las primeras fotos. Es la base de las 3 imágenes que siguen. Si quieres que tu logo quede en el círculo, ten a mano tu logo en PNG con fondo transparente."
+   },
+   {
     "tipo": "lista",
-    "titulo": "Las imágenes base",
-    "texto": "Antes de abrir Vids, prepara 3 imágenes del mural de tu perfil. Puedes hacerlas con Gemini o con la IA de imágenes que uses, subiéndole la captura de tu perfil y tu turnaround. Primero decide qué quieres que quede en el círculo cuando salgas de él:",
+    "titulo": "Decide qué queda en el círculo cuando salgas",
+    "texto": "Antes de hacer las imágenes base, elige qué quieres que quede en el círculo de tu foto cuando salgas de él:",
     "items": [
      "Círculo vacío: queda en blanco, como si la foto se hubiera escapado.",
      "Tu logo: queda tu marca en el lugar de tu foto (la opción de este reel).",
@@ -101,75 +122,81 @@
     ]
    },
    {
-    "tipo": "tabla",
-    "encabezado": [
-     "Imagen base",
-     "Qué muestra",
-     "En qué escena se usa"
-    ],
-    "filas": [
-     [
-      "1. Sin luz",
-      "El mural con las luces apagadas y la sala en penumbra",
-      "Escena 0, el comienzo antes del like"
-     ],
-     [
-      "2. Con luz",
-      "El mural con las luces encendidas y tú de cuerpo entero dentro del círculo",
-      "Escenas 0 y 1"
-     ],
-     [
-      "3. Después de salir",
-      "El mural con luces y el círculo como lo elegiste: vacío, con tu logo o con otra foto",
-      "Escenas 2 y 3"
-     ]
-    ]
+    "tipo": "texto",
+    "titulo": "Imagen base 1. Sin luz",
+    "texto": "El mural de tu perfil con las luces apagadas y la sala en penumbra; se usa en la escena 0, antes del like. Hazla con Gemini o con la IA de imágenes que uses: sube la captura de tu perfil (foto 3) y tu turnaround (foto 1) y pega este prompt:"
    },
    {
     "tipo": "prompt",
-    "titulo": "1. Imagen base sin luz",
-    "nota": "Sube la captura de tu perfil y tu turnaround",
+    "titulo": "Prompt de la imagen base 1",
+    "nota": "Sube la foto 3 y la foto 1",
     "texto": "Turn this Instagram profile screenshot into a giant printed mural hanging on a wall, vertical 9:16, in a dim room with the lights off and a soft grey floor. Keep every text, number, button and photo of the profile exactly the same. Inside the round profile picture circle, place the woman from the second image, full body, standing and smiling, on a light background. No fairy lights turned on."
    },
    {
-    "tipo": "prompt",
-    "titulo": "2. Imagen base con luz",
-    "nota": "Sube la captura de tu perfil y tu turnaround",
-    "texto": "Turn this Instagram profile screenshot into a giant printed mural hanging on a wall, vertical 9:16, framed by warm fairy lights that are turned on, with a wooden floor that reflects the lights. Keep every text, number, button and photo of the profile exactly the same. Inside the round profile picture circle, place the woman from the second image, full body, standing and smiling, on a light background."
-   },
-   {
-    "tipo": "prompt",
-    "titulo": "3. Imagen base después de salir",
-    "nota": "Sube la imagen base 2 (y tu logo) y elige una opción",
-    "texto": "Keep this image exactly the same, every text, light and photo. Only change what is inside the round profile picture circle: [leave it empty and plain white] / [put this logo centered on a white background] / [put this photo]. Do not add the woman anywhere else."
-   },
-   {
     "tipo": "imagenes",
-    "titulo": "Mis 3 imágenes base",
-    "texto": "Revisa que los textos de tu perfil se lean bien en las 3 imágenes: si la IA los cambia, vuelve a pedirle que los mantenga iguales.",
+    "titulo": "Cómo queda",
     "items": [
      {
       "imagen": "guia-2027/base-1-sin-luz.webp",
       "alt": "Imagen base 1: el mural del perfil sin luces",
       "ancho": 720,
       "alto": 1279,
-      "pie": "1. Sin luz"
-     },
+      "pie": "Así queda: el mural sin luces."
+     }
+    ]
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Imagen base 2. Con luz",
+    "texto": "El mural con las luces encendidas y tú de cuerpo entero dentro del círculo; se usa en las escenas 0 y 1. Sube otra vez la captura de tu perfil y tu turnaround:"
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Prompt de la imagen base 2",
+    "nota": "Sube la foto 3 y la foto 1",
+    "texto": "Turn this Instagram profile screenshot into a giant printed mural hanging on a wall, vertical 9:16, framed by warm fairy lights that are turned on, with a wooden floor that reflects the lights. Keep every text, number, button and photo of the profile exactly the same. Inside the round profile picture circle, place the woman from the second image, full body, standing and smiling, on a light background."
+   },
+   {
+    "tipo": "imagenes",
+    "titulo": "Cómo queda",
+    "items": [
      {
       "imagen": "guia-2027/base-2-con-luz.webp",
       "alt": "Imagen base 2: el mural con luces y la persona dentro del círculo",
       "ancho": 720,
       "alto": 1279,
-      "pie": "2. Con luz"
-     },
+      "pie": "Así queda: el mural con luces y tú dentro del círculo."
+     }
+    ]
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Imagen base 3. Después de salir",
+    "texto": "El mural con luces y el círculo como lo elegiste: vacío, con tu logo o con otra foto; se usa en las escenas 2 y 3. Sube la imagen base 2 (y tu logo, si lo elegiste) y deja en el prompt solo la opción que quieres:"
+   },
+   {
+    "tipo": "prompt",
+    "titulo": "Prompt de la imagen base 3",
+    "nota": "Sube la imagen base 2 y deja una sola opción",
+    "texto": "Keep this image exactly the same, every text, light and photo. Only change what is inside the round profile picture circle: [leave it empty and plain white] / [put this logo centered on a white background] / [put this photo]. Do not add the woman anywhere else."
+   },
+   {
+    "tipo": "imagenes",
+    "titulo": "Cómo queda",
+    "items": [
      {
       "imagen": "guia-2027/base-3-despues.webp",
       "alt": "Imagen base 3: el mural con luces y el logo en el círculo",
       "ancho": 720,
       "alto": 1279,
-      "pie": "3. Después de salir, con logo"
+      "pie": "Así queda: el mural con luces y el logo en el círculo."
      }
     ]
+   },
+   {
+    "tipo": "ejemplo",
+    "titulo": "Antes de pasar a Vids",
+    "texto": "Revisa que los textos de tu perfil se lean bien en las 3 imágenes base: si la IA los cambia, vuelve a pedirle que los mantenga iguales."
    },
    {
     "tipo": "pasos",
