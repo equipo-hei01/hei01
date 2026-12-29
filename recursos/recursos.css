@@ -236,6 +236,7 @@ ol.pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:3
 .imagenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:14px 0}
 .imagenes figure{margin:0;display:flex;flex-direction:column;gap:8px}
 .imagenes figure.ancha{grid-column:1/-1}
+.imagenes figure:only-child:not(.ancha){max-width:340px}
 .imagenes img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:var(--sombra)}
 .imagenes figcaption{font-size:14px;color:var(--suave);line-height:1.45}
 .puntos-lista{padding-left:22px;margin:10px 0}
